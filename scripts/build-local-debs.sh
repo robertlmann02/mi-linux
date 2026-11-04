@@ -6,7 +6,13 @@ mkdir -p "$ROOT/config/packages.chroot"
 # Keep live-build from seeing stale lower-version local packages.
 # If both 0.1.0-1 and a newer rebuilt .deb are present, apt can select the
 # stale one during binary archives and fail with a downgrade error.
-rm -f "$ROOT"/packages/mi-linux-*.deb "$ROOT"/packages/mi-linux-*.buildinfo "$ROOT"/packages/mi-linux-*.changes "$ROOT"/config/packages.chroot/mi-linux-*.deb
+# Most packages emit into packages/; MI Settings emits inside its source dir.
+# Clean both layouts before building, including the live-build staging area.
+find "$ROOT/packages" -maxdepth 2 -type f \
+  \( -name 'mi-linux-*.deb' -o -name 'mi-linux-*.buildinfo' -o -name 'mi-linux-*.changes' \
+     -o -name 'mi-desktop-settings_*.deb' -o -name 'mi-desktop-settings_*.buildinfo' \
+     -o -name 'mi-desktop-settings_*.changes' \) -delete
+rm -f "$ROOT"/config/packages.chroot/mi-linux-*.deb "$ROOT"/config/packages.chroot/mi-desktop-settings_*.deb
 
 ONLYOFFICE_DEB="$ROOT/config/packages.chroot/onlyoffice-desktopeditors_amd64.deb"
 ONLYOFFICE_URL="https://download.onlyoffice.com/install/desktop/editors/linux/onlyoffice-desktopeditors_amd64.deb"
@@ -34,5 +40,7 @@ for pkg in "$ROOT"/packages/*; do
   [ -d "$pkg/debian" ] || continue
   (cd "$pkg" && dpkg-buildpackage -us -uc -b)
 done
-find "$ROOT/packages" -maxdepth 1 -name '*.deb' -exec cp -f {} "$ROOT/config/packages.chroot/" \;
+find "$ROOT/packages" -maxdepth 2 -type f \
+  \( -name 'mi-linux-*.deb' -o -name 'mi-desktop-settings_*.deb' \) \
+  -exec cp -f {} "$ROOT/config/packages.chroot/" \;
 ls -lh "$ROOT/config/packages.chroot"/*.deb

@@ -64,6 +64,21 @@ MI Linux is designed to sit in the middle: more current than Debian Stable, calm
 
 ## Recent fixes and why they matter
 
+### Initial MI Settings integration
+
+The next source build and package update include **MI Settings 0.1.0-1**, an
+initial GTK4 settings app, not a complete GNOME Settings replacement. Allowed
+appearance, background, taskbar and output-volume controls are joined by read-only
+system status. Existing desktop policy locks are preserved. Network editing,
+Bluetooth pairing, display changes, account administration, update/driver installs,
+recovery and restart scheduling are **not implemented** in this app.
+
+`mi-linux-default-settings` 0.1.0-17 depends on MI Settings so existing systems can
+receive it when that upgrade and its dependency are published together. Both MI
+Settings and GNOME Settings remain pinned. This source change is not evidence that
+the public apt repository or downloadable ISO has already been updated. See
+`docs/MI-SETTINGS.md` for scope, build instructions and release checks.
+
 The current source includes fixes from installed-system testing that are intended for future builds and package updates:
 
 - **Lock screen follows the desktop wallpaper:** MI Linux now installs a wallpaper sync helper and user service. When a user changes the desktop wallpaper, the lock screen is updated to match instead of staying on an older image.
@@ -162,6 +177,8 @@ The roadmap for MI Linux includes:
 - `packages/` — MI Linux `.deb` package source skeletons
 - `src/mi-linux-update-manager/` — GTK/GNOME Update Manager
 - `src/mi-linux-welcome/` — GTK/GNOME Welcome app
+- `src/mi-desktop-settings/` — initial MI Settings app, respecting existing policy
+- `src/mi-desktop-policy/` — proposal-only policy model; not installed or integrated
 - `apt-repo/` — apt repository policy and publishing notes
 - `docs/` — user and release documentation
 - `docs/CREATE-BOOTABLE-USB.md` — GitHub download and bootable USB instructions

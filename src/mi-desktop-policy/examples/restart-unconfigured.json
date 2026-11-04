@@ -1,0 +1,19 @@
+{
+  "operation": "restart",
+  "policy": {
+    "idle_threshold_seconds": null,
+    "window_start_minute": null,
+    "window_end_minute": null
+  },
+  "observation": {
+    "pending": true,
+    "scheduled": true,
+    "local_minute": null,
+    "idle_seconds": null,
+    "downloads": null,
+    "backups": null,
+    "installations": null,
+    "media_playback": null,
+    "inhibitors": null
+  }
+}

@@ -1,3 +1,10 @@
+mi-linux-update-manager (0.1.0-5) forky-founder; urgency=medium
+
+  * Allow new dependencies during user-requested upgrades, without removals.
+  * Enable the MI Settings dependency migration after restarting the updater.
+
+ -- Mann Industries <mi-linux-maintainers@mannindustries.org>  Tue, 03 Nov 2026 19:11:34 -0500
+
 mi-linux-update-manager (0.1.0-4) forky-founder; urgency=medium
 
   * Rebuild local ISO package above published repo version for ISO-1 fixes.

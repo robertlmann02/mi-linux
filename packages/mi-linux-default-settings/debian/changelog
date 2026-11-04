@@ -1,3 +1,10 @@
+mi-linux-default-settings (0.1.0-17) forky-founder; urgency=medium
+
+  * Install the initial MI Settings package on new and upgraded systems.
+  * Pin MI Settings alongside GNOME Settings; preserve all desktop policy locks.
+
+ -- Mann Industries <mi-linux-maintainers@mannindustries.org>  Tue, 03 Nov 2026 19:11:34 -0500
+
 mi-linux-default-settings (0.1.0-16) forky-founder; urgency=medium
 
   * Keep Firefox as the default browser for MI Linux.

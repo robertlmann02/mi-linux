@@ -1,0 +1,6 @@
+mi-desktop-settings (0.1.0-1) forky-founder; urgency=medium
+
+  * Initial unified GTK4 settings vertical slice with policy-preserving writes.
+  * Add GI-independent read-only diagnostics and mutation-free GUI smoke test.
+
+ -- Mann Industries <mi-linux-maintainers@mannindustries.org>  Tue, 03 Nov 2026 12:00:00 -0500

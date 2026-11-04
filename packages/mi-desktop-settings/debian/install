@@ -1,0 +1,4 @@
+../../src/mi-desktop-settings/mi-desktop-settings usr/bin/
+../../src/mi-desktop-settings/mi-desktop-settings.py usr/lib/mi-desktop-settings/
+../../src/mi-desktop-settings/mi_settings_core.py usr/lib/mi-desktop-settings/
+mi-desktop-settings.desktop usr/share/applications/

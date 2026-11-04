@@ -19,6 +19,7 @@ Depends: ${misc:Depends},
  geary,
  gnome-software,
  gnome-control-center,
+ mi-desktop-settings (>= 0.1.0-1),
  mi-linux-welcome
 Description: MI Linux GNOME default settings
  Provides the default MI Linux GNOME wallpaper, dock favorites, extension list,

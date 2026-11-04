@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_build:
+	python3 -m py_compile ../../src/mi-desktop-settings/mi_settings_core.py ../../src/mi-desktop-settings/mi-desktop-settings.py
+
+override_dh_auto_test:
+	cd ../.. && python3 -m unittest discover -s tests -p 'test_mi_settings*.py' -v
+
+override_dh_auto_clean:
+	python3 -c "import pathlib, shutil; [shutil.rmtree(p) for p in pathlib.Path('../../src/mi-desktop-settings').rglob('__pycache__')]"
+
+

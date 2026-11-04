@@ -224,7 +224,7 @@ class UpdateManager(Gtk.Application):
             '-o DPkg::Lock::Timeout=180 '
             '-o Dpkg::Options::=--force-confdef '
             '-o Dpkg::Options::=--force-confold '
-            '-y upgrade',
+            '-y --with-new-pkgs --no-remove upgrade',
             needs_root=True,
         )
 

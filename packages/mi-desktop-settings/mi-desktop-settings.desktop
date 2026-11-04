@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=MI Settings
+Comment=Unified desktop and system settings for MI Desktop
+Exec=mi-desktop-settings
+Icon=preferences-system
+Terminal=false
+Categories=Settings;DesktopSettings;System;
+Keywords=MI;Desktop;Appearance;Background;Network;Sound;Updates;Recovery;
+StartupNotify=true

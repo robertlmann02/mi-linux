@@ -1,0 +1,17 @@
+Source: mi-desktop-settings
+Section: x11
+Priority: optional
+Maintainer: Mann Industries <mi-linux-maintainers@mannindustries.org>
+Standards-Version: 4.7.0
+Build-Depends: debhelper-compat (= 13), python3
+Rules-Requires-Root: no
+
+Package: mi-desktop-settings
+Architecture: all
+Depends: ${misc:Depends}, python3, python3-gi, gir1.2-gtk-4.0, gsettings-desktop-schemas
+Recommends: network-manager, wireplumber, pciutils, util-linux
+Description: Unified MI Desktop settings initial vertical slice
+ Native GTK4 settings with policy-aware appearance and taskbar controls,
+ local background and output volume controls, and read-only system status.
+ Updates, driver installation, account administration and recovery mutations
+ are intentionally not supported in this initial implementation.

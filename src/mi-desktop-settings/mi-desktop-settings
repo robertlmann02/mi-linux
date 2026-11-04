@@ -1,0 +1,7 @@
+#!/bin/sh
+# Run from the source tree or the installed package without PYTHONPATH changes.
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -f "$HERE/mi-desktop-settings.py" ]; then
+    exec /usr/bin/python3 "$HERE/mi-desktop-settings.py" "$@"
+fi
+exec /usr/bin/python3 /usr/lib/mi-desktop-settings/mi-desktop-settings.py "$@"
