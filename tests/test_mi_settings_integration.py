@@ -25,7 +25,7 @@ class SourceIntegrationTests(unittest.TestCase):
         control = (ROOT / 'packages/mi-linux-default-settings/debian/control').read_text()
         self.assertIn(' mi-desktop-settings (>= 0.1.0-1),', control)
         changelog = (ROOT / 'packages/mi-linux-default-settings/debian/changelog').read_text()
-        self.assertTrue(changelog.startswith('mi-linux-default-settings (0.1.0-17)'))
+        self.assertIn('mi-linux-default-settings (0.1.0-17)', changelog)
 
     def test_both_dconf_priorities_keep_settings_fallback(self):
         for name in ('00-mi-linux-defaults', '90-mannpro-gnome-hardening'):

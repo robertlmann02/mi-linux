@@ -1,3 +1,11 @@
+mi-linux-default-settings (0.1.0-18) forky-founder; urgency=medium
+
+  * Use Evolution instead of Geary as the default mail application.
+  * Update the required mail package, pinned launcher, and default mailto/EML
+    handlers while preserving desktop policy locks and personal mail data.
+
+ -- Mann Industries <mi-linux-maintainers@mannindustries.org>  Tue, 03 Nov 2026 23:23:07 -0500
+
 mi-linux-default-settings (0.1.0-17) forky-founder; urgency=medium
 
   * Install the initial MI Settings package on new and upgraded systems.

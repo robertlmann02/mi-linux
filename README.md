@@ -56,13 +56,20 @@ MI Linux is designed to sit in the middle: more current than Debian Stable, calm
 - GNOME Software included for apps
 - Firefox default browser
 - ONLYOFFICE default office suite
-- Geary mail, Rhythmbox music, VLC media playback
+- Evolution mail, Rhythmbox music, VLC media playback
 - Timeshift/System Restore support
 - UFW, ClamAV, rkhunter, chkrootkit, and unattended security updates
 - Secure Boot, UEFI, and Legacy BIOS support
 - Checksums and GPG signatures for ISO releases
 
 ## Recent fixes and why they matter
+
+### Evolution mail default
+
+The current recipe and `mi-linux-default-settings` 0.1.0-18 use Evolution for
+mail and EML files, replacing Geary's dependency and pinned launcher. Existing
+public ISOs are unchanged until the next image passes release QA; see
+[mail-default migration](docs/MAIL-DEFAULT-MIGRATION.md).
 
 ### Initial MI Settings integration
 

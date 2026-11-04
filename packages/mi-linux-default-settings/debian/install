@@ -3,6 +3,7 @@ defaults/dconf-locks/* etc/dconf/db/local.d/locks/
 defaults/dconf-gdm/* etc/dconf/db/gdm.d/
 defaults/profile/user etc/dconf/profile/
 defaults/profile/gdm etc/dconf/profile/
+defaults/xdg/mimeapps.list etc/xdg/
 defaults/bin/* usr/bin/
 defaults/sbin/* usr/lib/mi-linux/
 defaults/sudoers/* etc/sudoers.d/

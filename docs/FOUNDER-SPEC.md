@@ -41,7 +41,7 @@
   - Files
   - GNOME Terminal
   - ONLYOFFICE
-  - Geary
+  - Evolution Mail
   - GNOME Software
   - Settings
   - Welcome app
@@ -59,7 +59,7 @@
 Installed by default:
 - Firefox
 - ONLYOFFICE
-- Geary
+- Evolution Mail
 - Rhythmbox
 - VLC
 - Loupe/Image Viewer only, not GNOME Photos
