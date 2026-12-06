@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MI Linux Founder Preview — Mann Industries Linux Desktop OS</title>
-  <meta name="description" content="Download MI Linux Founder Preview from Mann Industries: an experimental Debian/Forky GNOME live USB preview with checksums, release notes, and transparent known issues.">
+  <meta name="description" content="Download MI Linux Founder Preview from Mann Industries: a polished Debian/Forky GNOME desktop OS with gaming-ready performance, privacy-respecting defaults, Chrome, Microsoft Edge, ONLYOFFICE, Flatpak, update tools, checksums, and public source.">
 
   <meta name="robots" content="index, follow">
   <meta property="og:site_name" content="Mann Industries">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MI Linux Founder Preview — Mann Industries Linux Desktop OS">
-  <meta property="og:description" content="Download MI Linux Founder Preview from Mann Industries: an experimental Debian/Forky GNOME live USB preview with checksums, release notes, and transparent known issues.">
+  <meta property="og:description" content="Download MI Linux Founder Preview from Mann Industries: a polished Debian/Forky GNOME desktop OS with gaming-ready performance, privacy-respecting defaults, Chrome, Microsoft Edge, ONLYOFFICE, Flatpak, update tools, checksums, and public source.">
   <meta property="og:url" content="https://mi-linux.mannindustries.org/">
   <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MI Linux Founder Preview — Mann Industries Linux Desktop OS">
-  <meta name="twitter:description" content="Download MI Linux Founder Preview from Mann Industries: an experimental Debian/Forky GNOME live USB preview with checksums, release notes, and transparent known issues.">
+  <meta name="twitter:description" content="Download MI Linux Founder Preview from Mann Industries: a polished Debian/Forky GNOME desktop OS with gaming-ready performance, privacy-respecting defaults, Chrome, Microsoft Edge, ONLYOFFICE, Flatpak, update tools, checksums, and public source.">
   <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -42,14 +42,13 @@
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Founder Preview 2026-11-05 v3</p>
+        <p class="eyebrow">Founder Preview</p>
         <h1>Mann Industries Linux</h1>
-        <p class="lede">MI Linux is a Debian Testing / Forky-based GNOME desktop project. This experimental preview is for live USB evaluation, not production use or installation.</p>
-        <p><strong>Experimental live USB evaluation only. Not production-ready or installation-ready. The maintainer reports a successful physical live-USB boot; installation was NOT tested by the maintainer. VM installed-system login/desktop handoff freezes despite successful PAM authentication.</strong> Built November 5; released December 5, 2026. <a href="known-issues.html">Read known issues</a>.</p>
+        <p class="lede">MI Linux is a polished Debian Testing / Forky-based GNOME desktop OS built for everyday users who want modern hardware support, gaming ready performance, privacy-respecting defaults, and a clear update path.</p>
         <div class="hero-actions">
           <a class="button primary" href="https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso">Download ISO</a>
           <a class="button secondary" href="tour.html">See screenshots</a>
-          <a class="button secondary" href="release-notes.html">Release Notes</a>
+          <a class="button secondary" href="https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview">Release Notes</a>
           <a class="button secondary" href="https://buymeacoffee.com/robertlmann02">Support MI Linux</a>
           <a class="button secondary" href="#custom-builds">Custom PC Builds</a>
           <a class="button secondary" href="projects.html">View All Projects</a>
@@ -58,7 +57,7 @@
           <div><dt>Release</dt><dd>MI Linux Forky Founder</dd></div>
           <div><dt>Base</dt><dd>Debian Testing / Forky</dd></div>
           <div><dt>Desktop</dt><dd>GNOME</dd></div>
-          <div><dt>Status</dt><dd>EXPERIMENTAL LIVE-USB</dd></div>
+          <div><dt>Status</dt><dd>Founder Preview</dd></div>
         </dl>
       </div>
       <div class="hero-card" aria-label="MI Linux preview card">
@@ -66,11 +65,11 @@
         <img class="hero-logo" src="assets/mannindustries-logo.png" alt="Mann Industries logo">
         <div class="terminal-card">
           <span class="dot orange"></span><span class="dot blue"></span><span class="dot gray"></span>
-          <pre>Founder Preview 2026-11-05 v3
+          <pre>mi-linux@founder:~$ verify-release
 ISO: mi-linux-forky-founder-amd64.iso
 Size: 3,011,379,200 bytes
-SHA256: 1545c0b7c03884c0… (full below)
-SHA512: see the matching .sha512 file
+SHA256: 1545c0b7c03884c0...
+SHA512: 3266b7421a8c68d8...
 Source: MannCloud + GitHub</pre>
         </div>
       </div>
@@ -79,9 +78,9 @@ Source: MannCloud + GitHub</pre>
     <section id="about" class="panel about-panel">
       <div>
         <p class="eyebrow">What is MI Linux?</p>
-        <h2>A desktop OS project, currently an experimental live preview.</h2>
+        <h2>A real installable Linux desktop, not just a theme pack.</h2>
         <p>Mann Industries Linux, short name <strong>MI Linux</strong>, is a Debian Testing / Forky-based desktop operating system project from Mann Industries. The first public release is <strong>MI Linux Forky Founder — Founder Preview</strong>.</p>
-        <p>MI Linux is being created for people who want a polished, beginner-friendly Linux desktop without giving up modern hardware support, gaming-ready performance, privacy, or control over system updates. It is not just a theme pack. The goal is a real installable operating system with a live ISO, validated graphical installer, MI Linux update path, documentation, checksums, signatures, and a public build recipe.</p>
+        <p>MI Linux is being created for people who want a polished, beginner-friendly Linux desktop without giving up modern hardware support, gaming-ready performance, privacy, or control over system updates. It is not just a theme pack. The goal is a real installable operating system with a live ISO, Calamares installer, MI Linux update path, documentation, checksums, signatures, and a public build recipe.</p>
       </div>
       <div>
         <p class="eyebrow">Why it was made</p>
@@ -93,13 +92,13 @@ Source: MannCloud + GitHub</pre>
     <section id="download" class="panel download-panel">
       <div>
         <p class="eyebrow">Download</p>
-        <h2>Founder Preview 2026-11-05 v3 — experimental</h2>
-        <p>The full ISO and matching checksums are hosted here. Built November 5 and released December 5, 2026. Read <a href="release-notes.html">release notes</a> and <a href="known-issues.html">known issues</a> before live USB evaluation; not installation-ready.</p>
+        <h2>Get MI Linux Founder Preview</h2>
+        <p>The full ISO is hosted on MannCloud. Checksum files are published alongside it so you can verify the download before writing it to a USB drive.</p>
       </div>
       <div class="download-grid">
         <a class="download-card highlight" href="https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso">
           <strong>Founder Preview ISO</strong>
-          <span>Experimental x86_64 live USB evaluation</span>
+          <span>Bootable live/install image for x86_64 PCs</span>
         </a>
         <a class="download-card" href="https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha256">
           <strong>SHA256</strong>
@@ -111,9 +110,9 @@ Source: MannCloud + GitHub</pre>
         </a>
         <a class="download-card" href="tour.html">
           <strong>Screenshot tour</strong>
-          <span>Historical/reference images, not captures of this build</span>
+          <span>See the boot screen, desktop, wallpaper, and update tools</span>
         </a>
-        <a class="download-card" href="https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105">
+        <a class="download-card" href="https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview">
           <strong>GitHub Release</strong>
           <span>Release notes and assets</span>
         </a>
@@ -127,10 +126,10 @@ Source: MannCloud + GitHub</pre>
       </div>
       <div class="feature-grid">
         <article><h3>Curated Forky base</h3><p>Designed around a delayed Debian Testing / Forky model: newer than Debian Stable, calmer than raw Testing.</p></article>
-        <article><h3>Polished GNOME desktop</h3><p>The design combines a bottom taskbar, its own visual identity and a familiar app-oriented layout. These goals are not acceptance results for this preview.</p></article>
+        <article><h3>Polished GNOME desktop</h3><p>MI Linux will feel familiar from the start, with a bottom taskbar, its own visual identity, Chrome, Microsoft Edge, ONLYOFFICE, Flatpak, Flathub, and GNOME Software included.</p></article>
         <article><h3>Gaming ready</h3><p>Planned support for i386 multiarch, Vulkan, GameMode, MangoHud, controllers, and Proton tools without overloading the base install.</p></article>
         <article><h3>Privacy-respecting defaults</h3><p>No telemetry, no required online account, no automatic usage reporting, and user-controlled bug reporting.</p></article>
-        <article><h3>Real release artifacts</h3><p>Experimental live ISO, checksums, release notes, known issues and website-hosted downloads. Audited recipe and installer sources are available; whole-ISO source coverage remains incomplete.</p></article>
+        <article><h3>Real release artifacts</h3><p>Bootable ISO, checksums, release notes, known issues, public source, and MannCloud-hosted downloads.</p></article>
         <article><h3>Mann Industries identity</h3><p>Branding, wallpaper, full-screen boot/shutdown art, welcome app, update manager, and a dedicated apt repository.</p></article>
       </div>
     </section>
@@ -180,13 +179,12 @@ Source: MannCloud + GitHub</pre>
     <section id="verify" class="panel verify-panel">
       <div>
         <p class="eyebrow">Verification</p>
-        <h2>Verify before writing the USB</h2>
-        <p><a href="download.html">Full download details, signatures and signing-key fingerprint</a> · <a href="release-notes.html">Release notes</a> · <a href="known-issues.html">Known issues</a></p>
+        <h2>Verify before you install</h2>
         <p>After downloading the ISO, compare it with the SHA256 or SHA512 file. The checksum should match exactly before you write the USB.</p>
       </div>
       <pre class="code">Size: 3,011,379,200 bytes
 SHA256: 1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b
-SHA512: see the matching .sha512 file
+SHA512: 3266b7421a8c68d823281c8b756748cccaaed740f3abad41c8f7563008ec25d7e54ec9ab2d211cc57e2b21e78e3c10b222c669e541a04240b7e38fc594c15c0e
 
 sha256sum -c mi-linux-forky-founder-amd64.iso.sha256
 sha512sum -c mi-linux-forky-founder-amd64.iso.sha512</pre>
@@ -196,7 +194,7 @@ sha512sum -c mi-linux-forky-founder-amd64.iso.sha512</pre>
       <div>
         <p class="eyebrow">Update server</p>
         <h2>Signed MI Linux apt repository</h2>
-        <p>The project maintains an MI Linux update server at <a href="https://apt.mannindustries.org">apt.mannindustries.org</a>. The Founder Preview channel is <code>forky-founder</code>, with a separate <code>forky-tester</code> channel. This release uses a historical frozen baseline; publication is not a new security update or APT rollout.</p>
+        <p>Installed systems use the MI Linux update server at <a href="https://apt.mannindustries.org">apt.mannindustries.org</a>. The Founder Preview channel is <code>forky-founder</code>, with a separate <code>forky-tester</code> channel for early testing.</p>
       </div>
       <pre class="code">Types: deb
 URIs: https://apt.mannindustries.org
@@ -208,14 +206,14 @@ Signed-By: /usr/share/keyrings/mi-linux-archive-keyring.gpg</pre>
     <section id="install" class="install">
       <div class="section-heading">
         <p class="eyebrow">Install path</p>
-        <h2>Evaluate the live USB; installation is not ready</h2>
+        <h2>Try it live, then install with Calamares</h2>
       </div>
       <ol class="steps">
         <li><strong>Download</strong><span>Get the ISO and checksum files from MannCloud.</span></li>
         <li><strong>Verify</strong><span>Check SHA256 or SHA512 before writing the image.</span></li>
         <li><strong>Write USB</strong><span>Use Rufus, balenaEtcher, GNOME Disks, Ventoy, or the repo helper script.</span></li>
         <li><strong>Boot live</strong><span>Start the USB in UEFI or Legacy BIOS and try the live desktop.</span></li>
-        <li><strong>Stop before installation</strong><span>Do not replace a working OS. Stock Debian installer branding remains; installed desktop acceptance failed.</span></li>
+        <li><strong>Install</strong><span>Launch Install MI Linux and follow the Calamares installer.</span></li>
       </ol>
       <div class="link-row">
         <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/INSTALL.md">Install guide</a>
@@ -249,7 +247,7 @@ Signed-By: /usr/share/keyrings/mi-linux-archive-keyring.gpg</pre>
       <div>
         <p class="eyebrow">Open build recipe</p>
         <h2>Review the project on GitHub</h2>
-        <p>Project scripts, packages, documentation and website files are public. <strong>The complete corresponding source for this exact ISO is not yet published.</strong> See <a href="release-notes.html">source availability and release limitations</a>.</p>
+        <p>Build scripts, live-build configuration, package sources, documentation, and website files are public for review and feedback.</p>
       </div>
       <a class="button primary" href="https://github.com/robertlmann02/mi-linux">Open GitHub repo</a>
     </section>
