@@ -1,0 +1,206 @@
+{
+  "derivative_count": 3,
+  "packages": [
+    {
+      "package": "base-installer",
+      "version": "1.226+mi20261105.4",
+      "historical_binary_sha256": "ccefb47ca266e3dff7e60efe03444721d597d7cce038bccd824571d59c4aa5ab",
+      "stock_binary_sha256": "6bb0ec5e9465c336601945628c4f7b7b841d487cf55350d5967d5ae681f690d5",
+      "all_noncontrol_changes_covered_by_exported_readable_source": true,
+      "whole_package_changes": {
+        "--fsys-tarfile": {
+          "usr/lib/base-installer/library.sh": {
+            "stock": {
+              "kind": "0",
+              "mode": "0o644",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "15af74e69acacb2919d688cfe6e943896c4deb6114fc08c1bd1537d60447fc5c"
+            },
+            "derivative": {
+              "kind": "0",
+              "mode": "0o644",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "bbffc51b567eb5ae796ed337f6d2b74ddbd3c4d36666a78434d4b205b9d0d8e5"
+            }
+          },
+          "usr/lib/finish-install.d/05mi-founder-sources": {
+            "stock": null,
+            "derivative": {
+              "kind": "0",
+              "mode": "0o755",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "8d6c9b639b546bb8acc5ab29e0394eb0e383603d18791202eea887b1dd97ea91"
+            }
+          },
+          "usr/lib/finish-install.d/94zz-mi-founder-sources": {
+            "stock": null,
+            "derivative": {
+              "kind": "0",
+              "mode": "0o755",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "bc24b949cc159f2815fb0db13eba4d1942f47cbeba3efccc0574448642b92e33"
+            }
+          },
+          "usr/lib/mi-founder-source-cache": {
+            "stock": null,
+            "derivative": {
+              "kind": "0",
+              "mode": "0o755",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "e0841f070177269b2cda429a1648f7f9f94b08890504f217d61b009f50edc605"
+            }
+          },
+          "usr/lib/mi-founder-sources": {
+            "stock": null,
+            "derivative": {
+              "kind": "0",
+              "mode": "0o755",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "2c71bcd0e43883271c13fcb1243dd024c6a734842fd5195d551d9c1f3784955b"
+            }
+          },
+          "usr/lib/mi-founder-sources-enabled": {
+            "stock": null,
+            "derivative": {
+              "kind": "0",
+              "mode": "0o644",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        "--ctrl-tarfile": {
+          "control": {
+            "stock": {
+              "kind": "0",
+              "mode": "0o644",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "ad11f812ee28a6328929165576352c93877ca9d62b3d9817a48551391e0f3174"
+            },
+            "derivative": {
+              "kind": "0",
+              "mode": "0o644",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "9942b4ab6ca9d87feb50c335cf2fd348a1fcba0c7b3c50816ec176c374458b13"
+            }
+          }
+        }
+      }
+    },
+    {
+      "package": "live-installer",
+      "version": "58+mi20261105.4",
+      "historical_binary_sha256": "523999b9fbda2bbce82c83a3c0d2c0ebddabef9d400cec7bb32fd79b786d3851",
+      "stock_binary_sha256": "b60df57cd03c6a13b853ef78360ea563020cf7fe04d4de999e1465d38a954b72",
+      "all_noncontrol_changes_covered_by_exported_readable_source": true,
+      "whole_package_changes": {
+        "--fsys-tarfile": {},
+        "--ctrl-tarfile": {
+          "control": {
+            "stock": {
+              "kind": "0",
+              "mode": "0o644",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "aa7a2da0c8b0229ae8c222225f0a1fa435acf9ce8f6f90252fd739f5dd0f684e"
+            },
+            "derivative": {
+              "kind": "0",
+              "mode": "0o644",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "745aede3a022d28f9385dc51a3a978387eb4a7dcd26c9d24fd787a381b4caf76"
+            }
+          },
+          "postinst": {
+            "stock": {
+              "kind": "0",
+              "mode": "0o755",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "1026c2bfcc20e6b7cb6558d6a3d1dfcb3f1e590aaa8394024cc9587219a6ce10"
+            },
+            "derivative": {
+              "kind": "0",
+              "mode": "0o755",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "162dcc89cb3c798b376dde44473558f5ef6967a44c580953b0b2225ad1a01ebf"
+            }
+          }
+        }
+      }
+    },
+    {
+      "package": "apt-setup-udeb",
+      "version": "1:0.198+mi20261105.4",
+      "historical_binary_sha256": "62535348c79503afb3d48d1da6240b4fba2aa4b0725d660d2ca6594ef78883df",
+      "stock_binary_sha256": "a56fda4905de64e3cb03c62c77187f9049099b0d3cf448d77e5482afa3e6c06a",
+      "all_noncontrol_changes_covered_by_exported_readable_source": true,
+      "whole_package_changes": {
+        "--fsys-tarfile": {
+          "usr/bin/apt-setup": {
+            "stock": {
+              "kind": "0",
+              "mode": "0o755",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "7d4649f830db180f68594de0be4366de9ffabb445aa6e42ce97e1e8ab90241bf"
+            },
+            "derivative": {
+              "kind": "0",
+              "mode": "0o755",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "0fa58eb946c3c792fdb1cbc5fd846e75a6110e883d95f696d61d58ee3ffdcdc1"
+            }
+          }
+        },
+        "--ctrl-tarfile": {
+          "control": {
+            "stock": {
+              "kind": "0",
+              "mode": "0o644",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "f576d6f4070b066bc1ff233466a4a324fe3dff712decd2e21842b2cb8cc62c32"
+            },
+            "derivative": {
+              "kind": "0",
+              "mode": "0o644",
+              "uid": 0,
+              "gid": 0,
+              "link": "",
+              "sha256": "b2bd47b8b8ca9b1cc02d748bbe9404ef44ea2b9931a44a27a83dee8411a4fe03"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

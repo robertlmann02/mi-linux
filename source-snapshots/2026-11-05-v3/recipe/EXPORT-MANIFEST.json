@@ -1,0 +1,2346 @@
+{
+  "source_commit": "bd188be0fbf11b58d822dfebf20fe5743bacfbf6",
+  "tracked_entries": 264,
+  "archived_git_blob_identity_verified": true,
+  "entries": [
+    {
+      "path": ".github/FUNDING.yml",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "fca0e6c81855ee7f00e89860a7bf6b93507d8522a894bdf94eb23b08f4c20bc1",
+      "original_git_blob": "ecb8f8794aef1249710218318c0e62bf6d20f9a7"
+    },
+    {
+      "path": ".github/assets/mannindustries-logo.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "0248a81a7749911b3cc15ae6989d4f8e4c0e7d65e5b29354784b873d2512ec6c",
+      "original_git_blob": "e61de4aaa3cb1a4c9d6b70dfd8546d73bb570978"
+    },
+    {
+      "path": ".gitignore",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "3641bdf789344550d0a37488703058e3ffb7e01b619f787efaf068684fe774ba",
+      "export_sha256": "3641bdf789344550d0a37488703058e3ffb7e01b619f787efaf068684fe774ba",
+      "original_git_blob": "ff71fe223b99f7d113f9b2bef914584a325f45ec"
+    },
+    {
+      "path": "BRANDING-RIGHTS.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "9dbbfbd9b94f922dc09d6caee2bad62ad63d16c890be0f606922006bc9366e8e",
+      "export_sha256": "9dbbfbd9b94f922dc09d6caee2bad62ad63d16c890be0f606922006bc9366e8e",
+      "original_git_blob": "34d07fe82421bbd565e6d2a0124dac6acc3ce1d3"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "05577d1969e117272e1c682fe2852e289d7592eeb3f27712f79c20695b7baf0c",
+      "original_git_blob": "fb041cefdd293b052b6799bb415fd7dc6265dd06"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "1c3b931b05a7af23fa8541d7bec73430299b50324801839b9edbfae2b067507e",
+      "original_git_blob": "61c40089f21aab1e3cfd8040f1786d5278ad2590"
+    },
+    {
+      "path": "INSTALLER-COMPONENT-ROLLBACK.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "3d8df69d563baf769c94692b6c3240cd37db8310a30271cb53df17f0a56389e0",
+      "original_git_blob": "180b4b01e154d394131594bec103eb231a233674"
+    },
+    {
+      "path": "LICENSES/BUILD-SCRIPTS-GPL-3.0.txt",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "773aafd391bac257e2217438f9e4abbaae563e034da91acaf96821b958acb0c5",
+      "export_sha256": "773aafd391bac257e2217438f9e4abbaae563e034da91acaf96821b958acb0c5",
+      "original_git_blob": "e0d2ce58525630eebaa9c59bda0f863d2727ed6a"
+    },
+    {
+      "path": "LICENSES/DOCUMENTATION-CC-BY-SA-4.0.txt",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "5f833b2036908c14ec748e0f0c4dbf131d1852a68c774492282effd3b7e42826",
+      "export_sha256": "5f833b2036908c14ec748e0f0c4dbf131d1852a68c774492282effd3b7e42826",
+      "original_git_blob": "69e348a47b716470beb31437b47e10daabd5e080"
+    },
+    {
+      "path": "README.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "10503df2f429af2574f5b5965d5ded9125080ef338d2ea12a1686d32c1b82783",
+      "original_git_blob": "26a9d790b9ed9e9ccdf03b21a24fe4f8a2b2d14e"
+    },
+    {
+      "path": "apt-repo/README.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "dd34ef321c3fd7a0980228f7b00abc39da19474bb590a43a4eb0302975c8b922",
+      "original_git_blob": "cecfe37d2411b648559d6b50ac3176a8ed8fd129"
+    },
+    {
+      "path": "apt-repo/index.html",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "051d6293411e900700258f6a2540324e4372a9eb8c1b1074042cb2d74e74a5a1",
+      "original_git_blob": "36d95b3d939b3cf165a665d621e20dffd164a33f"
+    },
+    {
+      "path": "assets/mi-linux-boot-splash-640x480.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "70dc735cd7758a2a035272e30fa19ceaa858b8939a661f70c421ec5278639b46",
+      "export_sha256": "70dc735cd7758a2a035272e30fa19ceaa858b8939a661f70c421ec5278639b46",
+      "original_git_blob": "90bf88aeadbee77dc73ff59a4d8b79a326d363a1"
+    },
+    {
+      "path": "assets/mi-linux-boot-splash.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "1e26b3423f5f43af5be2a88c375e38232bbd4db1d5ad6e7f82d02b2605fe2567",
+      "export_sha256": "1e26b3423f5f43af5be2a88c375e38232bbd4db1d5ad6e7f82d02b2605fe2567",
+      "original_git_blob": "14bd76819f85ab7917adce0c3721355b69f38e66"
+    },
+    {
+      "path": "assets/mi-linux-boot-splash.svg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "b04b6e6fe81d382ddc1403128d22c75689c2c445ab6395195e479d4d39f3867e",
+      "export_sha256": "b04b6e6fe81d382ddc1403128d22c75689c2c445ab6395195e479d4d39f3867e",
+      "original_git_blob": "796fdf6a24f715ce7f630c44d92fa242d7bdf914"
+    },
+    {
+      "path": "assets/mi-linux-wallpaper.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "29a43431c1171cbc8a2ff28253118341d3fbe436363139d736ad886129ffed68",
+      "export_sha256": "29a43431c1171cbc8a2ff28253118341d3fbe436363139d736ad886129ffed68",
+      "original_git_blob": "1672bb654b5bba2ff2e20dcb4290f06cd7da4bdd"
+    },
+    {
+      "path": "assets/mi-linux-wallpaper.svg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "1bddddd64f42878d5c181514c27a327a5cb5a005a02ed6521423d83b4d118602",
+      "export_sha256": "1bddddd64f42878d5c181514c27a327a5cb5a005a02ed6521423d83b4d118602",
+      "original_git_blob": "9573899f07d81d27dd2ae3bd2a9dc366d80d9e80"
+    },
+    {
+      "path": "auto/build",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "0cc45635868b70e61355421eddd497c50e86f88d7c05574b4116a2b9fe32749b",
+      "export_sha256": "0cc45635868b70e61355421eddd497c50e86f88d7c05574b4116a2b9fe32749b",
+      "original_git_blob": "51bc4dd72f566aefe7c9955f91f0fc0baeea5694"
+    },
+    {
+      "path": "auto/clean",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "886d5b6ceeadd41048729278641f3a9b63c03477a228bb65853e4ca9e332da2e",
+      "export_sha256": "886d5b6ceeadd41048729278641f3a9b63c03477a228bb65853e4ca9e332da2e",
+      "original_git_blob": "9b8399e41f44a50d4753ddece50429c387e88520"
+    },
+    {
+      "path": "auto/config",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "98283a91fbbc6da97e65b3988245684ebde5a8733bd34a3096a1012eb6d22ccd",
+      "export_sha256": "98283a91fbbc6da97e65b3988245684ebde5a8733bd34a3096a1012eb6d22ccd",
+      "original_git_blob": "017e3e75b720c4c3a2c318739669a9debea052be"
+    },
+    {
+      "path": "config/hooks/live/005-mi-linux-i386.chroot",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "2ae47ec115ac882cf288c19ee1ef4a4800681fd4f67faea644dfbdb9e484a1f6",
+      "export_sha256": "2ae47ec115ac882cf288c19ee1ef4a4800681fd4f67faea644dfbdb9e484a1f6",
+      "original_git_blob": "670acf2db1dc5821e521438d5b04c55af1355641"
+    },
+    {
+      "path": "config/hooks/live/006-mi-linux-founder-delayed-sources.chroot",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "8320a2c827c820bac6b7baaa5525b19fb835e2faff33e87bc059f7cb4e9705d2",
+      "export_sha256": "8320a2c827c820bac6b7baaa5525b19fb835e2faff33e87bc059f7cb4e9705d2",
+      "original_git_blob": "c2c18119dfa56f60d7265ea416c275d7a97dde67"
+    },
+    {
+      "path": "config/hooks/live/010-mi-linux-security.chroot",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "bed63f9c784d9db53732193107370949bdd4107f6fc29bd07a9f65c43aa3bb48",
+      "export_sha256": "bed63f9c784d9db53732193107370949bdd4107f6fc29bd07a9f65c43aa3bb48",
+      "original_git_blob": "5db8f80f95899af504a3b1a2971d369d85f07d7a"
+    },
+    {
+      "path": "config/hooks/live/9100-mi-linux-plymouth-and-gdm.chroot",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "d353868dd4960254f3553876328d5e1f331391012aedee56d2b3f4a98398346e",
+      "export_sha256": "d353868dd4960254f3553876328d5e1f331391012aedee56d2b3f4a98398346e",
+      "original_git_blob": "3f0fabf3b837bcd9b66c423d9236946435af1c61"
+    },
+    {
+      "path": "config/hooks/normal/0150-mi-live-lightdm.hook.chroot",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "8db5f1e63970250d483c4469487c4493c5650c82db6f52bb8d92b247d37d5b18",
+      "export_sha256": "8db5f1e63970250d483c4469487c4493c5650c82db6f52bb8d92b247d37d5b18",
+      "original_git_blob": "64e15ddfde61bd9281dd49fa64f336784ea962c9"
+    },
+    {
+      "path": "config/hooks/normal/0200-mi-live-dconf.hook.chroot",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "595693da7542d5f47db18731c81545b322ce51c1a03dd314dbbe6b1de8687d5d",
+      "export_sha256": "595693da7542d5f47db18731c81545b322ce51c1a03dd314dbbe6b1de8687d5d",
+      "original_git_blob": "05f7c8fbf32dfde3aa6af1ca6f6c600a0fb12fe9"
+    },
+    {
+      "path": "config/hooks/normal/9000-mi-linux-boot-branding.hook.binary",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "8d9b2890ceb9b871a02b8671fb1f564842e239f72cb62115688c1a7c07753de6",
+      "export_sha256": "8d9b2890ceb9b871a02b8671fb1f564842e239f72cb62115688c1a7c07753de6",
+      "original_git_blob": "8e99487e88a2f09b5060363dec96ef8dba34bc7a"
+    },
+    {
+      "path": "config/hooks/normal/9030-mi-linux-wallpapers-only.hook.chroot",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "f1df7b5ad6b7e450b38351e763a6b335a25e1c4d8a8a7d177fe268f22f80c60c",
+      "export_sha256": "f1df7b5ad6b7e450b38351e763a6b335a25e1c4d8a8a7d177fe268f22f80c60c",
+      "original_git_blob": "ac16dfbcc7cadf84f1a774643d63bc18d7f17341"
+    },
+    {
+      "path": "config/hooks/normal/9980-mi-required-app-manual.hook.chroot",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "fbfbd49114a3a0f6e8849f4dabdfd268b1d0e19595e38d2367e8c200a5f29b03",
+      "export_sha256": "fbfbd49114a3a0f6e8849f4dabdfd268b1d0e19595e38d2367e8c200a5f29b03",
+      "original_git_blob": "e25a6ea59383e8a3142496b92a4768a71fd7286d"
+    },
+    {
+      "path": "config/hooks/normal/9999-mi-clean-static-gate.hook.chroot",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "853a044032c414d500f74fd3995e381902d5725a6bf8a7f827cb4c9531944b32",
+      "export_sha256": "853a044032c414d500f74fd3995e381902d5725a6bf8a7f827cb4c9531944b32",
+      "original_git_blob": "985dab94a4aba974886f80fdc7786cd82e76cefd"
+    },
+    {
+      "path": "config/includes.chroot/etc/X11/default-display-manager",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "d4789869746ebc4ada9bd8c5abae3f1dfb24d94558309d151e8c0b1403b5178f",
+      "export_sha256": "d4789869746ebc4ada9bd8c5abae3f1dfb24d94558309d151e8c0b1403b5178f",
+      "original_git_blob": "8dc9fa8f3895f9f36bb0cf95cd62dcba78f7be41"
+    },
+    {
+      "path": "config/includes.chroot/etc/apt/apt.conf.d/20auto-upgrades",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "2b0d4c4924428a54a1191fc4f2eb720451cb9e56577a16cffecf178436a0ec79",
+      "export_sha256": "2b0d4c4924428a54a1191fc4f2eb720451cb9e56577a16cffecf178436a0ec79",
+      "original_git_blob": "5bf85d3de1e222fe821d65aefc39c38e421006b7"
+    },
+    {
+      "path": "config/includes.chroot/etc/apt/apt.conf.d/52mi-linux-unattended-upgrades",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "5bbda8f1bcbdd46d8168c3f73afdca140bac0f31ba7e67c2e2932aee23bf8280",
+      "export_sha256": "5bbda8f1bcbdd46d8168c3f73afdca140bac0f31ba7e67c2e2932aee23bf8280",
+      "original_git_blob": "7d8f0d5774ba4711bac4c41077787bc56f426c90"
+    },
+    {
+      "path": "config/includes.chroot/etc/apt/apt.conf.d/99mi-linux-snapshot-policy",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "ab261cbc00b3a963d99040730b547aee3d02b7e443bf217126c6f12958322985",
+      "export_sha256": "ab261cbc00b3a963d99040730b547aee3d02b7e443bf217126c6f12958322985",
+      "original_git_blob": "6077ef174772e474e1658990e874f3ca43faf309"
+    },
+    {
+      "path": "config/includes.chroot/etc/apt/preferences.d/mi-linux-origins",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "859e54508668352707dd5b35913406c06b3448c7228dd9696d45b469d747fe0b",
+      "export_sha256": "859e54508668352707dd5b35913406c06b3448c7228dd9696d45b469d747fe0b",
+      "original_git_blob": "26092ae884f1b7e145e9dbf1aa1b7183d2c82ac1"
+    },
+    {
+      "path": "config/includes.chroot/etc/apt/sources.list.d/debian.sources",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "9ecb6ba52915c8c629a7921fc00887345eedaa829df3a3635c827ed455600aca",
+      "export_sha256": "9ecb6ba52915c8c629a7921fc00887345eedaa829df3a3635c827ed455600aca",
+      "original_git_blob": "dc8ffceb723edd5f55a86b405c9def0b465d3b5c"
+    },
+    {
+      "path": "config/includes.chroot/etc/apt/sources.list.d/mi-linux.sources",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "ab972105e6eb8a5882d8446f3ee24c2e053c3b9d8896e55613898fd19fc507e3",
+      "export_sha256": "ab972105e6eb8a5882d8446f3ee24c2e053c3b9d8896e55613898fd19fc507e3",
+      "original_git_blob": "a8490d59e6fad6bf3b860d08ad0870b842fb150b"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/branding/mi-linux/branding.desc",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "b2060de40a2c66fa8cf64c1a68ea9e206a33575ba4fb672b894f9319c329904e",
+      "export_sha256": "b2060de40a2c66fa8cf64c1a68ea9e206a33575ba4fb672b894f9319c329904e",
+      "original_git_blob": "1365ecea76b4340e1d731daeba6b44f76559ba4f"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/branding/mi-linux/show.qml",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "d02f00185cc600a730883e957945798462cf2fba7457a3acfc061011ccc7b8b3",
+      "export_sha256": "d02f00185cc600a730883e957945798462cf2fba7457a3acfc061011ccc7b8b3",
+      "original_git_blob": "6184f7fedfa01604029a4f235c6b5b366d312e64"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/modules/bootloader.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "f90d1a734d6e3ea4bc84680192b2ee3b3afd02164eb4cfd2e67d3a506ab68d75",
+      "export_sha256": "f90d1a734d6e3ea4bc84680192b2ee3b3afd02164eb4cfd2e67d3a506ab68d75",
+      "original_git_blob": "e2e6dc834864c8e260a7e41b30bb886cd5d24a87"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/modules/displaymanager.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "8b582e77614e69d42ed7be8683487b7c4013efe6c1a168cb6e09c57984fa9fa9",
+      "export_sha256": "8b582e77614e69d42ed7be8683487b7c4013efe6c1a168cb6e09c57984fa9fa9",
+      "original_git_blob": "8f8e9c704fd08e7f8f4f26e159f2e2eb8547c175"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/modules/finished.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "c9fa3b555c22735852b7d07ca38dcc3e4604c64142cf474b84d8c2d32b230e2a",
+      "export_sha256": "c9fa3b555c22735852b7d07ca38dcc3e4604c64142cf474b84d8c2d32b230e2a",
+      "original_git_blob": "188edf0914ce1a7b253d7ab5d0a3e66e5c5f6d49"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/modules/fstab.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "f92c4c090142301daa928338b54bf38341c4494ca4ba06f850ce7d5b525e6cac",
+      "export_sha256": "f92c4c090142301daa928338b54bf38341c4494ca4ba06f850ce7d5b525e6cac",
+      "original_git_blob": "c764aea1b268712d88f929628e1d81d46bc98569"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/modules/luksopenswaphookcfg.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "8f98b3607b394ef6c46012376b3bb177da502f5674ab6c307b84f3f37878840f",
+      "export_sha256": "8f98b3607b394ef6c46012376b3bb177da502f5674ab6c307b84f3f37878840f",
+      "original_git_blob": "f5610cd7ce40361c6e0674a3aee090f930fb8193"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/modules/machineid.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "12af65269141e0090a9fe6cdcbe3bbe4bf7e1e3d81711af019991f86c6809ea2",
+      "export_sha256": "12af65269141e0090a9fe6cdcbe3bbe4bf7e1e3d81711af019991f86c6809ea2",
+      "original_git_blob": "fa3527fcfa546e60d6b967572c993517c3431640"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/modules/mount.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "849ffdc7b3cd2a5e9aaa23fc3228d529fe58573a570a34c1e5b2e5ca7153085b",
+      "export_sha256": "849ffdc7b3cd2a5e9aaa23fc3228d529fe58573a570a34c1e5b2e5ca7153085b",
+      "original_git_blob": "ae17dcf20786d65847f33468155e7596e7789357"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/modules/packages.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "b3be308cfac38e1c45b9348cdfeab17d909d8e00a8aa92a7b6d397b61a7cbcf0",
+      "export_sha256": "b3be308cfac38e1c45b9348cdfeab17d909d8e00a8aa92a7b6d397b61a7cbcf0",
+      "original_git_blob": "e18bae0cf240fa9dd935f213561ddd87c19c083e"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/modules/partition.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "1187fbae97d604b79056bd87aa3c2626e05782f1d2996e5b5e20c820f0f9aeb6",
+      "export_sha256": "1187fbae97d604b79056bd87aa3c2626e05782f1d2996e5b5e20c820f0f9aeb6",
+      "original_git_blob": "5bba6b501b75667e030088364cf8c9784ea5b1ab"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/modules/unpackfs.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "8313d4cd7b0e3c887458216af613bfb44add32c0537e4db009dc99eaba0a227a",
+      "export_sha256": "8313d4cd7b0e3c887458216af613bfb44add32c0537e4db009dc99eaba0a227a",
+      "original_git_blob": "833a68bbd03aaf6183e4456729d1509bf12ea930"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/modules/users.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "9eeef4084d79841df86281a37b9894dd97d107c02e0fdacc962a122574b6a8ce",
+      "export_sha256": "9eeef4084d79841df86281a37b9894dd97d107c02e0fdacc962a122574b6a8ce",
+      "original_git_blob": "41a05e8f310916f0bf68fd972a23a32335ae1cbf"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/modules/welcome.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "7a6266f3e0a88f72e715e58768084e8f14917ea2bcfe0e0db21373505dd3be9b",
+      "export_sha256": "7a6266f3e0a88f72e715e58768084e8f14917ea2bcfe0e0db21373505dd3be9b",
+      "original_git_blob": "ee36aaa8d6624ae2e7aca69fcdd9e010c3633542"
+    },
+    {
+      "path": "config/includes.chroot/etc/calamares/settings.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "5a6a38709e6954cc152d8375abdc95bcbd00908c9b6089a18c87f6375969ea06",
+      "export_sha256": "5a6a38709e6954cc152d8375abdc95bcbd00908c9b6089a18c87f6375969ea06",
+      "original_git_blob": "6deae6d934b057cef5769f00ab4dd473ee293ae7"
+    },
+    {
+      "path": "config/includes.chroot/etc/dconf/db/gdm.d/00-mi-linux-greeter",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "2cff5942454c0b8930d9a42fe2fee0bd40df4e4fb3a0ce2115c5f8c18012930e",
+      "export_sha256": "2cff5942454c0b8930d9a42fe2fee0bd40df4e4fb3a0ce2115c5f8c18012930e",
+      "original_git_blob": "5446df853bcb4219570f9d173bb9f4b8eee259e5"
+    },
+    {
+      "path": "config/includes.chroot/etc/dconf/db/gdm.d/99-mi-linux-wallpaper-sync",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "de5e54e20732366111fb0153e9697ab1eb51b6cfb6eb32d1c0d4abad6f092af8",
+      "export_sha256": "de5e54e20732366111fb0153e9697ab1eb51b6cfb6eb32d1c0d4abad6f092af8",
+      "original_git_blob": "985c9bdefb7ecae87651aa86aa7292d7b8b18707"
+    },
+    {
+      "path": "config/includes.chroot/etc/dconf/db/local.d/00-mi-linux-defaults",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "856b80825b2425b5d0a3bec900e61695a8f5761da0907dba7466ea41e4b0be6b",
+      "export_sha256": "856b80825b2425b5d0a3bec900e61695a8f5761da0907dba7466ea41e4b0be6b",
+      "original_git_blob": "0a916086560026fd5e0ed53b8467d7d18be28119"
+    },
+    {
+      "path": "config/includes.chroot/etc/dconf/db/local.d/00-mi-live-session",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "9d90ba2d56a2c8058d304609c63fa39bb563bae8ce79ee8b93f83de3e1b9755b",
+      "export_sha256": "9d90ba2d56a2c8058d304609c63fa39bb563bae8ce79ee8b93f83de3e1b9755b",
+      "original_git_blob": "6f75104ddcaee4a2cd3aadd328abb44ec9415771"
+    },
+    {
+      "path": "config/includes.chroot/etc/dconf/profile/gdm",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "296f02e870f39e8122201695c669d52edf80208fd6fe955e32ce142ca960f959",
+      "export_sha256": "296f02e870f39e8122201695c669d52edf80208fd6fe955e32ce142ca960f959",
+      "original_git_blob": "817afc52734f86ab14bc49a235b59f65fc32898f"
+    },
+    {
+      "path": "config/includes.chroot/etc/dconf/profile/user",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "51eec44d50e4f6ec4ba887f1420077e60170a936f71d1a677bbab90b5d4b4bcd",
+      "export_sha256": "51eec44d50e4f6ec4ba887f1420077e60170a936f71d1a677bbab90b5d4b4bcd",
+      "original_git_blob": "aca0641f52a51cb922d107396deb358187410231"
+    },
+    {
+      "path": "config/includes.chroot/etc/default/locale",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "2182d33b6d5dd854b914ea79cdb3724cea3960ebdff2446749949141e302fdbb",
+      "export_sha256": "2182d33b6d5dd854b914ea79cdb3724cea3960ebdff2446749949141e302fdbb",
+      "original_git_blob": "a708ec4b67ab82466a0256c8332bfdf863a5a5ce"
+    },
+    {
+      "path": "config/includes.chroot/etc/pam.d/systemd-user",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "d8cc0f28d9cfef9ce96b78a4c03719d0105c34c19e3a85343d6d28062981f621",
+      "export_sha256": "d8cc0f28d9cfef9ce96b78a4c03719d0105c34c19e3a85343d6d28062981f621",
+      "original_git_blob": "93708e2c9430f6d96029c3fc0f4ca3b2d1eaad10"
+    },
+    {
+      "path": "config/includes.chroot/etc/skel/Desktop/Welcome to MI Linux.desktop",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "35f04964df7c36d2f59892e018febd8dbfcdc030058116e9a9e8a5ae79e01364",
+      "export_sha256": "35f04964df7c36d2f59892e018febd8dbfcdc030058116e9a9e8a5ae79e01364",
+      "original_git_blob": "32042d88d27f143c8e77dfe94cab4a55bae15e23"
+    },
+    {
+      "path": "config/includes.chroot/etc/systemd/system/mi-linux-clamav-full-scan.service",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "cbaaa470e9cd17d54a304701516f4c927c776b6a2d80e6babe7848b2e3cf8340",
+      "export_sha256": "cbaaa470e9cd17d54a304701516f4c927c776b6a2d80e6babe7848b2e3cf8340",
+      "original_git_blob": "bea0485c5c05f61b753cfd483860998dafc13c76"
+    },
+    {
+      "path": "config/includes.chroot/etc/systemd/system/mi-linux-clamav-full-scan.timer",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "b7417ca0c609f234299056506c40026fbf1891bd99c1b8fa89810ecf08f373d9",
+      "export_sha256": "b7417ca0c609f234299056506c40026fbf1891bd99c1b8fa89810ecf08f373d9",
+      "original_git_blob": "8c0292267b51316947b64ad53ca34304dac791f5"
+    },
+    {
+      "path": "config/includes.chroot/etc/systemd/system/mi-linux-clamav-quick-scan.service",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "d106696be91409981fc106a159b71021ac86c7cf8e38f5f055db3b2eaa2916e7",
+      "export_sha256": "d106696be91409981fc106a159b71021ac86c7cf8e38f5f055db3b2eaa2916e7",
+      "original_git_blob": "335c2a6e72dd75eafd48a52315b71ebded13a54c"
+    },
+    {
+      "path": "config/includes.chroot/etc/systemd/system/mi-linux-clamav-quick-scan.timer",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "69e5d80a48cce5e3abc3411b2b7abcd64c105819eae8f4d1aa8c390ebddb9b8e",
+      "export_sha256": "69e5d80a48cce5e3abc3411b2b7abcd64c105819eae8f4d1aa8c390ebddb9b8e",
+      "original_git_blob": "650a04831ec269d3b6998bd5a0cf1ec67f37b933"
+    },
+    {
+      "path": "config/includes.chroot/etc/systemd/system/mi-linux-rootkit-scan.service",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "8d370997f8fdc90342792ab7fe3bffa00c7e0cc333a588815a12d04e4cd31f1c",
+      "export_sha256": "8d370997f8fdc90342792ab7fe3bffa00c7e0cc333a588815a12d04e4cd31f1c",
+      "original_git_blob": "b8998e9c665dd785d1e3dfcd49ef6107a78ed0b6"
+    },
+    {
+      "path": "config/includes.chroot/etc/systemd/system/mi-linux-rootkit-scan.timer",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "b2241370f0cd99f5405d54f41c5f2e86cf063f41283dc1758e4e9b57f3a29720",
+      "export_sha256": "b2241370f0cd99f5405d54f41c5f2e86cf063f41283dc1758e4e9b57f3a29720",
+      "original_git_blob": "3c8cc56ff04e4e521bb039629abe470e6305a10c"
+    },
+    {
+      "path": "config/includes.chroot/etc/xdg/autostart/calamares-desktop-icon.desktop",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "fa16fc9664563ddba5fa057079c1cb6d1c766e8a85f950b6d749c25b4c37a83c",
+      "export_sha256": "fa16fc9664563ddba5fa057079c1cb6d1c766e8a85f950b6d749c25b4c37a83c",
+      "original_git_blob": "8b0f5c1bd704cdf64cf39f07b529f42c49cc086c"
+    },
+    {
+      "path": "config/includes.chroot/etc/xdg/mimeapps.list",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "97714f9202fbe5716b5f4f94369132e8cc3396ba85e2cc4e6020d80995713cee",
+      "export_sha256": "97714f9202fbe5716b5f4f94369132e8cc3396ba85e2cc4e6020d80995713cee",
+      "original_git_blob": "a8041837752c3a665bba5f835af49ab14e2c2345"
+    },
+    {
+      "path": "config/includes.chroot/usr/bin/add-calamares-desktop-icon",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "a098e83be8eab64a2b6276a604b9fac48cab383a20e01328df31ba4354bb550f",
+      "export_sha256": "a098e83be8eab64a2b6276a604b9fac48cab383a20e01328df31ba4354bb550f",
+      "original_git_blob": "19e103e89add73ddc784627a340482a4b4d27f4c"
+    },
+    {
+      "path": "config/includes.chroot/usr/bin/calamares-install-debian",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "f11b09c83560600810acc797c0c39419f1a9b2e7e64cc7bd0613be8dfbf4f6cc",
+      "export_sha256": "f11b09c83560600810acc797c0c39419f1a9b2e7e64cc7bd0613be8dfbf4f6cc",
+      "original_git_blob": "3c42431d2636b0b825f1e0ffeab8244f105cfe5d"
+    },
+    {
+      "path": "config/includes.chroot/usr/lib/mi-linux/mi_schema_policy.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "01e7140d02e950b8bf04dcbb547abeee7d549832878ae188fd5d2d1c4985f4c4",
+      "export_sha256": "01e7140d02e950b8bf04dcbb547abeee7d549832878ae188fd5d2d1c4985f4c4",
+      "original_git_blob": "2c2dbfa311a2e5396d59bf95af997883026dd01c"
+    },
+    {
+      "path": "config/includes.chroot/usr/lib/mi-linux/mi_source_account_guard.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "4600026036d30a29ad2e1458125c4a4fe8f66d1b02876cc7ee6c5374bd1c6865",
+      "export_sha256": "4600026036d30a29ad2e1458125c4a4fe8f66d1b02876cc7ee6c5374bd1c6865",
+      "original_git_blob": "c27f063a8c9ab0729dba29a21b234fab6dfbf3e5"
+    },
+    {
+      "path": "config/includes.chroot/usr/lib/mi-linux/verify-clean-build.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "b85579a69b4569641aafc1003926aeddb954925705e23fc44856922c2f221c54",
+      "export_sha256": "b85579a69b4569641aafc1003926aeddb954925705e23fc44856922c2f221c54",
+      "original_git_blob": "ef03fb4d7db71459c9268bbff59af439cd180ff0"
+    },
+    {
+      "path": "config/includes.chroot/usr/local/sbin/mi-linux-security-scan",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "884c90096472540d3d293ea8438ffba4cf4d6c04f7eac8ed987fbcf37952d6b7",
+      "export_sha256": "884c90096472540d3d293ea8438ffba4cf4d6c04f7eac8ed987fbcf37952d6b7",
+      "original_git_blob": "22a443077e4b6b2f39116448d7104eccdd9dac26"
+    },
+    {
+      "path": "config/includes.chroot/usr/share/applications/calamares-install-debian.desktop",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "0cb0e308cc8460f8d8e0ec56f7886f242904228a908a9747d8f1213909e540f9",
+      "export_sha256": "0cb0e308cc8460f8d8e0ec56f7886f242904228a908a9747d8f1213909e540f9",
+      "original_git_blob": "e25fc48bdb1b543457d97b8ea9262410e96e0869"
+    },
+    {
+      "path": "config/includes.chroot/usr/share/applications/mi-linux-update-manager.desktop",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "0f2726064f0dade95f07744904814e06bf32f64c3c421d35f468ad9de5750c3f",
+      "export_sha256": "0f2726064f0dade95f07744904814e06bf32f64c3c421d35f468ad9de5750c3f",
+      "original_git_blob": "0cf3643e9fc3247bdc02bda61316e714e50a5d1f"
+    },
+    {
+      "path": "config/includes.chroot/usr/share/applications/mi-linux-welcome.desktop",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "1cae1e9bc494583f6b212adf3cb777ed25dbd56a24b1a936c545f62f7c2545e9",
+      "export_sha256": "1cae1e9bc494583f6b212adf3cb777ed25dbd56a24b1a936c545f62f7c2545e9",
+      "original_git_blob": "e83f4c547736634f0e957d8799ec30c12a98810c"
+    },
+    {
+      "path": "config/includes.chroot/usr/share/calamares/helpers/calamares-sources-final",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "ebd17e3ffb961564637376cbb4134a67cb247b60ed4ff084b8dca07beca6a2b8",
+      "export_sha256": "ebd17e3ffb961564637376cbb4134a67cb247b60ed4ff084b8dca07beca6a2b8",
+      "original_git_blob": "c3c425e11cb996ac21b4ef8f3ca32d7cf40c3f37"
+    },
+    {
+      "path": "config/includes.chroot/usr/share/calamares/helpers/calamares-sources-media",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "9f192177811cd87d08f533fc05daad3fa9f111d85bd22308fbdab7b6d74d208d",
+      "export_sha256": "9f192177811cd87d08f533fc05daad3fa9f111d85bd22308fbdab7b6d74d208d",
+      "original_git_blob": "a9a4796235d52192e3e47cbd9f4845dd71f4f723"
+    },
+    {
+      "path": "config/includes.chroot/usr/share/glib-2.0/schemas/99_mi-linux_defaults.gschema.override",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "2713ad6679648a41b6a2783b3d32207336969f67b2d8635b4e7082a8cce367b7",
+      "export_sha256": "2713ad6679648a41b6a2783b3d32207336969f67b2d8635b4e7082a8cce367b7",
+      "original_git_blob": "5b8bd5f71227da1ac968da736f23c6c069cf3bfa"
+    },
+    {
+      "path": "config/includes.chroot/usr/share/plymouth/themes/mi-linux/mi-linux-boot-splash.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "1e26b3423f5f43af5be2a88c375e38232bbd4db1d5ad6e7f82d02b2605fe2567",
+      "export_sha256": "1e26b3423f5f43af5be2a88c375e38232bbd4db1d5ad6e7f82d02b2605fe2567",
+      "original_git_blob": "14bd76819f85ab7917adce0c3721355b69f38e66"
+    },
+    {
+      "path": "config/includes.chroot/usr/share/plymouth/themes/mi-linux/mi-linux.plymouth",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "1a0925dd92dbd9ebf2bb408de0961459eab99957f9e95404a0cb1840b5b447e6",
+      "export_sha256": "1a0925dd92dbd9ebf2bb408de0961459eab99957f9e95404a0cb1840b5b447e6",
+      "original_git_blob": "1451d8f8119939f1037c1ed4be4e6e5be742db0e"
+    },
+    {
+      "path": "config/includes.chroot/usr/share/plymouth/themes/mi-linux/mi-linux.script",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "0be645591a52e8458f6f2cc8d2dec9e175a38017a8d397cdb0791f4ec3368a99",
+      "export_sha256": "0be645591a52e8458f6f2cc8d2dec9e175a38017a8d397cdb0791f4ec3368a99",
+      "original_git_blob": "f3e24cb327f652c519fff7bb319a18c2df1aab9f"
+    },
+    {
+      "path": "config/includes.chroot/usr/share/xsessions/mi-linux-gnome.desktop",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "50e5db8fade5c129358af15145746b7b8720eb35abed920b271e3b0c8c50cfd3",
+      "export_sha256": "50e5db8fade5c129358af15145746b7b8720eb35abed920b271e3b0c8c50cfd3",
+      "original_git_blob": "668606ce7f2b7777b0e8110d8c85f3bbd1382598"
+    },
+    {
+      "path": "config/package-lists/approved-uefi.list.chroot",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "262f0378e543983a94f5fdf3864952ed2c80133966e5139e58219c13d1f18475",
+      "export_sha256": "262f0378e543983a94f5fdf3864952ed2c80133966e5139e58219c13d1f18475",
+      "original_git_blob": "8b93ce855dab71408ea1ff93cf62e0aeab599761"
+    },
+    {
+      "path": "config/package-lists/mi-linux-base.list.chroot",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "eec05c9d6f936ac43b83efb6fd26112ff39674834a2747b6a6618a836f03c520",
+      "export_sha256": "eec05c9d6f936ac43b83efb6fd26112ff39674834a2747b6a6618a836f03c520",
+      "original_git_blob": "fd0d269f2106f20efaec7257e2c6e7cdb2fd5509"
+    },
+    {
+      "path": "docs/CREATE-BOOTABLE-USB.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "d6a03e294e52f1fe4a5860d6b7f730653131ab807414dd57a69c454345482fbc",
+      "original_git_blob": "619aa5452cb1608b9a5032a22c8f16769b77054a"
+    },
+    {
+      "path": "docs/FOUNDER-SPEC.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "c793a4d3c97cd7271ee10044117b7077153b96182dadf6995b75c17c7fcd702c",
+      "original_git_blob": "73d2ead6d4853260a9496d28f08675a508bd242e"
+    },
+    {
+      "path": "docs/GOOGLE-SEARCH-CONSOLE.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "06320d5777845a405df1252cd8443bbed03fe39b119b6459009aad80acbebe2a",
+      "original_git_blob": "2291546dfd2401e807ec1a722bae0e98835ea085"
+    },
+    {
+      "path": "docs/INSTALL.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "39c485f803c98c21c4546c8617c8148b4ffdb9d95a30e6e94c5c9d650b5aff10",
+      "original_git_blob": "3955254634faf6c970f98d6f8445792d1b1033eb"
+    },
+    {
+      "path": "docs/INSTALLER-OPTION-C.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "3b93dd514583d72a3fe550bcac800a779d65b6ee454ede56a0df83c68f381a9c",
+      "original_git_blob": "11314f40dc835a29307b2417f62a81f7991d57c7"
+    },
+    {
+      "path": "docs/KNOWN-ISSUES.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "69deef51ef09fd521ba68e17921751ad7ac2bb21b3e06b29fb2ffc1489e8ff6e",
+      "original_git_blob": "db51e19f51dfab79ab94ced830ec342390570c3d"
+    },
+    {
+      "path": "docs/MAIL-DEFAULT-MIGRATION.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "f43675365662d23d4f212e7fd9dd6e454138161ae31954b8511300a9dbdc947b",
+      "original_git_blob": "e7cb7b78ea8fb4ac16851a031bc186d2a4433408"
+    },
+    {
+      "path": "docs/MI-SETTINGS.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "48f8bc1f690647ff34f2f5539e879f771664e38e440e039df5ad085cc973ecad",
+      "original_git_blob": "cc9fa6b516893fac82aca4752169b329acb6dfb0"
+    },
+    {
+      "path": "docs/QUARTERLY-ISO-REBUILD.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "513ed889ea2f6feac9360f8b0c1e874b8647ac45d709867291cc8dd9bb075bda",
+      "original_git_blob": "599e6e5a1b0990eba858e5474af7722ef17f271c"
+    },
+    {
+      "path": "docs/QUARTERLY-ROLLING-RELEASE.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "a8a14798b3e1ba112945f9db594f282baf15056d111f1195f42466526f623b12",
+      "original_git_blob": "416bb82ec7e7d41524f3bb8a9eb0bdd4669dc513"
+    },
+    {
+      "path": "docs/RELEASE-CHECKLIST.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "a504d009669ef29603064d186fccb86c5b9b7ec749d8d958c390bac5da17d9f2",
+      "original_git_blob": "d2b427cb7b1c55ed2a8db87a977762b2b78acdc3"
+    },
+    {
+      "path": "docs/STABLE-GNOME-DESKTOP.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "462a594c1ac3da5176373d259bcfdf88cfa42bde8dd532d089d5113071674879",
+      "original_git_blob": "bf07f22db6f6abea3b2edfceba821f4675533499"
+    },
+    {
+      "path": "docs/UPDATE-SERVER.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "57909c9b249c366560a451de6f268be7484dfb8a35c2190be787575ba8505a95",
+      "original_git_blob": "ac3b23e800dfc7ca3f12b905e75c39d9f724140f"
+    },
+    {
+      "path": "docs/founder-build-sources.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "c1d7c3e84f2ffd0612b810ff7e346262aa8b63a1a6c1b77f4e09581d7a316066",
+      "export_sha256": "c1d7c3e84f2ffd0612b810ff7e346262aa8b63a1a6c1b77f4e09581d7a316066",
+      "original_git_blob": "2e882d2657e1a2e7d279386db109d54252cae304"
+    },
+    {
+      "path": "docs/printing-snapshot-audit.json",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "a1c3df4f7505be247612b8a857010c6538ac496e265c8ad7c25c9e7251210097",
+      "export_sha256": "a1c3df4f7505be247612b8a857010c6538ac496e265c8ad7c25c9e7251210097",
+      "original_git_blob": "f3cc83ff34b470ac868daa1950b1b4e858fbbdda"
+    },
+    {
+      "path": "docs/printing-snapshot-coverage.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "ec3003ed147148e87d1b01933b4968a54723ea3ff97c8ad1357aa634b68f89d0",
+      "export_sha256": "ec3003ed147148e87d1b01933b4968a54723ea3ff97c8ad1357aa634b68f89d0",
+      "original_git_blob": "7073393d13e753ad6fbf23946945058432a4cd33"
+    },
+    {
+      "path": "docs/schema-discovery.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "4037acd769430bacc3c4fdd228b7e421467575ac5851bc25259f8e6dcc702165",
+      "export_sha256": "4037acd769430bacc3c4fdd228b7e421467575ac5851bc25259f8e6dcc702165",
+      "original_git_blob": "dc55400f0a43be7dd4cbfe7bf31bdc5966268224"
+    },
+    {
+      "path": "local/live-build/scripts/build",
+      "type": "symlink",
+      "mode": "0o777",
+      "action": "retained",
+      "original_sha256": "c277621db5ef088a93b7530d07b6fd5f00056ee675dfea3e7bfa641cc5edce6d",
+      "target": "/usr/lib/live/build",
+      "export_sha256": "c277621db5ef088a93b7530d07b6fd5f00056ee675dfea3e7bfa641cc5edce6d",
+      "original_git_blob": "1619d73e13e9cc9c021d580762e7c576d4c82cd2"
+    },
+    {
+      "path": "local/live-build/scripts/build.sh",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "024cad320fa3563d07aa6e3ddfe3c8eee4ba1dcd85b2d467b537ae099d06306d",
+      "export_sha256": "024cad320fa3563d07aa6e3ddfe3c8eee4ba1dcd85b2d467b537ae099d06306d",
+      "original_git_blob": "555c0c53b7efb5b8b09be51d3e6acd29a03d0412"
+    },
+    {
+      "path": "local/live-build/share",
+      "type": "symlink",
+      "mode": "0o777",
+      "action": "retained",
+      "original_sha256": "464325923f20f2d8d38275720f6953937428628a5b8598d9e9f1c92f9166f60c",
+      "target": "/usr/share/live/build",
+      "export_sha256": "464325923f20f2d8d38275720f6953937428628a5b8598d9e9f1c92f9166f60c",
+      "original_git_blob": "bc8b20a49c23458da51fb40134a2a9694ff43400"
+    },
+    {
+      "path": "packages/mi-desktop-settings/debian/changelog",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "6e5fe394bf481f6f78789d1a78dd39f1fca731229c9ae31c3ac7e6610d6c79f7",
+      "export_sha256": "6e5fe394bf481f6f78789d1a78dd39f1fca731229c9ae31c3ac7e6610d6c79f7",
+      "original_git_blob": "4556e31f20a359e59a6d1a3a06025f50e51f8f54"
+    },
+    {
+      "path": "packages/mi-desktop-settings/debian/control",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "be83e91ca8a174e0cf0dcc6fdb9353bbc59ee775b8e2fa2cc25579e36e99dde8",
+      "export_sha256": "be83e91ca8a174e0cf0dcc6fdb9353bbc59ee775b8e2fa2cc25579e36e99dde8",
+      "original_git_blob": "341ad2b7d4b5e3f6ffc36087a67bfe646901403a"
+    },
+    {
+      "path": "packages/mi-desktop-settings/debian/copyright",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "9612b45e1b2a8c6d0d9d9f06a2b4c45bddca997c27383d4eb45482f8eb907515",
+      "export_sha256": "9612b45e1b2a8c6d0d9d9f06a2b4c45bddca997c27383d4eb45482f8eb907515",
+      "original_git_blob": "b3bbf1e4468644073ff9944b1b88489a477f33a2"
+    },
+    {
+      "path": "packages/mi-desktop-settings/debian/install",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "6e9acd2c2b8d36c02a5a07dad77ea5d73ae4e94c339d6353c8eff8648b95661c",
+      "export_sha256": "6e9acd2c2b8d36c02a5a07dad77ea5d73ae4e94c339d6353c8eff8648b95661c",
+      "original_git_blob": "92753371f8eed42aa5c77966f705c08b2e596ee5"
+    },
+    {
+      "path": "packages/mi-desktop-settings/debian/rules",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "4fef4f4b2f5fd23e82c353ed87cbb7f9707baf7db84d504e5bc49aa42759e290",
+      "export_sha256": "4fef4f4b2f5fd23e82c353ed87cbb7f9707baf7db84d504e5bc49aa42759e290",
+      "original_git_blob": "d5a9cd2e5958327084da6c10419659c5587a0459"
+    },
+    {
+      "path": "packages/mi-desktop-settings/debian/source/format",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a",
+      "export_sha256": "1be7080d72e6b566df3e236ce2c55efdfbbb8fa1c972d825e5b672ff8773be1a",
+      "original_git_blob": "163aaf8d82b6c54f23c45f32895dbdfdcc27b047"
+    },
+    {
+      "path": "packages/mi-desktop-settings/mi-desktop-settings.desktop",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "9154703bfc7ada0d045888258f8e0c256edecb7de1644bf8260b7ca2bcad637c",
+      "export_sha256": "9154703bfc7ada0d045888258f8e0c256edecb7de1644bf8260b7ca2bcad637c",
+      "original_git_blob": "bcad0ecefe47a6ad6ec3c0b623daebaf96d57ba7"
+    },
+    {
+      "path": "packages/mi-linux-archive-keyring/debian/changelog",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "0465e0bdd4ea1a0cd31b9e40fbe7dce542a983991e085a2ab818acd053b91e84",
+      "export_sha256": "0465e0bdd4ea1a0cd31b9e40fbe7dce542a983991e085a2ab818acd053b91e84",
+      "original_git_blob": "f3aa78a1efc9ff2d21e9f12a7efa697db0040b88"
+    },
+    {
+      "path": "packages/mi-linux-archive-keyring/debian/control",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "ad209baffcffb4bbd0e4520998b4e365cde7402764b33379e236fc9704c10004",
+      "export_sha256": "ad209baffcffb4bbd0e4520998b4e365cde7402764b33379e236fc9704c10004",
+      "original_git_blob": "fbc7fdbb73dfd32615a3f7bda090ca635451e8a6"
+    },
+    {
+      "path": "packages/mi-linux-archive-keyring/debian/install",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "bdf6c55cb3d166c957aa81f0ccc3cd7101039d4aecf8208ad74b452f65b21153",
+      "export_sha256": "bdf6c55cb3d166c957aa81f0ccc3cd7101039d4aecf8208ad74b452f65b21153",
+      "original_git_blob": "5504901ff48493e5c7ad620c056d5b028d206c6d"
+    },
+    {
+      "path": "packages/mi-linux-archive-keyring/debian/rules",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "export_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "original_git_blob": "cbe925d7587131c8ec8761915930894c60c096fd"
+    },
+    {
+      "path": "packages/mi-linux-archive-keyring/mi-linux-archive-keyring.gpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "778a76628d2897b4a08af703c67366cb9ece6d13f67d3ddca74191000d9ba3ec",
+      "export_sha256": "778a76628d2897b4a08af703c67366cb9ece6d13f67d3ddca74191000d9ba3ec",
+      "original_git_blob": "f3e5a34cdd9115d592a0db8c6a173203205f86a5"
+    },
+    {
+      "path": "packages/mi-linux-branding/assets/hicolor/128x128/apps/mannindustries-menu-emblem.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "b859f41ee35fae29e87620e2795f58fdb1da785edd5ff7fe7d8025e1187a9ad1",
+      "export_sha256": "b859f41ee35fae29e87620e2795f58fdb1da785edd5ff7fe7d8025e1187a9ad1",
+      "original_git_blob": "0d72e5b2d27ee3bac121539d351865ca2f721644"
+    },
+    {
+      "path": "packages/mi-linux-branding/assets/hicolor/16x16/apps/mannindustries-menu-emblem.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "7f6f97335ea3859d4d3ad23ca2eca4da1a87d2c8d4268761ce5d11e721cfb7d7",
+      "export_sha256": "7f6f97335ea3859d4d3ad23ca2eca4da1a87d2c8d4268761ce5d11e721cfb7d7",
+      "original_git_blob": "153f664cb734a050c62a3a415a6fb21eefe677a8"
+    },
+    {
+      "path": "packages/mi-linux-branding/assets/hicolor/22x22/apps/mannindustries-menu-emblem.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "e6b6eb50651a93412f909d399cf629db4bf4fca3e9278cbdf2230722a74fee2c",
+      "export_sha256": "e6b6eb50651a93412f909d399cf629db4bf4fca3e9278cbdf2230722a74fee2c",
+      "original_git_blob": "85e9ba1f97f4c6031a742b9016708ec6bfedf8c2"
+    },
+    {
+      "path": "packages/mi-linux-branding/assets/hicolor/24x24/apps/mannindustries-menu-emblem.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "8be349014efe98d82757ba13713ce9f2efe21ba08d98dcf579402b3611bea5b0",
+      "export_sha256": "8be349014efe98d82757ba13713ce9f2efe21ba08d98dcf579402b3611bea5b0",
+      "original_git_blob": "913134aa4f66bda7c15d10123263bcc802789a7e"
+    },
+    {
+      "path": "packages/mi-linux-branding/assets/hicolor/256x256/apps/mannindustries-menu-emblem.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "d6fcd74b339d49e2b3580be82849f63c94e2a75c02e510b352ad1703b159a413",
+      "export_sha256": "d6fcd74b339d49e2b3580be82849f63c94e2a75c02e510b352ad1703b159a413",
+      "original_git_blob": "c68d55920132eb7ac163de1cddbbef97c2de4729"
+    },
+    {
+      "path": "packages/mi-linux-branding/assets/hicolor/32x32/apps/mannindustries-menu-emblem.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "36e980b2dbd97519c2c1c9800682da8c4d927d7f151ecfe3649035b2a6ba3a14",
+      "export_sha256": "36e980b2dbd97519c2c1c9800682da8c4d927d7f151ecfe3649035b2a6ba3a14",
+      "original_git_blob": "837918d4bc04f954b96cde4491e202101c961003"
+    },
+    {
+      "path": "packages/mi-linux-branding/assets/hicolor/48x48/apps/mannindustries-menu-emblem.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "d42b987a56cd3546e8f806f80377986ba0c35ec5cf4d0ab82ec8884e6bde2e7c",
+      "export_sha256": "d42b987a56cd3546e8f806f80377986ba0c35ec5cf4d0ab82ec8884e6bde2e7c",
+      "original_git_blob": "42b5cc98825da69e3d49b6b95d886444840654b1"
+    },
+    {
+      "path": "packages/mi-linux-branding/assets/hicolor/64x64/apps/mannindustries-menu-emblem.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "a98a18fe973a02ebbd57821f0cc4a5fb922e737fda7b35a4879f731771d606fe",
+      "export_sha256": "a98a18fe973a02ebbd57821f0cc4a5fb922e737fda7b35a4879f731771d606fe",
+      "original_git_blob": "ece2490dbcee535cc5e73eccb146618a9ae133d0"
+    },
+    {
+      "path": "packages/mi-linux-branding/assets/mannindustries-menu-emblem.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "d6fcd74b339d49e2b3580be82849f63c94e2a75c02e510b352ad1703b159a413",
+      "export_sha256": "d6fcd74b339d49e2b3580be82849f63c94e2a75c02e510b352ad1703b159a413",
+      "original_git_blob": "c68d55920132eb7ac163de1cddbbef97c2de4729"
+    },
+    {
+      "path": "packages/mi-linux-branding/assets/mi-linux-boot-splash.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "1e26b3423f5f43af5be2a88c375e38232bbd4db1d5ad6e7f82d02b2605fe2567",
+      "export_sha256": "1e26b3423f5f43af5be2a88c375e38232bbd4db1d5ad6e7f82d02b2605fe2567",
+      "original_git_blob": "14bd76819f85ab7917adce0c3721355b69f38e66"
+    },
+    {
+      "path": "packages/mi-linux-branding/assets/mi-linux-boot-splash.svg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "b04b6e6fe81d382ddc1403128d22c75689c2c445ab6395195e479d4d39f3867e",
+      "export_sha256": "b04b6e6fe81d382ddc1403128d22c75689c2c445ab6395195e479d4d39f3867e",
+      "original_git_blob": "796fdf6a24f715ce7f630c44d92fa242d7bdf914"
+    },
+    {
+      "path": "packages/mi-linux-branding/debian/changelog",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "aaf6c82211175e100488ca86cbd216095daf52ab1cde51d95e786ac9203e8545",
+      "export_sha256": "aaf6c82211175e100488ca86cbd216095daf52ab1cde51d95e786ac9203e8545",
+      "original_git_blob": "8c1404d1c921d37e9c0c2509e32d823d0993f0f3"
+    },
+    {
+      "path": "packages/mi-linux-branding/debian/control",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "3e20085189fba2eb4e8bdfe7c674fb86300d569646f13f078457a9771058d047",
+      "export_sha256": "3e20085189fba2eb4e8bdfe7c674fb86300d569646f13f078457a9771058d047",
+      "original_git_blob": "7d5eb9551ae51ea11f0b7a2bd6be281dfb49ac2e"
+    },
+    {
+      "path": "packages/mi-linux-branding/debian/install",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "5fb1efa4835261b5518b54a68954f9dbee6614936cfe260a1d327f290e9bbdc3",
+      "export_sha256": "5fb1efa4835261b5518b54a68954f9dbee6614936cfe260a1d327f290e9bbdc3",
+      "original_git_blob": "5ce56f76c4697236e53846d81a8bdb1547d73b9e"
+    },
+    {
+      "path": "packages/mi-linux-branding/debian/rules",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "export_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "original_git_blob": "cbe925d7587131c8ec8761915930894c60c096fd"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/debian/changelog",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "6556d06e1b47602cff028b4062d6d31aab6f7b901fb09daac4c45419172a3fa5",
+      "export_sha256": "6556d06e1b47602cff028b4062d6d31aab6f7b901fb09daac4c45419172a3fa5",
+      "original_git_blob": "e2f470f3b5d33b2f896fc7d4bb382cdae1177722"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/debian/control",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "0f8240cee1aad73acab551bfef3f039d7ad8acef1aac65e121a5791e95c356d3",
+      "export_sha256": "0f8240cee1aad73acab551bfef3f039d7ad8acef1aac65e121a5791e95c356d3",
+      "original_git_blob": "52f3c476466d9a939e0d4db24f36e82bbb1d69dd"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/debian/install",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "d707b50df5a6a90ebbe46eb48a47761f3ddb2d7a9d22d5cf31e5be55929a9204",
+      "export_sha256": "d707b50df5a6a90ebbe46eb48a47761f3ddb2d7a9d22d5cf31e5be55929a9204",
+      "original_git_blob": "48ac51767bfc3b986f5acd1abbfcbeefea883cdd"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/debian/postinst",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "f4e9e51c276af995549046bd842433ced38f23e593bb08f1ff9bc01eaf03c0bf",
+      "export_sha256": "f4e9e51c276af995549046bd842433ced38f23e593bb08f1ff9bc01eaf03c0bf",
+      "original_git_blob": "64f542877ff679df529575581c92a4ef1bfa4028"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/debian/rules",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "export_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "original_git_blob": "cbe925d7587131c8ec8761915930894c60c096fd"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/apt/apt.conf.d/52mi-linux-unattended-upgrades",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "5bbda8f1bcbdd46d8168c3f73afdca140bac0f31ba7e67c2e2932aee23bf8280",
+      "export_sha256": "5bbda8f1bcbdd46d8168c3f73afdca140bac0f31ba7e67c2e2932aee23bf8280",
+      "original_git_blob": "7d8f0d5774ba4711bac4c41077787bc56f426c90"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/apt/apt.conf.d/99mi-linux-snapshot-policy",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "ab261cbc00b3a963d99040730b547aee3d02b7e443bf217126c6f12958322985",
+      "export_sha256": "ab261cbc00b3a963d99040730b547aee3d02b7e443bf217126c6f12958322985",
+      "original_git_blob": "6077ef174772e474e1658990e874f3ca43faf309"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/apt/sources.list.d/debian.sources",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "9ecb6ba52915c8c629a7921fc00887345eedaa829df3a3635c827ed455600aca",
+      "export_sha256": "9ecb6ba52915c8c629a7921fc00887345eedaa829df3a3635c827ed455600aca",
+      "original_git_blob": "dc8ffceb723edd5f55a86b405c9def0b465d3b5c"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/autostart/mi-linux-welcome.desktop",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "da858dd447dc3edceee3e58d71d0bb861191d5bb9a9fa5c223165f9dbeb6f55d",
+      "export_sha256": "da858dd447dc3edceee3e58d71d0bb861191d5bb9a9fa5c223165f9dbeb6f55d",
+      "original_git_blob": "d8463247cf2068c4ec4b9ba845fa17fcd230ba94"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/bin/mi-linux-wallpaper-sync-user",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "de01d3d2a523b71a38ae9cb7e8276c540fb7671b44ddaee1d82eb5bcb1958846",
+      "export_sha256": "de01d3d2a523b71a38ae9cb7e8276c540fb7671b44ddaee1d82eb5bcb1958846",
+      "original_git_blob": "c96a568a89107d0144964792b19b1d242c72d21e"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/dconf-gdm/99-mi-linux-wallpaper-sync",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "de5e54e20732366111fb0153e9697ab1eb51b6cfb6eb32d1c0d4abad6f092af8",
+      "export_sha256": "de5e54e20732366111fb0153e9697ab1eb51b6cfb6eb32d1c0d4abad6f092af8",
+      "original_git_blob": "985c9bdefb7ecae87651aa86aa7292d7b8b18707"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/dconf-locks/90-mannpro-gnome-hardening",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "7cf9d403dd0fdca66f0e172a8558bc260e47133e55ac2a049c2ee5aef5b4940b",
+      "export_sha256": "7cf9d403dd0fdca66f0e172a8558bc260e47133e55ac2a049c2ee5aef5b4940b",
+      "original_git_blob": "e0e11afcb086305478b333e702b5c329ab7c7298"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/dconf-profile-user",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "51eec44d50e4f6ec4ba887f1420077e60170a936f71d1a677bbab90b5d4b4bcd",
+      "export_sha256": "51eec44d50e4f6ec4ba887f1420077e60170a936f71d1a677bbab90b5d4b4bcd",
+      "original_git_blob": "aca0641f52a51cb922d107396deb358187410231"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/dconf/00-mi-linux-defaults",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "5351bb32af12c20d6467668120b51b6c4b6df0b0494ebfbba67828a1d7faf2b6",
+      "export_sha256": "5351bb32af12c20d6467668120b51b6c4b6df0b0494ebfbba67828a1d7faf2b6",
+      "original_git_blob": "ab77223c7b6acda5506e64946e7da674d3360e33"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/dconf/90-mannpro-gnome-hardening",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "bc52a3f2565163420b1c1c053631acd8c13ba0c34df6ddaf1692cba77707d7c5",
+      "export_sha256": "bc52a3f2565163420b1c1c053631acd8c13ba0c34df6ddaf1692cba77707d7c5",
+      "original_git_blob": "f421446072039f14b8f4f221489a8f062a2f001f"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/profile/gdm",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "296f02e870f39e8122201695c669d52edf80208fd6fe955e32ce142ca960f959",
+      "export_sha256": "296f02e870f39e8122201695c669d52edf80208fd6fe955e32ce142ca960f959",
+      "original_git_blob": "817afc52734f86ab14bc49a235b59f65fc32898f"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/profile/user",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "51eec44d50e4f6ec4ba887f1420077e60170a936f71d1a677bbab90b5d4b4bcd",
+      "export_sha256": "51eec44d50e4f6ec4ba887f1420077e60170a936f71d1a677bbab90b5d4b4bcd",
+      "original_git_blob": "aca0641f52a51cb922d107396deb358187410231"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/sbin/mi-linux-gdm-wallpaper-theme",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "871794934b1142b96e40834fb5cf395e9a035eb63ed7b7559ac22a027675aa09",
+      "export_sha256": "871794934b1142b96e40834fb5cf395e9a035eb63ed7b7559ac22a027675aa09",
+      "original_git_blob": "4705a2d18949b704ba8670d244a9df8336776162"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/sbin/mi-linux-wallpaper-sync-root",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "e8c5b39ec8c89f1549d7cb2c6079c8417be3de67d26db10d52356345582e44a9",
+      "export_sha256": "e8c5b39ec8c89f1549d7cb2c6079c8417be3de67d26db10d52356345582e44a9",
+      "original_git_blob": "e7ea4eeb66924db7b3dd8960e01284fe1cdfd3d3"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/skel/.config/gtk-3.0/gtk.css",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "f2bf09f5b8b26f31da46eba281f29c759dfd2272d80df3e84835853f8966bae0",
+      "export_sha256": "f2bf09f5b8b26f31da46eba281f29c759dfd2272d80df3e84835853f8966bae0",
+      "original_git_blob": "622070cf283e9734aeae1f59758a348ea74a2786"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/skel/.config/gtk-4.0/gtk.css",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "242d84b77819176dbbebf20d1ae278af8b55a0e4c540e52b66c021f35040f8ba",
+      "export_sha256": "242d84b77819176dbbebf20d1ae278af8b55a0e4c540e52b66c021f35040f8ba",
+      "original_git_blob": "bc583ae5b46f7895c015259c39ee6b614fa8d126"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/sudoers/mi-linux-wallpaper-sync",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "617d660b23cb50ccf122511f6840e3d710683acba5799f75875326707fa0ebfb",
+      "export_sha256": "617d660b23cb50ccf122511f6840e3d710683acba5799f75875326707fa0ebfb",
+      "original_git_blob": "45eac1c9cd6ba48ca671cb5dc1a9a74dd80390c0"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/systemd/user/default.target.wants/mi-linux-wallpaper-sync.path",
+      "type": "symlink",
+      "mode": "0o777",
+      "action": "retained",
+      "original_sha256": "1f36d0001f1a9f42dc93405c3edc5234e269d0e47b42872cd0f9eccb4d870ef3",
+      "target": "../mi-linux-wallpaper-sync.path",
+      "export_sha256": "1f36d0001f1a9f42dc93405c3edc5234e269d0e47b42872cd0f9eccb4d870ef3",
+      "original_git_blob": "97951061aeb19c60fda7947589cd138f8780e70e"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/systemd/user/mi-linux-wallpaper-sync.path",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "41c9371fea04e0c774b001effe6d41c95dff1b6fbd3f15ea7839468cf21a28e1",
+      "export_sha256": "41c9371fea04e0c774b001effe6d41c95dff1b6fbd3f15ea7839468cf21a28e1",
+      "original_git_blob": "c93138d320147027e9b1bd7f2c763c134ff394b8"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/systemd/user/mi-linux-wallpaper-sync.service",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "278da2318a9ed6920ef1b52a1686e0d98764433bc2962987460b70fed3a4bd56",
+      "export_sha256": "278da2318a9ed6920ef1b52a1686e0d98764433bc2962987460b70fed3a4bd56",
+      "original_git_blob": "54a2e6315b876c8d9c0b0c80cead80808f263ad0"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/systemd/user/mi-linux-wallpaper-sync.timer",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "445ed32715ac92486ca0fc6976bcb3db472a7957e2fc8c6f7c36f6bcfd28d0c1",
+      "export_sha256": "445ed32715ac92486ca0fc6976bcb3db472a7957e2fc8c6f7c36f6bcfd28d0c1",
+      "original_git_blob": "ed0d986cf90225dce1167d792c119634a56ce16a"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/systemd/user/timers.target.wants/mi-linux-wallpaper-sync.timer",
+      "type": "symlink",
+      "mode": "0o777",
+      "action": "retained",
+      "original_sha256": "99ab901d19c574f11733e68c63ed78ab575652a2973fecf690eb7f1e06f90fed",
+      "target": "../mi-linux-wallpaper-sync.timer",
+      "export_sha256": "99ab901d19c574f11733e68c63ed78ab575652a2973fecf690eb7f1e06f90fed",
+      "original_git_blob": "a2bb95ba0a4c7f8a3fb53238ded9716dbf988ad2"
+    },
+    {
+      "path": "packages/mi-linux-default-settings/defaults/xdg/mimeapps.list",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "97714f9202fbe5716b5f4f94369132e8cc3396ba85e2cc4e6020d80995713cee",
+      "export_sha256": "97714f9202fbe5716b5f4f94369132e8cc3396ba85e2cc4e6020d80995713cee",
+      "original_git_blob": "a8041837752c3a665bba5f835af49ab14e2c2345"
+    },
+    {
+      "path": "packages/mi-linux-gaming-meta/debian/changelog",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "41a73f6928cd57a7f8c3103e498d6495317f4ccbcee822d4e8fb1cc6067a45c1",
+      "export_sha256": "41a73f6928cd57a7f8c3103e498d6495317f4ccbcee822d4e8fb1cc6067a45c1",
+      "original_git_blob": "250d4e62933046f9bc1dfdcc3a11287f8a134a0b"
+    },
+    {
+      "path": "packages/mi-linux-gaming-meta/debian/control",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "ee8d68d090217703ab723ebc7fdba9091dd72458fbaf380e43f18e5b57d1b282",
+      "export_sha256": "ee8d68d090217703ab723ebc7fdba9091dd72458fbaf380e43f18e5b57d1b282",
+      "original_git_blob": "c71ad60e377e6f4b9b1bdd9ffa05e5157b99ce36"
+    },
+    {
+      "path": "packages/mi-linux-gaming-meta/debian/rules",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "export_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "original_git_blob": "cbe925d7587131c8ec8761915930894c60c096fd"
+    },
+    {
+      "path": "packages/mi-linux-gnome-theme/debian/changelog",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "4b05822da6278c3729e3c251f045dd3a10029add80dc44060e417bcd215836a8",
+      "export_sha256": "4b05822da6278c3729e3c251f045dd3a10029add80dc44060e417bcd215836a8",
+      "original_git_blob": "65a5aa71a4a9199274b919fe2734b0efec480c86"
+    },
+    {
+      "path": "packages/mi-linux-gnome-theme/debian/control",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "12561b5a847034ed09c6c3364be9a8041a65bbb876bea6eabe7b9fb00307e3db",
+      "export_sha256": "12561b5a847034ed09c6c3364be9a8041a65bbb876bea6eabe7b9fb00307e3db",
+      "original_git_blob": "1064ab0056f4a41adc80074e583f09e6ad1ca768"
+    },
+    {
+      "path": "packages/mi-linux-gnome-theme/debian/rules",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "export_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "original_git_blob": "cbe925d7587131c8ec8761915930894c60c096fd"
+    },
+    {
+      "path": "packages/mi-linux-update-manager/debian/changelog",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "9074ae9dd7c234e69cfd619e2b18b4a265c5bbd60fb45d382714b5dd6e644d0a",
+      "export_sha256": "9074ae9dd7c234e69cfd619e2b18b4a265c5bbd60fb45d382714b5dd6e644d0a",
+      "original_git_blob": "022073a8ba724723a4cf1aa4207f7d521b93570f"
+    },
+    {
+      "path": "packages/mi-linux-update-manager/debian/control",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "7d3c333bc71bb5f131f7368de4b326d969ae15fa841e01d6c563d35606c92d95",
+      "export_sha256": "7d3c333bc71bb5f131f7368de4b326d969ae15fa841e01d6c563d35606c92d95",
+      "original_git_blob": "86c821640ded034c5dd61ca8e0e73ef6a7fd01ef"
+    },
+    {
+      "path": "packages/mi-linux-update-manager/debian/install",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "01d6f08047c16434d4d3e133400f30f3d1b1ea549e2ef32185e3432069e185f3",
+      "export_sha256": "01d6f08047c16434d4d3e133400f30f3d1b1ea549e2ef32185e3432069e185f3",
+      "original_git_blob": "1848b368719bd8daa01e9179bb1b719a14ad3af6"
+    },
+    {
+      "path": "packages/mi-linux-update-manager/debian/rules",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "export_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "original_git_blob": "cbe925d7587131c8ec8761915930894c60c096fd"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/hyundai-ioniq-6-n-3440x1440.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "fc2af390fe4a4da279842d9008dca697210b9ba30f9de851dabe58e91559fbba",
+      "export_sha256": "fc2af390fe4a4da279842d9008dca697210b9ba30f9de851dabe58e91559fbba",
+      "original_git_blob": "e6e30c2f1c559474b293c3aef083efebb98d80fa"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_01_neon_velocity_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "e356a8b9095397bf2c207af1534848d6c98cd55a8852f10b35fa7c32bd525cbf",
+      "export_sha256": "e356a8b9095397bf2c207af1534848d6c98cd55a8852f10b35fa7c32bd525cbf",
+      "original_git_blob": "e7d9f11c5ab1f492f80ffed59c3b932a743698d9"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_02_skyline_drive_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "67fade4722b35523adb9b830a8587723b216c16134ab8e1f430501060a40be00",
+      "export_sha256": "67fade4722b35523adb9b830a8587723b216c16134ab8e1f430501060a40be00",
+      "original_git_blob": "1c2b2ef1efe20f2e6abdff83afc57919d6ca5c69"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_03_neon_metropolis_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "6b0692c637502a5a42118e16ffb21499de6535489d66d3a8ab64c6b520020a05",
+      "export_sha256": "6b0692c637502a5a42118e16ffb21499de6535489d66d3a8ab64c6b520020a05",
+      "original_git_blob": "6389f4c0a095fc5ceb9a56770f64fe6a7cde8e80"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_04_studio_one_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "d5a0227c2cf9f6d2028030bee615ca4aadcaa53ec6f255b1540f18e24bb48ba7",
+      "export_sha256": "d5a0227c2cf9f6d2028030bee615ca4aadcaa53ec6f255b1540f18e24bb48ba7",
+      "original_git_blob": "17e81a66efd560538d29c5bcceceda8c6b52a97a"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_05_forest_signal_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "803d0334680dfba474f81df9597e12557c04f9cc0a526ab8c27859ef35ba1028",
+      "export_sha256": "803d0334680dfba474f81df9597e12557c04f9cc0a526ab8c27859ef35ba1028",
+      "original_git_blob": "4af80c063531b67a06e2431c44ff21afe3ec34f6"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_06_deep_canopy_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "d3decdda5b5e04c671b7053b9e7e56d0cde62df9cce305fee0f1ca5ecf350115",
+      "export_sha256": "d3decdda5b5e04c671b7053b9e7e56d0cde62df9cce305fee0f1ca5ecf350115",
+      "original_git_blob": "942219648f8b3c70a424bb93d28245dbb06f7dc5"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_07_stellar_foundry_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "a0fa0f77f1f14daa5deecce862a8503da9426c6fe3f2ec673f2cbb7a77073a4a",
+      "export_sha256": "a0fa0f77f1f14daa5deecce862a8503da9426c6fe3f2ec673f2cbb7a77073a4a",
+      "original_git_blob": "338f6755e81245968ec61a5622dad3da0f29e948"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_08_orbital_blue_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "459606e9b5665fe2363a3cf1aa2eb5efec18058b6b67ee4d1735be2320733b2a",
+      "export_sha256": "459606e9b5665fe2363a3cf1aa2eb5efec18058b6b67ee4d1735be2320733b2a",
+      "original_git_blob": "b701c21cbc233c50bcd57d124f7f3bbd8c7ea054"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_09_mars_geomorph_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "52c9a9cd59c6f8f8366dbe8cf7bd337b5baa95b951c194cb55b1ff895029a2f2",
+      "export_sha256": "52c9a9cd59c6f8f8366dbe8cf7bd337b5baa95b951c194cb55b1ff895029a2f2",
+      "original_git_blob": "bb7deb509743ad9553b0d0faf57096e5324e00aa"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_10_red_frontier_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "839c751f6f487093cf8af7e18d2d97312952498fb28815ac38e1534ca8244edc",
+      "export_sha256": "839c751f6f487093cf8af7e18d2d97312952498fb28815ac38e1534ca8244edc",
+      "original_git_blob": "00809072f5a9f92e076c99331b341a7dc9b58cce"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_11_orange_sentinel_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "1ddd717bfd482029eaeeb643e7b1d3ffb604a119b14e630e9f290958d5594229",
+      "export_sha256": "1ddd717bfd482029eaeeb643e7b1d3ffb604a119b14e630e9f290958d5594229",
+      "original_git_blob": "d397347b01f9c6fdbdf3cd9a50fceba34d0b3e1f"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_12_linux_vanguard_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "634f5a2c26aaa5146855a5b3e4179aca612b91f3ae0499ab925692960609283b",
+      "export_sha256": "634f5a2c26aaa5146855a5b3e4179aca612b91f3ae0499ab925692960609283b",
+      "original_git_blob": "1ecb4f98e4a7e26fd2386106cb44f2a0f968d6bb"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_carbon_mark_1440x3200.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "93dc1c961ff57351f3ff96c19230b4c26d777f5f69e7d86c35781a8bab453eaa",
+      "export_sha256": "93dc1c961ff57351f3ff96c19230b4c26d777f5f69e7d86c35781a8bab453eaa",
+      "original_git_blob": "aa1011fd0b6180ea8127c7be2da9526797223fe3"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_carbon_mark_2560x1440.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "bc5215587dc3051f117f93b0698e6e53ef78d949cae7d4c7bef8141b8dbfc0ea",
+      "export_sha256": "bc5215587dc3051f117f93b0698e6e53ef78d949cae7d4c7bef8141b8dbfc0ea",
+      "original_git_blob": "212c813bc810f0f088acb600dd1e0bddd794b9cc"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_carbon_mark_3440x1440.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "2ec1675422a69bcb9a4d69244d3cfeba29d6d0b4c520ba616117f83f81216280",
+      "export_sha256": "2ec1675422a69bcb9a4d69244d3cfeba29d6d0b4c520ba616117f83f81216280",
+      "original_git_blob": "2c9ddcb3f64e9deb5060cf00fc875fbe441030f0"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_carbon_mark_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "49cfda93e153af7c4e75fcb3543ecf7ef76405d91c00ff801e92c6ee74bda60b",
+      "export_sha256": "49cfda93e153af7c4e75fcb3543ecf7ef76405d91c00ff801e92c6ee74bda60b",
+      "original_git_blob": "3055c3d07b569014f220daa3af6ce731efcc3afe"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_frosted_steel_2560x1440.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "d0739ded217c9158f4dee8467fb865041bc621911049a6c90e2c682548c04c38",
+      "export_sha256": "d0739ded217c9158f4dee8467fb865041bc621911049a6c90e2c682548c04c38",
+      "original_git_blob": "4453daac17cd3296898e01a40b416d6b8d15f8f8"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_frosted_steel_3440x1440.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "0aef2746e83aafd9f63ad576db027ec6617f3517c8e6842bf81e08acfb7ae758",
+      "export_sha256": "0aef2746e83aafd9f63ad576db027ec6617f3517c8e6842bf81e08acfb7ae758",
+      "original_git_blob": "6911032826ee3dbbdeddc4ca9387187aa559d566"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_frosted_steel_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "c7e63797a6f6145297e54b17703fadf84efb6ea4f3704a547a1fb7566467fe80",
+      "export_sha256": "c7e63797a6f6145297e54b17703fadf84efb6ea4f3704a547a1fb7566467fe80",
+      "original_git_blob": "55ee90d982b2ebd2cefe90c77b743a421f47c355"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_orange_core_2560x1440.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "4e0fc09c44a1940247e17a1b44861a19e5b7069f07b7e9109ca1cad684a7ef2c",
+      "export_sha256": "4e0fc09c44a1940247e17a1b44861a19e5b7069f07b7e9109ca1cad684a7ef2c",
+      "original_git_blob": "d5910ac407e96ab73f2953df3bef658f2c399ae6"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_orange_core_3440x1440.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "21451c6d1c45e391a08a99b46e3b289ce8a038890f00ec47f5ef235e287de462",
+      "export_sha256": "21451c6d1c45e391a08a99b46e3b289ce8a038890f00ec47f5ef235e287de462",
+      "original_git_blob": "0e4cc2d7dc03a79b8a56213b243bdf01d9db7bcc"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_orange_core_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "e7c3eeddfe46da9d54a7cbbc3cca58bfeccb29aacb662b0ab86962c0088e6026",
+      "export_sha256": "e7c3eeddfe46da9d54a7cbbc3cca58bfeccb29aacb662b0ab86962c0088e6026",
+      "original_git_blob": "2a84b0a4f99f3cc50c3f113dba5e409d7cac6af4"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_right_focus_2560x1440.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "a9991d843011b6cf6d157a4aeaccfbbeea11aea0ce842e883547cb974177751f",
+      "export_sha256": "a9991d843011b6cf6d157a4aeaccfbbeea11aea0ce842e883547cb974177751f",
+      "original_git_blob": "2172a2fa0467503854c6a7089f9d6b05232f478c"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_right_focus_3440x1440.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "a7d0267f9582823b615c4d8ef93c359dae4bffa5a5a7435084fdc29da630fb4a",
+      "export_sha256": "a7d0267f9582823b615c4d8ef93c359dae4bffa5a5a7435084fdc29da630fb4a",
+      "original_git_blob": "58d217ad9651035b913607023299f53dc97e340c"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/assets/mannindustries/mi_linux_right_focus_3840x2160.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "3d7fc869836f9be4e5cdc030a7a857306c57e3f23d46b9b92b8dbd749a32054a",
+      "export_sha256": "3d7fc869836f9be4e5cdc030a7a857306c57e3f23d46b9b92b8dbd749a32054a",
+      "original_git_blob": "1444e8b6077a77ffd0aa4a56f4e3c4782014ab51"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/background-properties/mi-linux-wallpapers.xml",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "87a3afb206d6a499bc72d7c5666d15dd6eefcbd93f9bfb44112ec606e55cc387",
+      "export_sha256": "87a3afb206d6a499bc72d7c5666d15dd6eefcbd93f9bfb44112ec606e55cc387",
+      "original_git_blob": "221c2e5ce2e4ca608442eeeba6cebe47c3b65ded"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/debian/changelog",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "9d9400f9691cb54243f138eb60c209a2fffcb46936139fa8faeb228fce0f1147",
+      "export_sha256": "9d9400f9691cb54243f138eb60c209a2fffcb46936139fa8faeb228fce0f1147",
+      "original_git_blob": "bf563b84df73b9e0c5c55811095b3d0b35d9f32d"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/debian/control",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "ddc18a0ba200921d8260eb67a76f8748c9209bc98fed795246fd47447183930e",
+      "export_sha256": "ddc18a0ba200921d8260eb67a76f8748c9209bc98fed795246fd47447183930e",
+      "original_git_blob": "cb7e62f301706bac4620e8832626f5d93e2a7478"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/debian/install",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "85e7f7c66beba8cb7ebbff56de763bebb73b70abdfb647aee878e596c686c048",
+      "export_sha256": "85e7f7c66beba8cb7ebbff56de763bebb73b70abdfb647aee878e596c686c048",
+      "original_git_blob": "024793e1ecd7b905fc7e8b87e2b7924adc76fdf7"
+    },
+    {
+      "path": "packages/mi-linux-wallpapers/debian/rules",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "export_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "original_git_blob": "cbe925d7587131c8ec8761915930894c60c096fd"
+    },
+    {
+      "path": "packages/mi-linux-welcome/debian/changelog",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "a1e18633e0124fc79cf4b2039bfe27057d282a0d901495334f6af4b2b22d4410",
+      "export_sha256": "a1e18633e0124fc79cf4b2039bfe27057d282a0d901495334f6af4b2b22d4410",
+      "original_git_blob": "1e42e07c907ad4809424bf6a6606862722ec9783"
+    },
+    {
+      "path": "packages/mi-linux-welcome/debian/control",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "8dbb56e7bf5dfb839728c8a5134b109035d5377dc864cebb29a090f7df5a5fa5",
+      "export_sha256": "8dbb56e7bf5dfb839728c8a5134b109035d5377dc864cebb29a090f7df5a5fa5",
+      "original_git_blob": "e36f0e012441fb841710fe913a85a6af001c3edc"
+    },
+    {
+      "path": "packages/mi-linux-welcome/debian/install",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "2e45e48eb1b811833b08f70d4ec51fd22d4ed083cecb0b64b95c89fc2e4e26e8",
+      "export_sha256": "2e45e48eb1b811833b08f70d4ec51fd22d4ed083cecb0b64b95c89fc2e4e26e8",
+      "original_git_blob": "43cb57e36282a31f69471746a41f164d10defc16"
+    },
+    {
+      "path": "packages/mi-linux-welcome/debian/rules",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "export_sha256": "4a137aac0bc1ad2e455aa688026a08ac1dcff6b581838abecd75a5c808811016",
+      "original_git_blob": "cbe925d7587131c8ec8761915930894c60c096fd"
+    },
+    {
+      "path": "scripts/build-local-debs.sh",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "b2624b32488ee8c4d069d609e9d08f766a992230d5de74c2928ab93e9201cf4a",
+      "export_sha256": "b2624b32488ee8c4d069d609e9d08f766a992230d5de74c2928ab93e9201cf4a",
+      "original_git_blob": "0eba8bc2927e21f1cba804f71207fb1afddf7120"
+    },
+    {
+      "path": "scripts/mi-linux-quarterly-update.py",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "7aa890b27520cc62af86fac28394528e942b123c3eed11f0e7b56018a9e88ec0",
+      "export_sha256": "7aa890b27520cc62af86fac28394528e942b123c3eed11f0e7b56018a9e88ec0",
+      "original_git_blob": "068db150b545dc14d0a6b14551d6ce7c72221734"
+    },
+    {
+      "path": "scripts/publish-apt-repo.sh",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "fd471e5596ecb1206f0eb565f22310116a16b834b75c9f62c406b34487154644",
+      "export_sha256": "fd471e5596ecb1206f0eb565f22310116a16b834b75c9f62c406b34487154644",
+      "original_git_blob": "a66ae217688e56bf8376144a43b69b5a791f687d"
+    },
+    {
+      "path": "scripts/publish-mi-linux-r2.sh",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "7a3a18fea53c63a464a02198af194d8e952e8b78ca45325992af428ac6295a32",
+      "export_sha256": "7a3a18fea53c63a464a02198af194d8e952e8b78ca45325992af428ac6295a32",
+      "original_git_blob": "d9e6579cdd7d553e3f4147084d774c3fff81cb4f"
+    },
+    {
+      "path": "scripts/quarterly-iso-rebuild.sh",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "9f367f1ccb326a58485164c850a9631d05adc683696884a17073ffd980ef3503",
+      "export_sha256": "9f367f1ccb326a58485164c850a9631d05adc683696884a17073ffd980ef3503",
+      "original_git_blob": "e0ec3a135661a4e2f0ca9871e09fd784e788fb10"
+    },
+    {
+      "path": "scripts/reconcile-founder-build-sources.py",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "ab05b8df1e599f063665ec9db4ba2d69dbd64b74a17242806dac9cb5bfc876f7",
+      "export_sha256": "ab05b8df1e599f063665ec9db4ba2d69dbd64b74a17242806dac9cb5bfc876f7",
+      "original_git_blob": "d843a36ae4d98f8bedbe6fade20b42a39ba26e5a"
+    },
+    {
+      "path": "scripts/refresh-stock-calamares-component.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "b473a76d6f8578247b2ec57250174e869d4a4fe4288beb600e1af6ca89570c8c",
+      "transformation": "Build-only workspace prefix -> /build/mi-linux/clean-founder-20261104; fixture runuser -> builduser; functional source retained.",
+      "export_sha256": "ea3e1f611f239527f8a041edbf810ba1539a7d83b7fef3c878f148bc66b1d211",
+      "original_git_blob": "29363e1671f1d0a2d42a74e46151c69f7f753d24"
+    },
+    {
+      "path": "scripts/validate-tree.sh",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "23f2915c28c2b338871967c0cbff929d5a233221f779e77dcd3cf1f194b3f88e",
+      "export_sha256": "23f2915c28c2b338871967c0cbff929d5a233221f779e77dcd3cf1f194b3f88e",
+      "original_git_blob": "c6cd9e0ba39be736c8af6577fbecade35d2a2ede"
+    },
+    {
+      "path": "scripts/write-usb.sh",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "0318b43b06725f9afa39ecca1dcab41ff9aa27ef8ff03b98ddca5a194364726b",
+      "export_sha256": "0318b43b06725f9afa39ecca1dcab41ff9aa27ef8ff03b98ddca5a194364726b",
+      "original_git_blob": "e8eba4a615f2b0533f55528fa4062a1574df8148"
+    },
+    {
+      "path": "src/mi-desktop-policy/examples/restart-unconfigured.json",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "6c27305d0ec096e527e12fbcfed41e6e705b98c6723c9e8a5d0f10f26cd29ef1",
+      "export_sha256": "6c27305d0ec096e527e12fbcfed41e6e705b98c6723c9e8a5d0f10f26cd29ef1",
+      "original_git_blob": "3c1bf8983f9d8f77edecfeafb225a0e6ad7a5837"
+    },
+    {
+      "path": "src/mi-desktop-policy/mi_desktop_policy/__init__.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "7efe14ce708c439991faa575aa2cdbd4ce01f424cf5886eacc1f8166d644ed11",
+      "export_sha256": "7efe14ce708c439991faa575aa2cdbd4ce01f424cf5886eacc1f8166d644ed11",
+      "original_git_blob": "9c0f69d6bbec33aa3e18f0e43b7f1a233a2ca990"
+    },
+    {
+      "path": "src/mi-desktop-policy/mi_desktop_policy/__main__.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "9c414ce894e8c0b2cd9397bc551bc13750ec4e0109b8ca87cf4de719808bf595",
+      "export_sha256": "9c414ce894e8c0b2cd9397bc551bc13750ec4e0109b8ca87cf4de719808bf595",
+      "original_git_blob": "c3d3f96b8996c48bd23b6bc25f55a38345c51a1f"
+    },
+    {
+      "path": "src/mi-desktop-settings/README.md",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "6de4f607eb72cad645a3c98d4e35d0843274ca72dcf7640b65a947c0afcb5173",
+      "export_sha256": "6de4f607eb72cad645a3c98d4e35d0843274ca72dcf7640b65a947c0afcb5173",
+      "original_git_blob": "345821670daf6b223865f694345021d30763f4e5"
+    },
+    {
+      "path": "src/mi-desktop-settings/mi-desktop-settings",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "a9009a6e185a8e1aff7ea3909130ec727d02073cfd2bb776f29858edd681e3e3",
+      "export_sha256": "a9009a6e185a8e1aff7ea3909130ec727d02073cfd2bb776f29858edd681e3e3",
+      "original_git_blob": "e9095570b6bad26a2c7b75f4188268a1c08a028b"
+    },
+    {
+      "path": "src/mi-desktop-settings/mi-desktop-settings.py",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "ec5e36ef713a34ba5349058a4dcd19ecc5040a84eae1939a9a8fb0f1b37db863",
+      "export_sha256": "ec5e36ef713a34ba5349058a4dcd19ecc5040a84eae1939a9a8fb0f1b37db863",
+      "original_git_blob": "5bd7b0265d2ba14d0e467229a5e7bdabac121077"
+    },
+    {
+      "path": "src/mi-desktop-settings/mi_settings_core.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "2709296f379e3174ca70846167e7d35686e7b40e8b2b3377f0c329dca7db94e3",
+      "export_sha256": "2709296f379e3174ca70846167e7d35686e7b40e8b2b3377f0c329dca7db94e3",
+      "original_git_blob": "52e92528b278bc3fb961e32703e5ceba72baaf16"
+    },
+    {
+      "path": "src/mi-linux-update-manager/mi-linux-update-manager",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "a407f7c244ffb0f80bca150eae4198fe7521dbdc3242b4953546e98f0a7bdf24",
+      "export_sha256": "a407f7c244ffb0f80bca150eae4198fe7521dbdc3242b4953546e98f0a7bdf24",
+      "original_git_blob": "e27a5143ae5c3a122cf330092ae0a84cf6f0905c"
+    },
+    {
+      "path": "src/mi-linux-update-manager/mi-linux-update-manager.py",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "0156e458aae06bf3f6029e2555ba7d844a888324e84ce77364ca019aa75fc7c1",
+      "export_sha256": "0156e458aae06bf3f6029e2555ba7d844a888324e84ce77364ca019aa75fc7c1",
+      "original_git_blob": "2ecc5c447c071bbb9475410921612fd93bb6c894"
+    },
+    {
+      "path": "src/mi-linux-welcome/mi-linux-welcome",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "8ef5b3338cf345cd0191ba82b34771b2f17212ee22570b48c110fcae8f832a69",
+      "export_sha256": "8ef5b3338cf345cd0191ba82b34771b2f17212ee22570b48c110fcae8f832a69",
+      "original_git_blob": "29d2f6bdc5fbf481d6e20f2fa64dae0c7a0a467a"
+    },
+    {
+      "path": "src/mi-linux-welcome/mi-linux-welcome.py",
+      "type": "file",
+      "mode": "0o775",
+      "action": "retained",
+      "original_sha256": "c7d17fd2a68acaa041baf8b18d88b40bf4a64d8aa6534829320eb87fa9c573b7",
+      "export_sha256": "c7d17fd2a68acaa041baf8b18d88b40bf4a64d8aa6534829320eb87fa9c573b7",
+      "original_git_blob": "cf73ded7e54372ef63c693fc9c9a14c83da74067"
+    },
+    {
+      "path": "tests/fixtures/calamares-stock/debian.sources",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "9ecb6ba52915c8c629a7921fc00887345eedaa829df3a3635c827ed455600aca",
+      "export_sha256": "9ecb6ba52915c8c629a7921fc00887345eedaa829df3a3635c827ed455600aca",
+      "original_git_blob": "dc8ffceb723edd5f55a86b405c9def0b465d3b5c"
+    },
+    {
+      "path": "tests/fixtures/calamares-stock/hashes.json",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "03e5a7d26d63ee4e0648eaf43fd1acdef0606d25cd4eb4e0687433f65d318058",
+      "export_sha256": "03e5a7d26d63ee4e0648eaf43fd1acdef0606d25cd4eb4e0687433f65d318058",
+      "original_git_blob": "374adaf854ade08b4d063fdde36a22941c4638fe"
+    },
+    {
+      "path": "tests/fixtures/calamares-stock/mi-linux.sources",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "ab972105e6eb8a5882d8446f3ee24c2e053c3b9d8896e55613898fd19fc507e3",
+      "export_sha256": "ab972105e6eb8a5882d8446f3ee24c2e053c3b9d8896e55613898fd19fc507e3",
+      "original_git_blob": "a8490d59e6fad6bf3b860d08ad0870b842fb150b"
+    },
+    {
+      "path": "tests/fixtures/calamares-stock/settings.conf",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "62221cf3b9ddbed42886d5508cab81f7f0035f1bcd1e0468d842bb0fca6b7ab0",
+      "export_sha256": "62221cf3b9ddbed42886d5508cab81f7f0035f1bcd1e0468d842bb0fca6b7ab0",
+      "original_git_blob": "c452c6fa265deb319133a217577fb8a5daa90244"
+    },
+    {
+      "path": "tests/test_build_metadata_targets.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "75fe4bfc9bef11a9ab14454d4d3e0e05a15884f647fb1e29665a9c55aa2657a8",
+      "export_sha256": "75fe4bfc9bef11a9ab14454d4d3e0e05a15884f647fb1e29665a9c55aa2657a8",
+      "original_git_blob": "0857c6dad01e7cea8356dbcf08393428f0e9f6ff"
+    },
+    {
+      "path": "tests/test_clean_founder_recipe.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "ddc8ff1918980ddca6c142c0ffeb68c8b8f93b9c058bf185ac07ec0b651669f8",
+      "export_sha256": "ddc8ff1918980ddca6c142c0ffeb68c8b8f93b9c058bf185ac07ec0b651669f8",
+      "original_git_blob": "dcb4488c782897e38d6f6d96ad4d32b2554d6d69"
+    },
+    {
+      "path": "tests/test_evolution_defaults.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "afd90e55726c3743ad12ddc22071ffb5b1b38dc3065d18a988be34afe346b0cd",
+      "export_sha256": "afd90e55726c3743ad12ddc22071ffb5b1b38dc3065d18a988be34afe346b0cd",
+      "original_git_blob": "84aebbfa47de8c968136b9a0d6a50fbfc4244d3b"
+    },
+    {
+      "path": "tests/test_founder_source_reconciliation.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "c58d8febe56643e3e514054a13673fa6494d1f64b0b36d6a5c334a0bcbeaa7a9",
+      "export_sha256": "c58d8febe56643e3e514054a13673fa6494d1f64b0b36d6a5c334a0bcbeaa7a9",
+      "original_git_blob": "7fe085b3a179a8ea3a54f606568bc738970d91ba"
+    },
+    {
+      "path": "tests/test_installer_stock_scope.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "7209d09ddee88dcfa90d26b7f0d2c7e104b9e8a66aa7e91f6df47f0df385bdff",
+      "export_sha256": "7209d09ddee88dcfa90d26b7f0d2c7e104b9e8a66aa7e91f6df47f0df385bdff",
+      "original_git_blob": "0f7e8f138d750af21abba9f81bbf8ba08b382e8a"
+    },
+    {
+      "path": "tests/test_mi_policy.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "9b600bcafaab22d0a0d09b25433ffc73a1af4a015a98bf81be0977b4e688dc09",
+      "export_sha256": "9b600bcafaab22d0a0d09b25433ffc73a1af4a015a98bf81be0977b4e688dc09",
+      "original_git_blob": "397d6aa626780b216b8605a77c0f40221df14a8d"
+    },
+    {
+      "path": "tests/test_mi_settings_core.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "cd9de75973685c3388972cd107a450337870bc932d7b82e5c599ee36c5ff75b7",
+      "export_sha256": "cd9de75973685c3388972cd107a450337870bc932d7b82e5c599ee36c5ff75b7",
+      "original_git_blob": "56723fe9ef5e306f22e522f709d1c0e43b3b63aa"
+    },
+    {
+      "path": "tests/test_mi_settings_gio.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "a0820ad80e525336c5c6d9249f0b1479836dafe798d562dd83a9635bb6425d01",
+      "export_sha256": "a0820ad80e525336c5c6d9249f0b1479836dafe798d562dd83a9635bb6425d01",
+      "original_git_blob": "f3cc3b9c3e7390faab782248add6df873278baa5"
+    },
+    {
+      "path": "tests/test_mi_settings_integration.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "f3f653ad9580b6aed444741bf3ac059d59aad0a36bf860a22cddfcc6d013ff1c",
+      "export_sha256": "f3f653ad9580b6aed444741bf3ac059d59aad0a36bf860a22cddfcc6d013ff1c",
+      "original_git_blob": "5ddb03312084db1e0394c1a3ac3e1ddcaf4d4319"
+    },
+    {
+      "path": "tests/test_printing_snapshot.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "17b95bfd555ea9b1c94332b7c8f6d8fe868662cb140a8f85acbcdc70cdc9d138",
+      "export_sha256": "17b95bfd555ea9b1c94332b7c8f6d8fe868662cb140a8f85acbcdc70cdc9d138",
+      "original_git_blob": "d3481d08badeaa26d60fca4007b311ad25acbe51"
+    },
+    {
+      "path": "tests/test_schema_policy.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "f1fedc8f6ff17f586d8d0656fe598327f69483d9e43be4e070ea05b694a2c8a3",
+      "export_sha256": "f1fedc8f6ff17f586d8d0656fe598327f69483d9e43be4e070ea05b694a2c8a3",
+      "original_git_blob": "29f18ddf5fbd2bcdb847372beec8a07c668b8ad3"
+    },
+    {
+      "path": "tests/test_semantic_corrections.py",
+      "type": "file",
+      "mode": "0o664",
+      "action": "retained",
+      "original_sha256": "69e1f16f7873cec5b8fa22f5bede7b0faf3c4d6c83d68a331027b19dbd6498e7",
+      "export_sha256": "69e1f16f7873cec5b8fa22f5bede7b0faf3c4d6c83d68a331027b19dbd6498e7",
+      "original_git_blob": "9fddb4252f8dd294655f316645898a516ae281b3"
+    },
+    {
+      "path": "website/assets/mannindustries-logo.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "0248a81a7749911b3cc15ae6989d4f8e4c0e7d65e5b29354784b873d2512ec6c",
+      "original_git_blob": "e61de4aaa3cb1a4c9d6b70dfd8546d73bb570978"
+    },
+    {
+      "path": "website/assets/tour/boot-menu.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "215f4d0f90c04688a36793daa08bdf2776b49d806612bf8f368617b968c8cea3",
+      "original_git_blob": "1236b64e7cc824adac83076a5a62e5e09dacc0ff"
+    },
+    {
+      "path": "website/assets/tour/boot-splash.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "c6f6868a5129ba484e410c9684f08e932361d91bad2ef32be1ab52d48089694f",
+      "original_git_blob": "f21a379c7d47e3cb8566f478463c50483f023386"
+    },
+    {
+      "path": "website/assets/tour/desktop-mannmini-current.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "948051d693ff4154f6a2a538911b4874511e5a3d14e69604c5b9dfe2fb83c375",
+      "original_git_blob": "e901476ef09c3c37557b73718cce2027c1b0feac"
+    },
+    {
+      "path": "website/assets/tour/desktop.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "948051d693ff4154f6a2a538911b4874511e5a3d14e69604c5b9dfe2fb83c375",
+      "original_git_blob": "e901476ef09c3c37557b73718cce2027c1b0feac"
+    },
+    {
+      "path": "website/assets/tour/live-desktop-mannmini-current.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "91db9407355c39048de101a9f4d3c67e85b1d3ce8a79bb248a4a91a2edf29fa5",
+      "original_git_blob": "c2d707b5659be4dad111f5f646239d4fd9e49705"
+    },
+    {
+      "path": "website/assets/tour/live-desktop.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "91db9407355c39048de101a9f4d3c67e85b1d3ce8a79bb248a4a91a2edf29fa5",
+      "original_git_blob": "c2d707b5659be4dad111f5f646239d4fd9e49705"
+    },
+    {
+      "path": "website/assets/tour/live-password-screen.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "bdb7c4616c3c625c6e293c2925468ce171a0fead9b7c1e2c7599700c74cbb9c8",
+      "original_git_blob": "18e5e4c7106f48db6ea470522c3a1ec26389c3f3"
+    },
+    {
+      "path": "website/assets/tour/live-user-select.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "66fb57de9d6b4a945a1b8cba34379bab5f79890081c043ec4cc06b15b42be90f",
+      "original_git_blob": "7b2005422db19ed121c8a12df6f7d87b10589b2a"
+    },
+    {
+      "path": "website/assets/tour/taskbar-mannmini-current.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "01d06f8ba27562ab90791f0a3cb3d80bd6381dc398795e92c3479e092c98f0a1",
+      "original_git_blob": "008245e833e6b6f356d8448b1b3c453d26d28491"
+    },
+    {
+      "path": "website/assets/tour/taskbar.png",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "01d06f8ba27562ab90791f0a3cb3d80bd6381dc398795e92c3479e092c98f0a1",
+      "original_git_blob": "008245e833e6b6f356d8448b1b3c453d26d28491"
+    },
+    {
+      "path": "website/assets/tour/wallpaper.jpg",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "cd905900907a922c2386436c57eff20d4c134ce6496ea814d475b0b9d411c8d6",
+      "original_git_blob": "64eb3b39be81855e09615e4f44d55c15266b8ca5"
+    },
+    {
+      "path": "website/download.html",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "a9843ab2fcfaaa191f36700129ead26abd769604a59c54fe8378ed6326cf39de",
+      "original_git_blob": "d541c84bc0c0cd66803d355f12510182ddecd589"
+    },
+    {
+      "path": "website/index.html",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "6d0f149fe81073f972d64709fee5061104ae29037fcf4c917574183ac0a533ac",
+      "original_git_blob": "e892584569345ca7f8698365eeaffbca62032923"
+    },
+    {
+      "path": "website/install.html",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "99a3735466a790d71cee40398856f3b9220cbf0dd32229b9ddd11dc3f25a42b6",
+      "original_git_blob": "ff0b61408a7c185dd33acb9be0a96c61db2fa1c8"
+    },
+    {
+      "path": "website/known-issues.html",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "8f802bf7590e293648afcfa6c0761d3a87a06bdd0ebdfada53e3150c882cb26e",
+      "original_git_blob": "9e3148c1920fd96b78f38142c83965afd830a288"
+    },
+    {
+      "path": "website/projects.html",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "fed65c75d84ca7bd5dffa73d0a45a17414cd394066e15106116181ed23d586d0",
+      "original_git_blob": "de74339968f3a82d5fa84e4200e5144329a34e3b"
+    },
+    {
+      "path": "website/robots.txt",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "9c0455b341df7bc7d4293fc44272d4b957386ab489bacfd94e9bafe9f24d4170",
+      "original_git_blob": "8bdd3f7e5d2eda5e60f7180ab2c3954f85c161b8"
+    },
+    {
+      "path": "website/sitemap.xml",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "5e4ad9a5d8bee5598f496b675d62d5a2299f76d47633a23fbe868e80990138b0",
+      "original_git_blob": "66ed66837d9bef9725e1ca03a784f839ac2bf68e"
+    },
+    {
+      "path": "website/style.css",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "84d8961e96835597b950aa7e4da64689d85b33b31ec8363e00ea06b9eb7877dc",
+      "original_git_blob": "ac215e28242f6be5888e9c9916a1916d094d76c7"
+    },
+    {
+      "path": "website/tour.html",
+      "type": "file",
+      "mode": "0o664",
+      "action": "omitted-nonbuild-publication-content",
+      "original_sha256": "d7dd14f4d7e9d2ad4ba7e3c56fd7cdae78588f276ac1fa2deca0f527570bf895",
+      "original_git_blob": "5b42cff8721967e5ea7ffd4380c47b644d65de10"
+    }
+  ]
+}

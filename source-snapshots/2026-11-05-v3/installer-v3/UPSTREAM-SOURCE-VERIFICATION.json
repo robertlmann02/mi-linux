@@ -1,0 +1,42 @@
+{
+  "dsc_signatures_verified": true,
+  "verification_keyring": "Debian developer keyring",
+  "sources": [
+    {
+      "filename": "apt-setup_0.198.dsc",
+      "sha256": "11b7244f2ee9a7be427df5ea37782bd19ff5f03882ab6b4c203a4286f272d752",
+      "bytes": 1872,
+      "origin": "https://deb.debian.org/debian/pool/main/a/apt-setup/apt-setup_0.198.dsc"
+    },
+    {
+      "filename": "apt-setup_0.198.tar.xz",
+      "sha256": "abe3cf506c8f908742232d85b27da07f44e3f6d00208752197f84d5ff846ff5e",
+      "bytes": 251928,
+      "origin": "https://deb.debian.org/debian/pool/main/a/apt-setup/apt-setup_0.198.tar.xz"
+    },
+    {
+      "filename": "base-installer_1.226.dsc",
+      "sha256": "6a4ecc9df4f21cc31a14348d54d427526a457dcb4134de12cba0744be474dd57",
+      "bytes": 1889,
+      "origin": "https://deb.debian.org/debian/pool/main/b/base-installer/base-installer_1.226.dsc"
+    },
+    {
+      "filename": "base-installer_1.226.tar.xz",
+      "sha256": "48bd396167f3d592f624e1e9012208a9a2adcb531cf56c90e27f0690a05f170e",
+      "bytes": 266056,
+      "origin": "https://deb.debian.org/debian/pool/main/b/base-installer/base-installer_1.226.tar.xz"
+    },
+    {
+      "filename": "live-installer_58.dsc",
+      "sha256": "99070c19772362084759d66fd6988f51fdbd8c296aec6a49f0dae777b1671d43",
+      "bytes": 1678,
+      "origin": "https://deb.debian.org/debian/pool/main/l/live-installer/live-installer_58.dsc"
+    },
+    {
+      "filename": "live-installer_58.tar.xz",
+      "sha256": "c53caff134ef01c1cb88768dd3aba16f6dda324152b3e2557e9f276324cc7e7d",
+      "bytes": 52852,
+      "origin": "https://deb.debian.org/debian/pool/main/l/live-installer/live-installer_58.tar.xz"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Unattended-Upgrade::Automatic-Reboot "false";
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Remove-New-Unused-Dependencies "true";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+
+// Only signed Debian security metadata is eligible for automatic updates.
+// Snapshot security coverage is frozen at the Founder target; current security
+// delivery remains an explicit release gate, not a claim of rolling coverage.
+Unattended-Upgrade::Origins-Pattern:: "origin=Debian,label=Debian-Security,codename=forky-security";
+// MI Founder application/feature updates require explicit approval.

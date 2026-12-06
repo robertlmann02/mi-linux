@@ -1,0 +1,513 @@
+{
+  "original_archive_sha256": "294fc3c68d59e05e2498aef096998a3cf95deb66ec8bad1580c4e630bd483033",
+  "entries": [
+    {
+      "path": "replacement/usr/bin/apt-setup",
+      "original_sha256": "0fa58eb946c3c792fdb1cbc5fd846e75a6110e883d95f696d61d58ee3ffdcdc1",
+      "mode": "0o755",
+      "action": "retained",
+      "export_sha256": "0fa58eb946c3c792fdb1cbc5fd846e75a6110e883d95f696d61d58ee3ffdcdc1"
+    },
+    {
+      "path": "replacement/usr/lib/base-installer/library.sh",
+      "original_sha256": "bbffc51b567eb5ae796ed337f6d2b74ddbd3c4d36666a78434d4b205b9d0d8e5",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "bbffc51b567eb5ae796ed337f6d2b74ddbd3c4d36666a78434d4b205b9d0d8e5"
+    },
+    {
+      "path": "replacement/usr/lib/finish-install.d/05mi-founder-sources",
+      "original_sha256": "8d6c9b639b546bb8acc5ab29e0394eb0e383603d18791202eea887b1dd97ea91",
+      "mode": "0o755",
+      "action": "retained",
+      "export_sha256": "8d6c9b639b546bb8acc5ab29e0394eb0e383603d18791202eea887b1dd97ea91"
+    },
+    {
+      "path": "replacement/usr/lib/finish-install.d/94zz-mi-founder-sources",
+      "original_sha256": "bc24b949cc159f2815fb0db13eba4d1942f47cbeba3efccc0574448642b92e33",
+      "mode": "0o755",
+      "action": "retained",
+      "export_sha256": "bc24b949cc159f2815fb0db13eba4d1942f47cbeba3efccc0574448642b92e33"
+    },
+    {
+      "path": "replacement/usr/lib/mi-founder-source-cache",
+      "original_sha256": "e0841f070177269b2cda429a1648f7f9f94b08890504f217d61b009f50edc605",
+      "mode": "0o755",
+      "action": "retained",
+      "export_sha256": "e0841f070177269b2cda429a1648f7f9f94b08890504f217d61b009f50edc605"
+    },
+    {
+      "path": "replacement/usr/lib/mi-founder-sources",
+      "original_sha256": "2c71bcd0e43883271c13fcb1243dd024c6a734842fd5195d551d9c1f3784955b",
+      "mode": "0o755",
+      "action": "retained",
+      "export_sha256": "2c71bcd0e43883271c13fcb1243dd024c6a734842fd5195d551d9c1f3784955b"
+    },
+    {
+      "path": "replacement/usr/lib/mi-founder-sources-enabled",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "replacement/var/lib/dpkg/info/live-installer.postinst",
+      "original_sha256": "162dcc89cb3c798b376dde44473558f5ef6967a44c580953b0b2225ad1a01ebf",
+      "mode": "0o755",
+      "action": "retained",
+      "export_sha256": "162dcc89cb3c798b376dde44473558f5ef6967a44c580953b0b2225ad1a01ebf"
+    },
+    {
+      "path": "bundle/SHA256SUMS",
+      "original_sha256": "f69399c455b729dc29369ea70a0d22a261909206f9ae20da22729b8969e09e27",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "f69399c455b729dc29369ea70a0d22a261909206f9ae20da22729b8969e09e27"
+    },
+    {
+      "path": "bundle/etc/apt/apt.conf.d/01autoremove",
+      "original_sha256": "35b4360d9126e5e5efc1ce42cea8a957ba42921de749ad8502922d536c9f385c",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "35b4360d9126e5e5efc1ce42cea8a957ba42921de749ad8502922d536c9f385c"
+    },
+    {
+      "path": "bundle/etc/apt/apt.conf.d/20auto-upgrades",
+      "original_sha256": "2b0d4c4924428a54a1191fc4f2eb720451cb9e56577a16cffecf178436a0ec79",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "2b0d4c4924428a54a1191fc4f2eb720451cb9e56577a16cffecf178436a0ec79"
+    },
+    {
+      "path": "bundle/etc/apt/apt.conf.d/20packagekit",
+      "original_sha256": "b4b98908ac8561a4823b23c724e65cc4c98f2067eb961a80816b3d15427522b4",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "b4b98908ac8561a4823b23c724e65cc4c98f2067eb961a80816b3d15427522b4"
+    },
+    {
+      "path": "bundle/etc/apt/apt.conf.d/50appstream",
+      "original_sha256": "8e89df0e4cfa24c7db4a165e776f40af7e0477f0d290bea4334edf6655db72bd",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "8e89df0e4cfa24c7db4a165e776f40af7e0477f0d290bea4334edf6655db72bd"
+    },
+    {
+      "path": "bundle/etc/apt/apt.conf.d/50unattended-upgrades",
+      "original_sha256": "1bbe2f8e7f113585b1142a5e8e9c347363241053131b843bde54575d7a40dfb3",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "1bbe2f8e7f113585b1142a5e8e9c347363241053131b843bde54575d7a40dfb3"
+    },
+    {
+      "path": "bundle/etc/apt/apt.conf.d/52mi-linux-unattended-upgrades",
+      "original_sha256": "5bbda8f1bcbdd46d8168c3f73afdca140bac0f31ba7e67c2e2932aee23bf8280",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "5bbda8f1bcbdd46d8168c3f73afdca140bac0f31ba7e67c2e2932aee23bf8280"
+    },
+    {
+      "path": "bundle/etc/apt/apt.conf.d/60icons",
+      "original_sha256": "71587ea56e8f802db8e580ee3ed016859f024cbbc0eba1f6b07997032532394f",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "71587ea56e8f802db8e580ee3ed016859f024cbbc0eba1f6b07997032532394f"
+    },
+    {
+      "path": "bundle/etc/apt/apt.conf.d/70debconf",
+      "original_sha256": "db749e19baf3b72ca2c157c70c52522cae23d94bc8b2dc5793fd43d427445367",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "db749e19baf3b72ca2c157c70c52522cae23d94bc8b2dc5793fd43d427445367"
+    },
+    {
+      "path": "bundle/etc/apt/apt.conf.d/90rkhunter",
+      "original_sha256": "606b0a810d17cd4348da85183e8201d55f2073468ad9c9f0b952f8fec5a294bd",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "606b0a810d17cd4348da85183e8201d55f2073468ad9c9f0b952f8fec5a294bd"
+    },
+    {
+      "path": "bundle/etc/apt/apt.conf.d/99mi-linux-snapshot-policy",
+      "original_sha256": "92dd8add3f0093b490c4d4c57f6a2bc7afc1a7519b078b8034db2df5add7f458",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "92dd8add3f0093b490c4d4c57f6a2bc7afc1a7519b078b8034db2df5add7f458"
+    },
+    {
+      "path": "bundle/etc/apt/preferences.d/mi-linux-origins",
+      "original_sha256": "859e54508668352707dd5b35913406c06b3448c7228dd9696d45b469d747fe0b",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "859e54508668352707dd5b35913406c06b3448c7228dd9696d45b469d747fe0b"
+    },
+    {
+      "path": "bundle/etc/apt/sources.list.d/debian.sources",
+      "original_sha256": "9ecb6ba52915c8c629a7921fc00887345eedaa829df3a3635c827ed455600aca",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "9ecb6ba52915c8c629a7921fc00887345eedaa829df3a3635c827ed455600aca"
+    },
+    {
+      "path": "bundle/etc/apt/sources.list.d/mi-linux.sources",
+      "original_sha256": "ab972105e6eb8a5882d8446f3ee24c2e053c3b9d8896e55613898fd19fc507e3",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "ab972105e6eb8a5882d8446f3ee24c2e053c3b9d8896e55613898fd19fc507e3"
+    },
+    {
+      "path": "bundle/etc/apt/trusted.gpg.d/debian-archive-bookworm-automatic.asc",
+      "original_sha256": "c2a9a16fde95e037bafd0fa6b7e31f41b4ff1e85851de5558f19a2a2f0e955e2",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "c2a9a16fde95e037bafd0fa6b7e31f41b4ff1e85851de5558f19a2a2f0e955e2"
+    },
+    {
+      "path": "bundle/etc/apt/trusted.gpg.d/debian-archive-bookworm-security-automatic.asc",
+      "original_sha256": "74f81645b4e3156d1e9a88c8dd9259271b89c7099d64af89a2a6996b592faa1f",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "74f81645b4e3156d1e9a88c8dd9259271b89c7099d64af89a2a6996b592faa1f"
+    },
+    {
+      "path": "bundle/etc/apt/trusted.gpg.d/debian-archive-bookworm-stable.asc",
+      "original_sha256": "521e9f6a9f9b92ee8d5ce74345e8cfd04028dae9db6f571259d584b293549824",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "521e9f6a9f9b92ee8d5ce74345e8cfd04028dae9db6f571259d584b293549824"
+    },
+    {
+      "path": "bundle/etc/apt/trusted.gpg.d/debian-archive-bullseye-automatic.asc",
+      "original_sha256": "0b7dc94b880f0b63e2093394b113cafd870badb86e020a35614f49b9d83beb1e",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "0b7dc94b880f0b63e2093394b113cafd870badb86e020a35614f49b9d83beb1e"
+    },
+    {
+      "path": "bundle/etc/apt/trusted.gpg.d/debian-archive-bullseye-security-automatic.asc",
+      "original_sha256": "716e79393c724d14ecba8be46e99ecbe1b689f67ceff3cb3cab28f6e69e8b8b8",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "716e79393c724d14ecba8be46e99ecbe1b689f67ceff3cb3cab28f6e69e8b8b8"
+    },
+    {
+      "path": "bundle/etc/apt/trusted.gpg.d/debian-archive-bullseye-stable.asc",
+      "original_sha256": "fb260ce8521a2faa4937d98a29a5347807e10614b97d510fbabe5480c803bda9",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "fb260ce8521a2faa4937d98a29a5347807e10614b97d510fbabe5480c803bda9"
+    },
+    {
+      "path": "bundle/etc/apt/trusted.gpg.d/debian-archive-trixie-automatic.asc",
+      "original_sha256": "6f1d277429dd7ffedcc6f8688a7ad9a458859b1139ffa026d1eeaadcbffb0da7",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "6f1d277429dd7ffedcc6f8688a7ad9a458859b1139ffa026d1eeaadcbffb0da7"
+    },
+    {
+      "path": "bundle/etc/apt/trusted.gpg.d/debian-archive-trixie-security-automatic.asc",
+      "original_sha256": "844c07d242db37f283afab9d5531270a0550841e90f9f1a9c3bd599722b808b7",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "844c07d242db37f283afab9d5531270a0550841e90f9f1a9c3bd599722b808b7"
+    },
+    {
+      "path": "bundle/etc/apt/trusted.gpg.d/debian-archive-trixie-stable.asc",
+      "original_sha256": "4d097bb93f83d731f475c5b92a0c2fcf108cfce1d4932792fca72d00b48d198b",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "4d097bb93f83d731f475c5b92a0c2fcf108cfce1d4932792fca72d00b48d198b"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-bookworm-automatic.gpg",
+      "original_sha256": "59dbde1397f8edc4e4aa24829ba36f9583ea5b4480091c34b89dad9e56360a19",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "59dbde1397f8edc4e4aa24829ba36f9583ea5b4480091c34b89dad9e56360a19"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-bookworm-automatic.pgp",
+      "original_sha256": "59dbde1397f8edc4e4aa24829ba36f9583ea5b4480091c34b89dad9e56360a19",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "59dbde1397f8edc4e4aa24829ba36f9583ea5b4480091c34b89dad9e56360a19"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-bookworm-security-automatic.gpg",
+      "original_sha256": "8bdddebd345030721f22d0f6a7291a4791a2183621bd444cc6a683d7ade73a6e",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "8bdddebd345030721f22d0f6a7291a4791a2183621bd444cc6a683d7ade73a6e"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-bookworm-security-automatic.pgp",
+      "original_sha256": "8bdddebd345030721f22d0f6a7291a4791a2183621bd444cc6a683d7ade73a6e",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "8bdddebd345030721f22d0f6a7291a4791a2183621bd444cc6a683d7ade73a6e"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-bookworm-stable.gpg",
+      "original_sha256": "1891e84fa2e1ff6db0acfbc0e398824379b415534dd0154ecb1d21e70fe2ac62",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "1891e84fa2e1ff6db0acfbc0e398824379b415534dd0154ecb1d21e70fe2ac62"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-bookworm-stable.pgp",
+      "original_sha256": "1891e84fa2e1ff6db0acfbc0e398824379b415534dd0154ecb1d21e70fe2ac62",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "1891e84fa2e1ff6db0acfbc0e398824379b415534dd0154ecb1d21e70fe2ac62"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-bullseye-automatic.gpg",
+      "original_sha256": "9395df01c1c6226584206a77d237c60fdc7039a015ece4e6bd3b1947db6c3b1e",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "9395df01c1c6226584206a77d237c60fdc7039a015ece4e6bd3b1947db6c3b1e"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-bullseye-automatic.pgp",
+      "original_sha256": "9395df01c1c6226584206a77d237c60fdc7039a015ece4e6bd3b1947db6c3b1e",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "9395df01c1c6226584206a77d237c60fdc7039a015ece4e6bd3b1947db6c3b1e"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-bullseye-security-automatic.gpg",
+      "original_sha256": "e551f90fa954a65b3b6c54160f9d8485bee806318afe7a6998c4d9bece8e0df3",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "e551f90fa954a65b3b6c54160f9d8485bee806318afe7a6998c4d9bece8e0df3"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-bullseye-security-automatic.pgp",
+      "original_sha256": "e551f90fa954a65b3b6c54160f9d8485bee806318afe7a6998c4d9bece8e0df3",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "e551f90fa954a65b3b6c54160f9d8485bee806318afe7a6998c4d9bece8e0df3"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-bullseye-stable.gpg",
+      "original_sha256": "0cdd043ff2e04448802488fd4a4e3812c298a1ab5d81374ea9a9693a274cef8c",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "0cdd043ff2e04448802488fd4a4e3812c298a1ab5d81374ea9a9693a274cef8c"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-bullseye-stable.pgp",
+      "original_sha256": "0cdd043ff2e04448802488fd4a4e3812c298a1ab5d81374ea9a9693a274cef8c",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "0cdd043ff2e04448802488fd4a4e3812c298a1ab5d81374ea9a9693a274cef8c"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-keyring.gpg",
+      "original_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-keyring.pgp",
+      "original_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "506b815cbb32d9b6066b4a2aa524071e071761e7e7f68c3ac74f3061ba852017"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-removed-keys.gpg",
+      "original_sha256": "0ff45da93c7fd62cc3f10b4c5019985caf49e5959bb3bf992f558d11963870fa",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "0ff45da93c7fd62cc3f10b4c5019985caf49e5959bb3bf992f558d11963870fa"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-removed-keys.pgp",
+      "original_sha256": "0ff45da93c7fd62cc3f10b4c5019985caf49e5959bb3bf992f558d11963870fa",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "0ff45da93c7fd62cc3f10b4c5019985caf49e5959bb3bf992f558d11963870fa"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-trixie-automatic.gpg",
+      "original_sha256": "8dbd0029697f8c9b009eeb9a153c6536b62ca031fa0a5b4cec74e8d718fccef6",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "8dbd0029697f8c9b009eeb9a153c6536b62ca031fa0a5b4cec74e8d718fccef6"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-trixie-automatic.pgp",
+      "original_sha256": "8dbd0029697f8c9b009eeb9a153c6536b62ca031fa0a5b4cec74e8d718fccef6",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "8dbd0029697f8c9b009eeb9a153c6536b62ca031fa0a5b4cec74e8d718fccef6"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-trixie-security-automatic.gpg",
+      "original_sha256": "be1a7981908ab9010352131fcbf101a9556f6a61db76a19a1c146d31ef2d72d8",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "be1a7981908ab9010352131fcbf101a9556f6a61db76a19a1c146d31ef2d72d8"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-trixie-security-automatic.pgp",
+      "original_sha256": "be1a7981908ab9010352131fcbf101a9556f6a61db76a19a1c146d31ef2d72d8",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "be1a7981908ab9010352131fcbf101a9556f6a61db76a19a1c146d31ef2d72d8"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-trixie-stable.gpg",
+      "original_sha256": "abced156a22aa8683b228299ac35c1ea51515eef900cec0e562f56716dfe3915",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "abced156a22aa8683b228299ac35c1ea51515eef900cec0e562f56716dfe3915"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/debian-archive-trixie-stable.pgp",
+      "original_sha256": "abced156a22aa8683b228299ac35c1ea51515eef900cec0e562f56716dfe3915",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "abced156a22aa8683b228299ac35c1ea51515eef900cec0e562f56716dfe3915"
+    },
+    {
+      "path": "bundle/usr/share/keyrings/mi-linux-archive-keyring.gpg",
+      "original_sha256": "778a76628d2897b4a08af703c67366cb9ece6d13f67d3ddca74191000d9ba3ec",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "778a76628d2897b4a08af703c67366cb9ece6d13f67d3ddca74191000d9ba3ec"
+    },
+    {
+      "path": "runtime-acceptance-manifest.json",
+      "original_sha256": "7d68f832ed4f98c538f7c54d934ad3fab836ef13e75fd48393622696e99f3e26",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "7d68f832ed4f98c538f7c54d934ad3fab836ef13e75fd48393622696e99f3e26"
+    },
+    {
+      "path": "derivative-provenance.json",
+      "original_sha256": "35f1babf8e64f5c7f5c8950aa33c9fa4d1e5dcfb23b3be7ca23457541db006f8",
+      "mode": "0o644",
+      "transformation": "Private absolute build workspace -> /build/mi-linux; private builder attribution -> generic build host. Historical executable logic retained.",
+      "action": "retained",
+      "export_sha256": "f51a47f2784ff99b2cd8759f71f33752fc3531cdfff77b727e80fcb5daacd911"
+    },
+    {
+      "path": "v2b-to-v3-runtime.patch",
+      "original_sha256": "f70466527f517eeadc5286086f0a6969e85c56c67bc885abe31bb50f228aa7d1",
+      "mode": "0o644",
+      "transformation": "Private absolute build workspace -> /build/mi-linux; private builder attribution -> generic build host. Historical executable logic retained.",
+      "action": "retained",
+      "export_sha256": "1f55426a81e4c0f0b4fccf4cef69b1e37cbcc9c7a29b87e0a476dd10f4bf1e13"
+    },
+    {
+      "path": "package-adapter.py",
+      "original_sha256": "2a7bbd37024c18620fe738df5107c7f207ca7856b25598e64a0eebf6503f7194",
+      "mode": "0o644",
+      "transformation": "Private absolute build workspace -> /build/mi-linux; private builder attribution -> generic build host. Historical executable logic retained.",
+      "action": "retained",
+      "export_sha256": "38e325912437fd758e68f231ae5fc407e78c90720629e27371fb8f1c9fe0fb8f"
+    },
+    {
+      "path": "construction-acceptance.py",
+      "original_sha256": "d5d2542bd51b3b31d8eda4a929e3707c196a27b4a1387380180efe40c2626a49",
+      "mode": "0o664",
+      "action": "retained",
+      "export_sha256": "d5d2542bd51b3b31d8eda4a929e3707c196a27b4a1387380180efe40c2626a49"
+    },
+    {
+      "path": "prepare-cache-repair.py",
+      "original_sha256": "9e626681acb5b6fb1af1f1c535f4039bccd1ce93092f3e073bd44ff3a8e3e445",
+      "mode": "0o644",
+      "transformation": "Private absolute build workspace -> /build/mi-linux; private builder attribution -> generic build host. Historical executable logic retained.",
+      "action": "retained",
+      "export_sha256": "521cc404e8b978861591e74cd860418501d6e925258800bfa9302b38092936b8"
+    },
+    {
+      "path": "source-cache-input.sh",
+      "original_sha256": "e0841f070177269b2cda429a1648f7f9f94b08890504f217d61b009f50edc605",
+      "mode": "0o644",
+      "action": "retained",
+      "export_sha256": "e0841f070177269b2cda429a1648f7f9f94b08890504f217d61b009f50edc605"
+    },
+    {
+      "path": "cache-additional-tests.py",
+      "original_sha256": "ef3be41f9f4dd59647be6f99e680c7d4356f91d7224e8f51fa1548642d5b779e",
+      "mode": "0o644",
+      "transformation": "Private absolute build workspace -> /build/mi-linux; private builder attribution -> generic build host. Historical executable logic retained.",
+      "action": "retained",
+      "export_sha256": "88dbf4e88ba339429db0db765c8b7d83642c385968b3d4a394a71a7653e9f8dc"
+    },
+    {
+      "path": "fixture-cache-validator.sh",
+      "original_sha256": "12102ab07b376df44bae28313b688bb5ade183ed8d59a40480b29e919f5e824e",
+      "mode": "0o755",
+      "transformation": "Private absolute build workspace -> /build/mi-linux; private builder attribution -> generic build host. Historical executable logic retained.",
+      "action": "retained",
+      "export_sha256": "0d542322bba408dc74f590277eb734c0ce06e491bed2fca2094d3c92f5ca3771"
+    },
+    {
+      "path": "original-helper.sh",
+      "original_sha256": "364ce6e30b3ccf4631bd1ebf31855c67197259eccab679ab960d017f1cfe4494",
+      "mode": "0o755",
+      "action": "retained",
+      "export_sha256": "364ce6e30b3ccf4631bd1ebf31855c67197259eccab679ab960d017f1cfe4494"
+    },
+    {
+      "path": "busybox",
+      "original_sha256": "c6ba3ec53d605b831068d4ec71954974bbb9da18f78b59e244a772bf3273dc90",
+      "mode": "0o755",
+      "action": "omitted-test-binary-dependency"
+    },
+    {
+      "path": "REPORT.md",
+      "original_sha256": "6392f4b6669b79d425fb1f0f1bad22ce805c110689052fc3f0a7941d55527f64",
+      "mode": "0o644",
+      "transformation": "Private absolute build workspace -> /build/mi-linux; private builder attribution -> generic build host. Historical executable logic retained.",
+      "action": "retained",
+      "export_sha256": "a4b722c50c8a40df2f7926ab99839380e70ae61bb939d19338c214968ca9819c"
+    },
+    {
+      "path": "tests.py",
+      "original_sha256": "67b0be691135bc6a9822c9d7531e7c8fcf2884962199fb980543e8f680c51c36",
+      "mode": "0o644",
+      "transformation": "Private absolute build workspace -> /build/mi-linux; private builder attribution -> generic build host. Historical executable logic retained.",
+      "action": "retained",
+      "export_sha256": "6388cf85a9b10c902dd032bb9488800fed4c414f257c996d925e8915f9071a16"
+    },
+    {
+      "path": "regression.py",
+      "original_sha256": "f60a61f3310d2c251ad6d9885bb3eda776fb27aefa636d95a44d8f4539867ae0",
+      "mode": "0o644",
+      "transformation": "Private absolute build workspace -> /build/mi-linux; private builder attribution -> generic build host. Historical executable logic retained.",
+      "action": "retained",
+      "export_sha256": "5eeccd6d0b09f1ab862e36b80238db79a91bc6d2138be0c9c7736becd95a3e51"
+    },
+    {
+      "path": "exact-runtime-tests.py",
+      "original_sha256": "cfb33b439a1b0ad7a6aef4ca2ff577e17d0dc135d514d30beabc81096a65cc7d",
+      "mode": "0o644",
+      "transformation": "Private absolute build workspace -> /build/mi-linux; private builder attribution -> generic build host. Historical executable logic retained.",
+      "action": "retained",
+      "export_sha256": "59efc73015fc1313523b7c0c7153cd38aee58b77849db550987ddcf45efada0a"
+    },
+    {
+      "path": "assemble.py",
+      "original_sha256": "8b2c52dcbab0abd795f86ffc0fc31e52a3bdc37e58685412f514ade822aa37b0",
+      "mode": "0o644",
+      "transformation": "Private absolute build workspace -> /build/mi-linux; private builder attribution -> generic build host. Historical executable logic retained.",
+      "action": "retained",
+      "export_sha256": "515d1ce866aaf8aedb964768e3b815e98665454e7997a925b08a6b01e0d7fc73"
+    },
+    {
+      "path": "finalize.py",
+      "original_sha256": "e5a54150ae109375913c794a792c69d52a9210614ed9ff0639f1d07eb38add1f",
+      "mode": "0o644",
+      "transformation": "Private absolute build workspace -> /build/mi-linux; private builder attribution -> generic build host. Historical executable logic retained.",
+      "action": "retained",
+      "export_sha256": "1cb044a597afeedcda573f9f58471c93f486883e07a746d7dc8024689d0a5042"
+    }
+  ]
+}

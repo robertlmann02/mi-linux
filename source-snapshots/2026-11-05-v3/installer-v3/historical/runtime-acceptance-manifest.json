@@ -1,0 +1,34 @@
+{
+  "usr/lib/mi-founder-sources": {
+    "sha256": "2c71bcd0e43883271c13fcb1243dd024c6a734842fd5195d551d9c1f3784955b",
+    "mode": "0755"
+  },
+  "usr/lib/mi-founder-sources-enabled": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": "0644"
+  },
+  "usr/bin/apt-setup": {
+    "sha256": "0fa58eb946c3c792fdb1cbc5fd846e75a6110e883d95f696d61d58ee3ffdcdc1",
+    "mode": "0755"
+  },
+  "usr/lib/base-installer/library.sh": {
+    "sha256": "bbffc51b567eb5ae796ed337f6d2b74ddbd3c4d36666a78434d4b205b9d0d8e5",
+    "mode": "0644"
+  },
+  "usr/lib/finish-install.d/05mi-founder-sources": {
+    "sha256": "8d6c9b639b546bb8acc5ab29e0394eb0e383603d18791202eea887b1dd97ea91",
+    "mode": "0755"
+  },
+  "usr/lib/finish-install.d/94zz-mi-founder-sources": {
+    "sha256": "bc24b949cc159f2815fb0db13eba4d1942f47cbeba3efccc0574448642b92e33",
+    "mode": "0755"
+  },
+  "var/lib/dpkg/info/live-installer.postinst": {
+    "sha256": "162dcc89cb3c798b376dde44473558f5ef6967a44c580953b0b2225ad1a01ebf",
+    "mode": "0755"
+  },
+  "usr/lib/mi-founder-source-cache": {
+    "mode": "0755",
+    "sha256": "e0841f070177269b2cda429a1648f7f9f94b08890504f217d61b009f50edc605"
+  }
+}

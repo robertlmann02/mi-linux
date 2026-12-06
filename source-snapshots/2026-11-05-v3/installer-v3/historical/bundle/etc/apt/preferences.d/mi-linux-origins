@@ -1,0 +1,7 @@
+Package: mi-linux-* mi-desktop-settings
+Pin: origin apt.mannindustries.org
+Pin-Priority: 500
+
+Package: *
+Pin: origin apt.mannindustries.org
+Pin-Priority: -1

@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+[ -e /usr/lib/mi-founder-sources-enabled ] || exit 0
+[ ! -L /target/etc/apt/sources.list ] && [ -f /target/etc/apt/sources.list ] && [ ! -s /target/etc/apt/sources.list ] || exit 10
+set -- $(LC_ALL=C ls -ldn /target/etc/apt/sources.list)
+        [ "$1:$2:$3:$4:$5" = '-rw-r--r--:1:0:0:0' ] || exit 10
+/usr/lib/mi-founder-sources /target /run/mi-founder-sources final /run/mi-founder-source-phase || exit 10

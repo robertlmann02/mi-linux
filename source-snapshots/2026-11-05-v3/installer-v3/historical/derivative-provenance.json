@@ -1,0 +1,110 @@
+[
+  {
+    "package": "base-installer",
+    "stock": {
+      "record": {
+        "Package": "base-installer",
+        "Version": "1.226",
+        "Installed-Size": "162",
+        "Maintainer": "Debian Install System Team <debian-boot@lists.debian.org>",
+        "Architecture": "all",
+        "Depends": "cdebconf-udeb, di-utils-mapdevfs, di-utils, rootskel",
+        "Description": "base system installation framework",
+        "Description-md5": "67ab8cec64480d34e103eb2e56cc313a",
+        "Section": "debian-installer",
+        "Priority": "required",
+        "Filename": "pool/main/b/base-installer/base-installer_1.226_all.udeb",
+        "Size": "42020",
+        "MD5sum": "4585fc1b4294fe9640a4d6fa308ecce4",
+        "SHA256": "6bb0ec5e9465c336601945628c4f7b7b841d487cf55350d5967d5ae681f690d5"
+      },
+      "path": "/build/mi-linux/approved-di-rebuild-20261105/installer-media-recovery/payloads/base-installer_1.226_all.udeb"
+    },
+    "derivative_path": "/build/mi-linux/approved-di-rebuild-20261105/media-bundle-cache-repair-20261105/derivatives/base-installer_1.226+mi20261105.4_all.udeb",
+    "derivative_version": "1.226+mi20261105.4",
+    "derivative_sha256": "ccefb47ca266e3dff7e60efe03444721d597d7cce038bccd824571d59c4aa5ab",
+    "derivative_bytes": 51456,
+    "changed_paths": [
+      "DEBIAN/control",
+      "usr/lib/base-installer/library.sh",
+      "usr/lib/finish-install.d/05mi-founder-sources",
+      "usr/lib/finish-install.d/94zz-mi-founder-sources",
+      "usr/lib/mi-founder-source-cache",
+      "usr/lib/mi-founder-sources",
+      "usr/lib/mi-founder-sources-enabled"
+    ],
+    "all_other_regular_files_unchanged": true,
+    "tar_ownership": "0:0",
+    "signature": "unsigned private derivative; NOT original Debian signed archive"
+  },
+  {
+    "package": "live-installer",
+    "stock": {
+      "record": {
+        "Package": "live-installer",
+        "Version": "58",
+        "Installed-Size": "119",
+        "Maintainer": "Debian Install System Team <debian-boot@lists.debian.org>",
+        "Architecture": "amd64",
+        "Provides": "installed-base, kernel-installer",
+        "Depends": "archdetect, attr-udeb, base-installer, busybox-udeb, cdebconf-udeb, created-fstab, mounted-partitions, libc6-udeb (>= 2.36)",
+        "Description": "Install the system",
+        "Description-md5": "e3d5d4f6d0091c5948db2f3a8cbe4267",
+        "Installer-Menu-Item": "6490",
+        "Section": "debian-installer",
+        "Priority": "optional",
+        "Filename": "pool/main/l/live-installer/live-installer_58_amd64.udeb",
+        "Size": "28144",
+        "MD5sum": "0271abf3a3258dcc58243b47202d7b3c",
+        "SHA256": "b60df57cd03c6a13b853ef78360ea563020cf7fe04d4de999e1465d38a954b72"
+      },
+      "path": "/build/mi-linux/approved-di-rebuild-20261105/installer-media-recovery/payloads/live-installer_58_amd64.udeb"
+    },
+    "derivative_path": "/build/mi-linux/approved-di-rebuild-20261105/media-bundle-cache-repair-20261105/derivatives/live-installer_58+mi20261105.4_amd64.udeb",
+    "derivative_version": "58+mi20261105.4",
+    "derivative_sha256": "523999b9fbda2bbce82c83a3c0d2c0ebddabef9d400cec7bb32fd79b786d3851",
+    "derivative_bytes": 33078,
+    "changed_paths": [
+      "DEBIAN/control",
+      "DEBIAN/postinst"
+    ],
+    "all_other_regular_files_unchanged": true,
+    "tar_ownership": "0:0",
+    "signature": "unsigned private derivative; NOT original Debian signed archive"
+  },
+  {
+    "package": "apt-setup-udeb",
+    "stock": {
+      "record": {
+        "Package": "apt-setup-udeb",
+        "Source": "apt-setup",
+        "Version": "1:0.198",
+        "Installed-Size": "276",
+        "Maintainer": "Debian Install System Team <debian-boot@lists.debian.org>",
+        "Architecture": "amd64",
+        "Depends": "apt-mirror-setup, installed-base, di-utils, cdebconf-udeb",
+        "Description": "Configure apt",
+        "Description-md5": "371a44f059ba31d63d9a2478ec4466f6",
+        "Installer-Menu-Item": "7000",
+        "Section": "debian-installer",
+        "Priority": "standard",
+        "Filename": "pool/main/a/apt-setup/apt-setup-udeb_0.198_amd64.udeb",
+        "Size": "80204",
+        "MD5sum": "30d34346cdac07ee73276bca328d2219",
+        "SHA256": "a56fda4905de64e3cb03c62c77187f9049099b0d3cf448d77e5482afa3e6c06a"
+      },
+      "path": "/build/mi-linux/approved-di-rebuild-20261105/installer-media-recovery/payloads/apt-setup-udeb_0.198_amd64.udeb"
+    },
+    "derivative_path": "/build/mi-linux/approved-di-rebuild-20261105/media-bundle-cache-repair-20261105/derivatives/apt-setup-udeb_1%3a0.198+mi20261105.4_amd64.udeb",
+    "derivative_version": "1:0.198+mi20261105.4",
+    "derivative_sha256": "62535348c79503afb3d48d1da6240b4fba2aa4b0725d660d2ca6594ef78883df",
+    "derivative_bytes": 99716,
+    "changed_paths": [
+      "DEBIAN/control",
+      "usr/bin/apt-setup"
+    ],
+    "all_other_regular_files_unchanged": true,
+    "tar_ownership": "0:0",
+    "signature": "unsigned private derivative; NOT original Debian signed archive"
+  }
+]
