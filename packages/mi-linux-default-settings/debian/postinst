@@ -1,19 +1,30 @@
 #!/bin/sh
-set -e
-if command -v dconf >/dev/null 2>&1; then
-    dconf update || true
-fi
-if [ -x /usr/lib/mi-linux/mi-linux-wallpaper-sync-root ] && [ -f /usr/share/backgrounds/mi-linux/mi-linux-wallpaper.png ]; then
-    /usr/lib/mi-linux/mi-linux-wallpaper-sync-root /usr/share/backgrounds/mi-linux/mi-linux-wallpaper.png zoom || true
-fi
-if [ -x /usr/lib/mi-linux/mi-linux-gdm-wallpaper-theme ]; then
-    /usr/lib/mi-linux/mi-linux-gdm-wallpaper-theme || true
-fi
-# live-build and older installs can leave a legacy sources.list that tracks
-# current raw Debian/Forky. MI Linux Founder should use the Deb822 delayed
-# snapshot sources in /etc/apt/sources.list.d/debian.sources instead.
-if [ -f /etc/apt/sources.list ] && grep -Eq 'deb\.debian\.org|security\.debian\.org|snapshot\.debian\.org' /etc/apt/sources.list; then
-    mv /etc/apt/sources.list /etc/apt/sources.list.mi-linux-pre-snapshot-policy || true
+set -eu
+root=${DPKG_ROOT:-}
+state="$root/var/lib/mi-linux/sync-retirement-upgrade"
+if [ "$1" = configure ]; then
+    if [ -f "$state/preserved.tar" ]; then
+        tar -xpf "$state/preserved.tar" -C "${root:-/}"
+        while IFS= read -r path; do
+            [ -n "$path" ] && rm -f -- "$root/$path"
+        done < "$state/missing"
+    fi
+    python3 "$root/usr/lib/mi-linux/mi-linux-retire-wallpaper-sync" --root "${root:-/}"
+    if [ -z "${2:-}" ] && [ ! -f "$state/preserved.tar" ]; then
+        # Initial installation only. Preserve any pre-existing static image.
+        art="$root/usr/share/backgrounds/mi-linux/mi-linux-wallpaper.png"
+        target="$root/var/lib/mi-linux/wallpaper-sync/current-wallpaper.jpg"
+        if [ -f "$art" ] && [ ! -e "$target" ]; then
+            install -D -m 0644 "$art" "$target"
+        fi
+        if [ -z "$root" ] && command -v dconf >/dev/null 2>&1; then
+            dconf update
+        fi
+    fi
+    if [ -f "$state/preserved.tar" ]; then
+        rm -f "$state/preserved.tar" "$state/present" "$state/missing"
+        rmdir "$state"
+    fi
 fi
 #DEBHELPER#
 exit 0

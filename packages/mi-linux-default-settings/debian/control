@@ -16,13 +16,13 @@ Depends: ${misc:Depends},
  file,
  firefox-esr,
  onlyoffice-desktopeditors,
- evolution,
+ evolution | geary,
  gnome-software,
  gnome-control-center,
  mi-desktop-settings (>= 0.1.0-1),
  mi-linux-welcome
 Description: MI Linux GNOME default settings
  Provides the default MI Linux GNOME wallpaper, dock favorites, extension list,
- lock/login wallpaper synchronization, and desktop preferences. Dependencies
+ desktop preferences without background wallpaper synchronization. Dependencies
  match the launchers pinned in the default favorites so a fresh install does not
  show broken app icons.

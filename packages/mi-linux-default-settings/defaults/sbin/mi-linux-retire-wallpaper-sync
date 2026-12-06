@@ -1,0 +1,92 @@
+#!/usr/bin/python3
+"""One-shot retirement; no wallpaper selection, dconf writes or desktop restart."""
+import argparse
+import os
+from pathlib import Path
+import subprocess
+
+UNITS = tuple('mi-linux-wallpaper-sync.' + suffix for suffix in ('path', 'timer', 'service'))
+SYSTEM_DIRS = ('etc/systemd/user', 'etc/xdg/systemd/user',
+               'usr/lib/systemd/user', 'usr/local/lib/systemd/user', 'lib/systemd/user')
+SUFFIXES = ('', '.dpkg-old', '.dpkg-dist', '.dpkg-new', '.dpkg-bak')
+
+
+def unlink_file(path):
+    if path.is_symlink() or path.is_file():
+        path.unlink()
+
+
+def clean_units(directory):
+    for unit in UNITS:
+        for suffix in SUFFIXES:
+            unlink_file(directory / (unit + suffix))
+        for pattern in ('*.wants', '*.requires'):
+            for activation in directory.glob(pattern):
+                unlink_file(activation / unit)
+
+
+def run_manager(uid, name, args):
+    runtime = '/run/user/' + str(uid)
+    command = ['runuser', '-u', name, '--', 'env',
+               'XDG_RUNTIME_DIR=' + runtime,
+               'DBUS_SESSION_BUS_ADDRESS=unix:path=' + runtime + '/bus',
+               'systemctl', '--user', *args]
+    try:
+        subprocess.run(command, check=False, timeout=25)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        print('Retired wallpaper-sync unit operation could not complete: ' + str(error), flush=True)
+
+
+def retire(root=Path('/'), manager=run_manager):
+    root = root.resolve()
+    live = root == Path('/')
+    homes = {root / 'root', root / 'etc/skel'}
+    managers = []
+    passwd = root / 'etc/passwd'
+    if passwd.exists():
+        for line in passwd.read_text().splitlines():
+            fields = line.split(':')
+            if len(fields) != 7 or not fields[2].isdigit() or not fields[5].startswith('/'):
+                continue
+            uid, name = int(fields[2]), fields[0]
+            home = root / fields[5].lstrip('/')
+            # Offline operations must never follow a fixture link outside its root.
+            if home.resolve().is_relative_to(root):
+                homes.add(home)
+            if live and (root / f'run/user/{uid}/bus').exists():
+                managers.append((uid, name))
+    # Stop activators before the service. No display-manager/session operation.
+    for uid, name in managers:
+        manager(uid, name, ['stop', *UNITS])
+        manager(uid, name, ['disable', *UNITS])
+    for relative in SYSTEM_DIRS:
+        directory = root / relative
+        if directory.resolve().is_relative_to(root):
+            clean_units(directory)
+    for home in homes:
+        if home.is_dir():
+            clean_units(home / '.config/systemd/user')
+            for name in ('mi-linux-wallpaper-sync.desktop', 'mi-linux-wallpaper-sync-user.desktop'):
+                unlink_file(home / '.config/autostart' / name)
+    for name in ('mi-linux-wallpaper-sync.desktop', 'mi-linux-wallpaper-sync-user.desktop'):
+        unlink_file(root / 'etc/xdg/autostart' / name)
+    for relative in ('etc/sudoers.d', 'etc/polkit-1/rules.d',
+                     'usr/share/polkit-1/rules.d', 'usr/share/polkit-1/actions',
+                     'etc/polkit-1/localauthority/50-local.d'):
+        directory = root / relative
+        for grant in directory.glob('*mi-linux-wallpaper-sync*'):
+            unlink_file(grant)
+    for relative in ('usr/bin/mi-linux-wallpaper-sync-user',
+                     'usr/lib/mi-linux/mi-linux-wallpaper-sync-root',
+                     'usr/lib/mi-linux/mi-linux-gdm-wallpaper-theme'):
+        unlink_file(root / relative)
+    for uid, name in managers:
+        manager(uid, name, ['daemon-reload'])
+    # Deliberately retain static GDM keyfiles, artwork, cached images and gresource.
+    # A one-shot retirement upgrade must not rewrite/compile live dconf databases.
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=Path('/'))
+    retire(parser.parse_args().root)

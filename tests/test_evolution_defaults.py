@@ -19,11 +19,11 @@ class EvolutionDefaultTests(unittest.TestCase):
         self.assertEqual(packages.count('evolution'), 1)
         self.assertNotIn('geary', packages)
 
-    def test_installed_defaults_depend_on_evolution(self):
+    def test_installed_defaults_prefer_evolution_but_preserve_existing_geary(self):
         control = (ROOT / 'packages/mi-linux-default-settings/debian/control').read_text()
-        self.assertIn('\n evolution,', control)
+        self.assertIn('\n evolution | geary,', control)
         self.assertNotIn('\n geary,', control)
-        self.assertTrue((ROOT / 'packages/mi-linux-default-settings/debian/changelog').read_text().startswith('mi-linux-default-settings (0.1.0-18)'))
+        self.assertTrue((ROOT / 'packages/mi-linux-default-settings/debian/changelog').read_text().startswith('mi-linux-default-settings (0.1.0-20)'))
 
     def test_every_default_favorite_list_uses_evolution(self):
         paths = [ROOT / 'packages/mi-linux-default-settings/defaults/dconf/00-mi-linux-defaults', ROOT / 'packages/mi-linux-default-settings/defaults/dconf/90-mannpro-gnome-hardening', ROOT / 'config/includes.chroot/etc/dconf/db/local.d/00-mi-linux-defaults']
@@ -50,12 +50,12 @@ class EvolutionDefaultTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('dpkg-deb'), 'Debian package inspection tool required')
     def test_staged_default_package_matches_mail_source(self):
-        package = ROOT / 'config/packages.chroot/mi-linux-default-settings_0.1.0-18_all.deb'
+        package = ROOT / 'config/packages.chroot/mi-linux-default-settings_0.1.0-20_all.deb'
         self.assertTrue(package.is_file(), 'Stage the rebuilt defaults package, not an obsolete binary')
         metadata = subprocess.check_output(['dpkg-deb', '-f', str(package), 'Version', 'Depends'], text=True)
-        self.assertIn('Version: 0.1.0-18', metadata)
-        self.assertIn(' evolution,', metadata)
-        self.assertNotIn(' geary,', metadata)
+        self.assertIn('Version: 0.1.0-20', metadata)
+        self.assertIn(' evolution | geary,', metadata)
+        self.assertNotIn('geary', [part.strip() for part in metadata.split('Depends:', 1)[1].split(',')])
         payload = subprocess.check_output(['dpkg-deb', '--fsys-tarfile', str(package)])
         with tarfile.open(fileobj=io.BytesIO(payload)) as archive:
             mail_stream = archive.extractfile('./etc/xdg/mimeapps.list')

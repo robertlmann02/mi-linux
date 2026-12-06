@@ -1,3 +1,22 @@
+mi-linux-default-settings (0.1.0-20) forky-founder; urgency=high
+
+  * Remove wallpaper-sync services, watchers, timers, helpers and privilege grant.
+  * Stop only retired units in existing user managers; never restart a desktop.
+  * Clean legacy global and per-user activation, including unowned unit copies.
+  * Preserve existing wallpaper images, static login settings, policy and apps.
+  * Preserve either installed mail application; do not add another mail client.
+  * Compile dconf only on initial install, not during this retirement upgrade.
+
+ -- Robert Mann <robertlmann02@users.noreply.github.com>  Sun, 06 Dec 2026 15:07:07 +0000
+
+mi-linux-default-settings (0.1.0-19) forky-founder; urgency=medium
+
+  * Record existing preview policy: valid ArcMenu Windows enum and removal of
+    unsupported inert panel corner-radius setting. Existing upgrades retain
+    their policy byte-for-byte during the wallpaper-sync retirement.
+
+ -- Mann Industries <mi-linux-maintainers@mannindustries.org>  Wed, 04 Nov 2026 13:30:34 -0500
+
 mi-linux-default-settings (0.1.0-18) forky-founder; urgency=medium
 
   * Use Evolution instead of Geary as the default mail application.

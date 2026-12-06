@@ -4,16 +4,9 @@ defaults/dconf-gdm/* etc/dconf/db/gdm.d/
 defaults/profile/user etc/dconf/profile/
 defaults/profile/gdm etc/dconf/profile/
 defaults/xdg/mimeapps.list etc/xdg/
-defaults/bin/* usr/bin/
 defaults/sbin/* usr/lib/mi-linux/
-defaults/sudoers/* etc/sudoers.d/
 defaults/apt/sources.list.d/* etc/apt/sources.list.d/
 defaults/apt/apt.conf.d/* etc/apt/apt.conf.d/
-defaults/systemd/user/*.service etc/xdg/systemd/user/
-defaults/systemd/user/*.path etc/xdg/systemd/user/
-defaults/systemd/user/*.timer etc/xdg/systemd/user/
-defaults/systemd/user/default.target.wants/* etc/xdg/systemd/user/default.target.wants/
-defaults/systemd/user/timers.target.wants/* etc/xdg/systemd/user/timers.target.wants/
 defaults/autostart/*.desktop etc/xdg/autostart/
 defaults/skel/.config/gtk-4.0/gtk.css etc/skel/.config/gtk-4.0/
 defaults/skel/.config/gtk-3.0/gtk.css etc/skel/.config/gtk-3.0/

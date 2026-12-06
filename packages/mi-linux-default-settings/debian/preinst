@@ -1,0 +1,37 @@
+#!/bin/sh
+set -eu
+root=${DPKG_ROOT:-}
+state="$root/var/lib/mi-linux/sync-retirement-upgrade"
+if [ "$1" = upgrade ] && [ ! -f "$state/preserved.tar" ]; then
+    install -d -m 0700 "$state"
+    : > "$state/present"
+    : > "$state/missing"
+    # Preserve every unrelated conffile, including intentionally deleted files.
+    # This one-time migration bridges released and preview defaults without
+    # changing applications, desktop policy, sources or compiled dconf databases.
+    for path in \
+      etc/apt/apt.conf.d/52mi-linux-unattended-upgrades \
+      etc/apt/apt.conf.d/99mi-linux-snapshot-policy \
+      etc/apt/sources.list.d/debian.sources \
+      etc/dconf/db/gdm.d/99-mi-linux-wallpaper-sync \
+      etc/dconf/db/local.d/00-mi-linux-defaults \
+      etc/dconf/db/local.d/90-mannpro-gnome-hardening \
+      etc/dconf/db/local.d/locks/90-mannpro-gnome-hardening \
+      etc/dconf/profile/gdm \
+      etc/dconf/profile/user \
+      etc/skel/.config/gtk-3.0/gtk.css \
+      etc/skel/.config/gtk-4.0/gtk.css \
+      etc/xdg/autostart/mi-linux-welcome.desktop \
+      etc/xdg/mimeapps.list
+    do
+        if [ -e "$root/$path" ] || [ -L "$root/$path" ]; then
+            printf '%s\n' "$path" >> "$state/present"
+        else
+            printf '%s\n' "$path" >> "$state/missing"
+        fi
+    done
+    tar -cpf "$state/preserved.tar.tmp" -C "${root:-/}" -T "$state/present"
+    mv "$state/preserved.tar.tmp" "$state/preserved.tar"
+fi
+#DEBHELPER#
+exit 0
