@@ -50,6 +50,12 @@ Offline optional console-setup, console-setup-linux, kbd, qemu-guest-agent and l
 
 ## Corresponding source
 
-The public repository contains project source, but is not yet the complete corresponding source for this exact ISO. The build recipe revision is bd188be0fbf11b58d822dfebf20fe5743bacfbf6, which is not present in public main. Frozen source-policy/live-build adapters, account/schema guards, installer integration and v3 installer-source-cache derivatives are not fully published. Do not treat a checkout of main or a GitHub source archive as a reproducible recipe for this ISO. A reviewed corresponding-source export remains outstanding; private build logs and workspaces are not published.
+Audited historical recipe and modified-installer source exports are published on the [GitHub prerelease](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105) and website:
+
+- [Combined audited source](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/mi-linux-2026-11-05-v3-audited-source.tar.gz)
+- [Modified installer sources](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/mi-linux-2026-11-05-v3-installer-source.tar.gz)
+- [SHA256 manifest](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/SOURCE-ASSET-SHA256SUMS) and [manifest signature](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/SOURCE-ASSET-SHA256SUMS.asc)
+
+These provide the audited historical recipe export and the three modified installer derivatives without replacing the current default recipe. **Whole-ISO source closure and standalone reproducibility remain incomplete.** Native source references are supplied, but full native/vendor source retrieval, historical assembly inputs and remaining license-scope checks are not claimed complete. See [exact coverage and remaining gaps](CORRESPONDING-SOURCE-2026-11-05-v3.md). Source publication does not change the failed/unverified runtime acceptance checks.
 
 See [release notes](RELEASE-NOTES-2026-11-05-v3.md) and [live USB guidance](INSTALL.md).

@@ -21,7 +21,7 @@ Exact size: **3,011,379,200 bytes**. SHA256: `1545c0b7c03884c025f06903c7a7729fbf
 
 Read the [release notes](docs/RELEASE-NOTES-2026-11-05-v3.md), [known issues](docs/KNOWN-ISSUES.md) and [live USB guide](docs/INSTALL.md) before downloading. Passed installed UEFI boot and account audits are separate from failed installed-desktop acceptance. Secure Boot and MI Settings/Evolution GUI acceptance remain unverified. Old tour screenshots are not captures of this build.
 
-**Source availability:** The public repository contains project source, but is not yet the complete corresponding source for this exact ISO. The build recipe revision is bd188be0fbf11b58d822dfebf20fe5743bacfbf6, which is not present in public main. Frozen source-policy/live-build adapters, account/schema guards, installer integration and v3 installer-source-cache derivatives are not fully published. Do not treat a checkout of main or a GitHub source archive as a reproducible recipe for this ISO. A reviewed corresponding-source export remains outstanding; private build logs and workspaces are not published.
+**Source availability:** Audited historical recipe and modified-installer source exports are published with [coverage, checksums and remaining gaps](docs/CORRESPONDING-SOURCE-2026-11-05-v3.md). The public default recipe is unchanged. These partial exports are not complete whole-ISO source closure or a standalone/byte-identical reproduction claim. Whole-image source and reconstruction gaps remain documented; private build logs and workspaces are not published.
 
 ## Who is this for?
 

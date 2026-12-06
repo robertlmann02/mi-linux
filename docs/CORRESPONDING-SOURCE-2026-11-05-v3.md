@@ -31,11 +31,20 @@ The current default recipe is deliberately unchanged. The archive README in this
 snapshot documents the larger archive layout; the artwork/full recipe files are
 in that prepared archive, not duplicated in this Git snapshot.
 
-## Prepared release assets
+## Published audited source assets
 
-These immutable files have been prepared and recursively audited. Their inclusion
-here does **not** assert that release/website asset upload has completed; confirm
-actual asset presence at the download location.
+The following immutable source archives are published on the
+[GitHub prerelease](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105)
+and website:
+
+- [Combined audited source](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/mi-linux-2026-11-05-v3-audited-source.tar.gz)
+- [Modified installer sources](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/mi-linux-2026-11-05-v3-installer-source.tar.gz)
+- [SHA256 manifest](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/SOURCE-ASSET-SHA256SUMS)
+- [Manifest signature](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/SOURCE-ASSET-SHA256SUMS.asc)
+
+Both archive downloads and the signed checksum manifest were read back from
+GitHub and the website and compared with the audited local bytes. This verifies
+publication integrity, not full-ISO source closure or runtime acceptance.
 
 | Filename | Bytes | SHA256 |
 |---|---:|---|
