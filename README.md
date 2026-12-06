@@ -6,9 +6,22 @@
 
 Mann Industries Linux, short name **MI Linux**, is a Debian Testing/Forky-based desktop operating system project from Mann Industries. The first public release is **MI Linux Forky Founder — Founder Preview**.
 
-MI Linux is being created for people who want a polished, beginner-friendly Linux desktop without giving up modern hardware support, gaming-ready performance, privacy, or control over system updates. It is not just a theme pack. The goal is a real installable operating system with a live ISO, Calamares installer, MI Linux update path, documentation, checksums, signatures, and a public build recipe.
+MI Linux is being created for people who want a polished, beginner-friendly Linux desktop without giving up modern hardware support, gaming-ready performance, privacy, or control over system updates. It is not just a theme pack. The goal is a real installable operating system with a live ISO, validated graphical installer, MI Linux update path, documentation, checksums, signatures, and a public build recipe.
 
 > Website status: the MI Linux website is live at `https://mannindustries.org/mi-linux/`. A direct subdomain is also available at `https://mi-linux.mannindustries.org/`. The site is published with downloads, checksums, install guidance, known issues, and source links.
+
+
+## Current public preview
+
+**Founder Preview 2026-11-05 v3 — EXPERIMENTAL LIVE-USB preview**. Built **November 5, 2026**; released **December 5, 2026**.
+
+> **Experimental live USB evaluation only. Not production-ready or installation-ready. The maintainer reports a successful physical live-USB boot; installation was NOT tested by the maintainer. VM installed-system login/desktop handoff freezes despite successful PAM authentication.**
+
+Exact size: **3,011,379,200 bytes**. SHA256: `1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b`. This is a historical frozen baseline, not a fresh security update or APT rollout.
+
+Read the [release notes](docs/RELEASE-NOTES-2026-11-05-v3.md), [known issues](docs/KNOWN-ISSUES.md) and [live USB guide](docs/INSTALL.md) before downloading. Passed installed UEFI boot and account audits are separate from failed installed-desktop acceptance. Secure Boot and MI Settings/Evolution GUI acceptance remain unverified. Old tour screenshots are not captures of this build.
+
+**Source availability:** The public repository contains project source, but is not yet the complete corresponding source for this exact ISO. The build recipe revision is bd188be0fbf11b58d822dfebf20fe5743bacfbf6, which is not present in public main. Frozen source-policy/live-build adapters, account/schema guards, installer integration and v3 installer-source-cache derivatives are not fully published. Do not treat a checkout of main or a GitHub source archive as a reproducible recipe for this ISO. A reviewed corresponding-source export remains outstanding; private build logs and workspaces are not published.
 
 ## Who is this for?
 
@@ -28,24 +41,24 @@ MI Linux was created because many Linux choices force users to pick between extr
 
 MI Linux is designed to sit in the middle: more current than Debian Stable, calmer than raw Debian Testing, polished enough for beginners, and transparent enough for advanced users. The Founder Preview is the first step toward a Mann Industries desktop OS that can be downloaded, verified, booted, installed, updated, and improved in the open.
 
-## How MI Linux stands out
+## Design goals (not acceptance claims for this preview)
 
 - **Curated Debian Testing/Forky base:** MI Linux tracks Debian Testing/Forky through a controlled, roughly 6-month delayed update model instead of sending normal users directly into raw Testing updates.
 - **MI Linux update channel:** systems use MI Linux apt suites such as `forky-founder` and `forky-tester`, with a dedicated archive signing key and a custom Update Manager planned around the delayed-update policy.
 - **Polished GNOME desktop:** GNOME is configured around a familiar bottom taskbar, MI Linux menu identity, AppIndicator support, Blur my Shell, User Themes, ArcMenu, and Dash to Panel.
-- **Beginner-friendly installer:** the live ISO boots into a desktop and uses Calamares for graphical installation.
+- **Beginner-friendly installer goal:** this preview has a stock Debian-branded graphical installer; installation readiness is not established.
 - **Gaming ready:** i386 multiarch, Vulkan support, GameMode, MangoHud, controller support, and Proton-management support are part of the plan while Steam stays optional.
 - **Waydroid-ready direction:** MI Linux targets a latest stable Secure Boot-supported kernel with Waydroid, Android binder IPC, and binderfs support.
-- **Secure Boot supported:** MI Linux is built to support Secure Boot on compatible UEFI systems.
+- **Secure Boot goal:** support on compatible UEFI systems remains unverified for this image.
 - **Debian packages plus Flatpak:** app discovery uses Debian packages, Flatpak/Flathub, and GNOME Software by default.
 - **Privacy-first defaults:** no telemetry, no analytics, no automatic usage reporting, no required online account, and user-initiated bug reporting.
 - **Mann Industries security baseline:** UFW firewall defaults, unattended security updates, Timeshift, ClamAV, rkhunter, chkrootkit, and low-impact scheduled background scans are included in the design.
 - **Real release artifacts:** ISO downloads will include SHA256, SHA512, and GPG signature verification.
 
-## Current release goals
+## Longer-term release goals (not verified features of this image)
 
 - Debian live-build based ISO
-- Live desktop with Calamares installer
+- Live desktop with a validated graphical installer
 - Debian Testing/Forky base with a curated 6-month delayed update model
 - Live MI Linux apt repository at `https://apt.mannindustries.org`
 - Release-specific apt suites: `forky-founder` and `forky-tester`
@@ -67,8 +80,7 @@ MI Linux is designed to sit in the middle: more current than Debian Stable, calm
 ### Evolution mail default
 
 The current recipe and `mi-linux-default-settings` 0.1.0-18 use Evolution for
-mail and EML files, replacing Geary's dependency and pinned launcher. Existing
-public ISOs are unchanged until the next image passes release QA; see
+mail and EML files, replacing Geary's dependency and pinned launcher. This recipe choice does not prove GUI acceptance in the experimental preview; see
 [mail-default migration](docs/MAIL-DEFAULT-MIGRATION.md).
 
 ### Initial MI Settings integration
@@ -100,16 +112,16 @@ These changes were added because a beginner-friendly desktop should make update,
 
 ## Website and downloads
 
-The official website is live at `https://mannindustries.org/mi-linux/` and `https://mi-linux.mannindustries.org/`. It includes download links, checksums, install guidance, known issues, release notes, support/bug-report links, and links back to this public GitHub build source. The first Founder Preview release is published on GitHub, with the full ISO hosted on Cloudflare R2 because it is too large for GitHub Releases:
+The primary download is served by the MI Linux website. Verification details and limitations are in the [release notes](https://mi-linux.mannindustries.org/release-notes.html).
 
-- GitHub Release: `https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview`
-- Website: `https://mannindustries.org/mi-linux/`
-- Direct website subdomain: `https://mi-linux.mannindustries.org/`
-- ISO download: `https://pub-8cb27617fff04109ab14c6a58945ce2d.r2.dev/founder-preview/mi-linux-forky-founder-amd64.iso`
-- SHA256: `https://pub-8cb27617fff04109ab14c6a58945ce2d.r2.dev/founder-preview/mi-linux-forky-founder-amd64.iso.sha256`
-- SHA512: `https://pub-8cb27617fff04109ab14c6a58945ce2d.r2.dev/founder-preview/mi-linux-forky-founder-amd64.iso.sha512`
-- GPG signature: `https://pub-8cb27617fff04109ab14c6a58945ce2d.r2.dev/founder-preview/mi-linux-forky-founder-amd64.iso.sig`
-- Support MI Linux: `https://buymeacoffee.com/robertlmann02`
+- GitHub prerelease: `https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105`
+- Website: `https://mi-linux.mannindustries.org/`
+- ISO: `https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso`
+- SHA256: `https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha256`
+- SHA512: `https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha512`
+- ISO signature (when published): `https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sig`
+- Signed SHA256 (when published): `https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha256.asc`
+- October 4 historical ISO: `https://mi-linux.mannindustries.org/downloads/archive/2026-10-04/mi-linux-forky-founder-amd64.iso`
 
 ## Support MI Linux
 
@@ -136,8 +148,8 @@ Google Search Console still requires manual account verification. The checklist 
 
 Users can create a bootable USB from the GitHub release page:
 
-1. Open the Founder Preview release: `https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview`.
-2. Download the MI Linux ISO using the Cloudflare R2 ISO link in the release notes.
+1. Open the Founder Preview release: `https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105`.
+2. Download the MI Linux ISO using the primary website ISO link in the release notes.
 3. Download the matching `.sha256` and `.sha512` files from the release assets or public download links.
 4. Download the GPG signature when it is provided.
 5. Verify the ISO checksums/signature.
@@ -145,7 +157,7 @@ Users can create a bootable USB from the GitHub release page:
    - PC/Windows users: use Rufus or balenaEtcher.
    - Mac users: use balenaEtcher, or the macOS Terminal `diskutil`/`dd` method in the full guide.
    - Linux users: use GNOME Disks, Ventoy, or the included `scripts/write-usb.sh` helper.
-7. Boot the computer from the USB and choose **Install MI Linux** from the live desktop.
+7. Boot the computer from the USB and choose the **live session only**. Do not install this experimental preview on a working system.
 
 Full step-by-step instructions for PC, Mac, and Linux users are in:
 

@@ -1,17 +1,19 @@
 # Create a bootable MI Linux USB from GitHub
 
-This guide explains how to download MI Linux from GitHub and write it to a USB drive.
+> **Experimental live USB evaluation only. Not production-ready or installation-ready. The maintainer reports a successful physical live-USB boot; installation was NOT tested by the maintainer. VM installed-system login/desktop handoff freezes despite successful PAM authentication.**
+
+This guide explains how to download Founder Preview 2026-11-05 v3 and write a live-evaluation USB. See [release notes](RELEASE-NOTES-2026-11-05-v3.md) for exact identity and limitations.
 
 Writing an ISO erases the whole USB drive. Back up anything important on the USB before you start.
 
 ## What you need
 
 - A 16 GB or larger USB drive
-- The MI Linux `.iso` file from the GitHub Release notes / Cloudflare R2 ISO link
+- The MI Linux `.iso` file from the GitHub Release notes / primary website ISO link
 - The matching checksum files, when published:
   - `.sha256`
   - `.sha512`
-  - `.sig` / GPG signature
+  - `.sig` (detached ISO signature) and `.sha256.asc` (signed checksum), when published
 - A USB writing tool, such as Rufus, balenaEtcher, GNOME Disks, Ventoy, or the included Linux command-line helper
 
 ## Step 1: Download from GitHub
@@ -23,22 +25,23 @@ Writing an ISO erases the whole USB drive. Back up anything important on the USB
    ```
 
 2. Click **Releases** on the right side of the GitHub page.
-3. Open the latest MI Linux Forky Founder release.
-4. Download the ISO from the Cloudflare R2 ISO link in the release notes:
+3. Open the experimental prerelease `v0.1.0-founder-preview-20261105` (not the historical Founder release).
+4. Download the ISO from the primary website ISO link in the release notes:
 
    ```text
-   https://pub-8cb27617fff04109ab14c6a58945ce2d.r2.dev/founder-preview/mi-linux-forky-founder-amd64.iso
+   https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso
    ```
 
-5. Download the matching `.sha256`, `.sha512`, and `.sig` files from GitHub/R2 links:
+5. Download matching `.sha256` and `.sha512` files; download `.sig` and `.sha256.asc` when signatures are published. Follow the [download page](https://mi-linux.mannindustries.org/download.html) for the public key and trusted fingerprint:
 
    ```text
-   https://pub-8cb27617fff04109ab14c6a58945ce2d.r2.dev/founder-preview/mi-linux-forky-founder-amd64.iso.sha256
-   https://pub-8cb27617fff04109ab14c6a58945ce2d.r2.dev/founder-preview/mi-linux-forky-founder-amd64.iso.sha512
-   https://pub-8cb27617fff04109ab14c6a58945ce2d.r2.dev/founder-preview/mi-linux-forky-founder-amd64.iso.sig
+   https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha256
+   https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha512
+   https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sig
+   https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha256.asc
    ```
 
-6. The full ISO is hosted on Cloudflare R2 because the current Founder Preview ISO is larger than GitHub Releases' single-file asset limit.
+6. The primary ISO and verification files are served by the MI Linux website. See its download page for the trusted signing-key fingerprint and signed-checksum instructions.
 
 ## Step 2: Verify the download
 
@@ -55,6 +58,9 @@ If a GPG signature is published, verify it with the MI Linux release signing key
 
 ```bash
 gpg --verify mi-linux-forky-founder-amd64.iso.sig mi-linux-forky-founder-amd64.iso
+# Alternative: verify the detached checksum signature, then the ISO checksum.
+gpg --verify mi-linux-forky-founder-amd64.iso.sha256.asc mi-linux-forky-founder-amd64.iso.sha256
+sha256sum -c mi-linux-forky-founder-amd64.iso.sha256
 ```
 
 Only continue if the checksums and signature match the published release information.
@@ -150,7 +156,7 @@ Ventoy lets one USB hold multiple ISO files.
 2. Copy the MI Linux `.iso` file onto the Ventoy USB.
 3. Boot from the USB and select MI Linux from the Ventoy menu.
 
-Ventoy is convenient for testing, but a direct-written USB with Rufus, Etcher, GNOME Disks, or the repo helper is the simplest path for first installs.
+Ventoy is convenient for testing, but a direct-written USB with Rufus, Etcher, GNOME Disks, or the repo helper is the simplest path for live evaluation.
 
 ## Step 4: Write the USB from Linux using the GitHub repo helper
 
@@ -224,7 +230,7 @@ That means the bytes written to the USB match the ISO.
 3. Open the boot menu. Common keys are `F12`, `F11`, `F10`, `Esc`, or `Del`, depending on the computer.
 4. Choose the USB drive. It may appear as the USB brand name, `UEFI: USB`, or `USB HDD`.
 5. Boot into the MI Linux live desktop.
-6. Try the system first or click **Install MI Linux** to start Calamares.
+6. Evaluate the live session only; do not install on a working system.
 
 ### Boot on an Intel Mac
 
@@ -235,12 +241,12 @@ MI Linux is currently an x86_64 release. Intel Macs may boot it, but Apple Silic
 3. Hold the **Option** key while the Mac starts.
 4. Choose the USB boot option, often shown as **EFI Boot**.
 5. Boot into the MI Linux live desktop.
-6. Try the system first or click **Install MI Linux** to start Calamares.
+6. Evaluate the live session only; do not install on a working system.
 
 ## Troubleshooting
 
 - If the USB does not boot, try another USB port.
-- If the computer has Secure Boot settings, make sure Secure Boot is enabled for testing MI Linux Secure Boot support.
+- Secure Boot is unverified for this image. Do not infer support from the boot files alone.
 - If the USB writer fails, re-download the ISO and verify the checksum again.
 - If Rufus gives multiple write options, try DD mode if the default mode does not boot.
 - If Ventoy does not boot the ISO correctly, try a direct-written USB instead.

@@ -22,13 +22,13 @@
 <body>
   <main class="panel" style="margin-top:2rem">
     <p class="eyebrow">Download</p>
-    <h1>Download MI Linux Founder Preview</h1>
-    <p>The MI Linux Forky Founder ISO is hosted on MannCloud. This refresh includes the GDM live-login path, Calamares installer polish, and a post-install cleanup step that removes the live user from installed systems. Download the matching checksum files before writing it to USB.</p>
+    <h1>Founder Preview 2026-11-05 v3</h1>
+    <p><strong>Experimental live USB evaluation only. Not production-ready or installation-ready. The maintainer reports a successful physical live-USB boot; installation was NOT tested by the maintainer. VM installed-system login/desktop handoff freezes despite successful PAM authentication.</strong></p><p>Built November 5, 2026; released December 5, 2026. Historical frozen package baseline, not a new security update or APT rollout. <a href="release-notes.html">Release notes</a> · <a href="known-issues.html">Known issues</a> · <a href="install.html">Live USB guide</a>.</p>
     <div class="download-grid">
-      <a class="download-card highlight" href="https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso"><strong>Founder Preview ISO</strong><span>Bootable x86_64 live/install image</span></a>
+      <a class="download-card highlight" href="https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso"><strong>Founder Preview ISO</strong><span>Experimental x86_64 live USB evaluation</span></a>
       <a class="download-card" href="https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha256"><strong>SHA256</strong><span>Checksum file</span></a>
       <a class="download-card" href="https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha512"><strong>SHA512</strong><span>Checksum file</span></a>
-      <a class="download-card" href="https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview"><strong>GitHub Release</strong><span>Release notes and source links</span></a>
+      <a class="download-card" href="https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105"><strong>GitHub Release</strong><span>Release notes and source links</span></a>
     </div>
     <section class="support-card standalone-support">
       <strong>Support MI Linux</strong>
@@ -36,9 +36,22 @@
       <a class="button primary" href="https://buymeacoffee.com/robertlmann02">Buy me a coffee</a>
     </section>
     <h2>Current ISO details</h2>
-    <pre class="code">Size: 3,482,845,184 bytes
-SHA256: f2347faf32681ece83b9af276cfe6b6421be90e8f637a0584901492d483e3160
-SHA512: 51de46a36ceb46f3813650b2774f96af8f9a4c19b9262866de36199ca501fac61c6d8ebaead4bc8b9b6a00aea1d7bcab308645cab31af57e386818e506ec0518</pre>
+    <pre class="code">Size: 3,011,379,200 bytes
+SHA256: 1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b
+SHA512: see the matching .sha512 file</pre>
+    <h2>Verify the download</h2>
+    <p>Download the ISO and its matching checksum files into the same folder. A checksum detects byte changes; a signature only proves provenance when you verify a trusted signing-key fingerprint. It is not a claim of stability or safety.</p>
+    <pre class="code">sha256sum -c mi-linux-forky-founder-amd64.iso.sha256
+sha512sum -c mi-linux-forky-founder-amd64.iso.sha512</pre>
+    <p>When published: <a href="https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sig">detached ASCII ISO signature (.sig)</a> · <a href="https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha256.asc">signed SHA256 file (.sha256.asc)</a>. The .sig signs the ISO; .sha256.asc signs the checksum file, not the ISO.</p>
+    <p><a href="https://apt.mannindustries.org/mi-linux-archive-keyring.asc">Public MI Linux signing key</a>. Independently confirm fingerprint <code>0094056963428AE05D79A4DB027156E99ED09243</code> before trusting it. No signature is claimed until its download is present and verifies.</p>
+    <pre class="code">gpg --show-keys --fingerprint mi-linux-archive-keyring.asc
+# Compare the full fingerprint above before importing.
+gpg --import mi-linux-archive-keyring.asc
+gpg --verify mi-linux-forky-founder-amd64.iso.sig mi-linux-forky-founder-amd64.iso
+gpg --verify mi-linux-forky-founder-amd64.iso.sha256.asc mi-linux-forky-founder-amd64.iso.sha256
+sha256sum -c mi-linux-forky-founder-amd64.iso.sha256</pre>
+    <h2>Historical image</h2><p>The <a href="https://mi-linux.mannindustries.org/downloads/archive/2026-10-04/mi-linux-forky-founder-amd64.iso">October 4, 2026 ISO</a> is archived separately with <a href="https://mi-linux.mannindustries.org/downloads/archive/2026-10-04/mi-linux-forky-founder-amd64.iso.sha256">SHA256</a> and <a href="https://mi-linux.mannindustries.org/downloads/archive/2026-10-04/mi-linux-forky-founder-amd64.iso.sha512">SHA512</a>. Do not mix checksums between releases.</p>
     <p><a href="index.html">Back to MI Linux website</a> · <a href="projects.html">Projects</a></p>
   </main>
 </body>
