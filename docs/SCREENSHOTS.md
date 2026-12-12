@@ -39,7 +39,7 @@ test matrix.
 
 [Watch the recorded desktop interaction](assets/installed-desktop-demo-2026-12.mp4)
 (MP4, approximately two minutes), captured by the maintainer on December 12, 2026.
-The longer recording shows real desktop navigation and windows for GNOME Settings,
+The recording shows real desktop navigation and windows for GNOME Settings,
 Files, Evolution's first-run wizard, Welcome and MI Settings on the inspected physical
 installation. User-installed applications and games in the menu are not a list
 of the downloadable image's default contents or proof of game performance.

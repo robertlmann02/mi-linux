@@ -50,7 +50,7 @@ no generated interface or replacement artwork was added. It is an existing physi
 installation, not a screenshot of a newly rebuilt ISO. [Capture provenance](docs/SCREENSHOTS.md).
 
 [Watch the real desktop demo — MP4, 2 minutes](docs/assets/installed-desktop-demo-2026-12.mp4).
-The longer recording shows desktop navigation and application windows on that
+The recording shows desktop navigation and application windows on that
 physical installation, including Settings, Files, Evolution, Welcome and MI Settings.
 Local account, network/device details and personal usage statistics are masked
 for privacy. Additional user-installed apps are visible; this is not a benchmark
