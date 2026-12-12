@@ -27,6 +27,8 @@ jobs:
           echo "$RUNNER_TEMP/quality-tools/bin" >> "$GITHUB_PATH"
       - name: Read-only source, local links, metadata and static-analysis gates
         run: python scripts/quality_check.py --lint --json "$RUNNER_TEMP/quality-report.json"
+      - name: Install native boot-art regression tools
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y imagemagick grub-common
       - name: Offline regression suite
         env:
           PYTHONDONTWRITEBYTECODE: '1'
