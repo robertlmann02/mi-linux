@@ -76,17 +76,114 @@ or establish its original installer-path provenance. The
 claims that Calamares was absent or the engine wholly stock. [Release notes](docs/RELEASE-NOTES-2026-11-05-v3.md)
 retain the detailed passed, failed, and incomplete checks.
 
-## 5. Features and direction
+## 5. Features and Desktop Experience
 
-The [current package recipe](config/package-lists/mi-linux-base.list.chroot) selects
-a GNOME desktop, taskbar/menu extensions, Firefox ESR, ONLYOFFICE, Evolution,
-GNOME Software/Flatpak components, and media tools. MI Linux also has Welcome,
-Update Manager, and an initial MI Settings app in source.
+MI Linux brings together the flexibility of Linux, the familiarity of a traditional desktop, and the convenience of modern applications. Designed around simplicity, productivity, personalization, and user choice, MI Linux aims to deliver an enjoyable computing experience for beginners, enthusiasts, professionals, and gamers alike.
 
-**Presence in source is not a tested feature in the download.** MI Settings is not
-a full GNOME Settings replacement; several categories are read-only. The separate
-desktop-policy model is proposal-only, not an installed background service.
-See [architecture](docs/ARCHITECTURE.md) and [MI Settings scope](docs/MI-SETTINGS.md).
+### A Familiar and Intuitive Desktop
+
+Built around GNOME, MI Linux combines a modern desktop environment with a familiar application menu, bottom taskbar, and customizable workspace.
+
+Whether you are discovering Linux for the first time or transitioning from Windows or macOS, MI Linux is designed to help you feel comfortable from the start.
+
+### Everyday Productivity
+
+MI Linux's software selection is designed to support everyday computing, with applications and tools for work, education, communication, and entertainment.
+
+- Firefox ESR — Reliable web browsing with extended support.
+- ONLYOFFICE — Create and edit documents, spreadsheets, and presentations.
+- Evolution — Manage email, calendars, contacts, and tasks.
+- GNOME Software and Flatpak — Discover and install additional applications.
+- Multimedia Tools — Enjoy music, videos, and other digital content with VLC and Rhythmbox.
+
+### MI Settings (In Development)
+
+MI Settings provides a centralized interface for viewing system information and managing supported desktop preferences through a consistent MI Linux experience. The Founder Preview includes an early version, with interface and usability improvements continuing in the current source.
+
+Designed to complement GNOME Settings, it brings together system information, personalization, and supported configuration options in an approachable interface.
+
+Some categories currently provide information-only views, with expanded configuration capabilities and centralized desktop management planned for future releases. Explore the [MI Settings capabilities and controls](docs/MI-SETTINGS.md) and the proposed [desktop-policy architecture](docs/ARCHITECTURE.md).
+
+### MI Update Manager
+
+MI Update Manager is designed to make system and software maintenance straightforward and accessible.
+
+The MI Linux [curated update strategy](docs/UPDATES.md) aims to balance access to modern software with compatibility and reliability, while prioritizing timely security remediation.
+
+Development focuses on providing users with greater visibility and control over their system updates.
+
+### MI Welcome
+
+MI Welcome is designed to help users get started, discover useful applications, explore desktop features, access documentation, and become familiar with the MI Linux experience.
+
+Our goal is to make the transition to Linux as straightforward and enjoyable as possible. The [Getting Started guide](docs/GETTING-STARTED.md) introduces the desktop and everyday workflows.
+
+### Designed with Gaming in Mind
+
+MI Linux is being developed with modern Linux gaming in mind. Its software selection includes:
+
+- Mesa graphics drivers
+- Vulkan graphics components
+- GameMode
+- MangoHud
+
+Optional Steam and Proton setup and continued integration for modern graphics and gaming hardware are part of the project's gaming direction. The project aims to provide a flexible gaming foundation, with optional gaming platforms and continued improvements to hardware and software compatibility. See the [gaming guide](docs/GAMING.md) for setup scope and compatibility details.
+
+### Android Application Integration (Planned)
+
+MI Linux aims to extend the traditional desktop experience through Android application integration using Waydroid.
+
+This initiative is intended to give users greater flexibility in how they access their favorite applications, bringing Linux and Android experiences closer together as integration and compatibility testing progress. Follow the [Waydroid integration plan](docs/WAYDROID.md) for its current development scope.
+
+### Personalization and User Choice
+
+Your computer should reflect your preferences.
+
+MI Linux embraces personalization through supported desktop layout options, visual themes, wallpapers, application choices, and system preferences.
+
+- A distinctive MI Linux visual identity.
+- Custom desktop and boot artwork.
+- Desktop personalization tools.
+- Debian packages and Flatpak application support.
+- No required online account for the desktop.
+- No mandatory Snap ecosystem.
+
+MI Linux is designed to give users the freedom to choose how their computer looks, feels, and works.
+
+### Privacy-Conscious Design
+
+MI Linux follows a design philosophy centered on transparency, user control, and respect for personal information.
+The project does not operate its own desktop usage-tracking service and encourages informed choices when using third-party applications and online services. The [privacy policy](PRIVACY.md) explains these choices in more detail.
+
+Security, privacy, and responsible software maintenance remain important priorities throughout development.
+
+### Built on a Modern Linux Foundation
+
+Based on Debian Testing/Forky, MI Linux brings together modern Linux technologies, established open-source software, and independently developed desktop enhancements.
+
+Development focuses on delivering a cohesive desktop experience while maintaining transparency about software compatibility, system updates, and release quality.
+
+### Open Development and Community
+
+MI Linux is developed openly by Mann Industries, with a commitment to transparency, continuous improvement, and community participation.
+
+We welcome feedback, ideas, bug reports, and contributions from users of all experience levels. The [community guide](docs/COMMUNITY.md) and [contribution guide](CONTRIBUTING.md) explain how to take part.
+
+Whether you are a longtime Linux enthusiast or someone exploring Linux for the first time, your experience can help shape the future of MI Linux.
+
+### Continuing Innovation
+
+MI Linux is an actively developed operating system. New capabilities, desktop enhancements, and system management tools are introduced as development and validation progress.
+
+The Founder Preview provides an early opportunity to explore the MI Linux experience and participate in shaping its future.
+
+Feature availability varies by release. New capabilities become available following integration and testing. Please refer to the [release notes](docs/RELEASE-NOTES-2026-11-05-v3.md) and [project documentation](docs/README.md) for current availability, compatibility, and development progress.
+
+---
+
+Your computer. Your choice. Your MI Linux experience.
+
+Explore. Experience. Make it yours.
 
 ## 6. Requirements
 
