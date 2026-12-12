@@ -10,37 +10,15 @@ import gi
 gi.require_version('Gtk', '4.0')
 from gi.repository import Gtk, GLib
 
-APT_APPS = {
-    'Gaming': [
-        ('Steam', ['steam-installer', 'steam-devices']),
-        ('Lutris', ['lutris']),
-        ('GameMode + MangoHud', ['gamemode', 'mangohud']),
-        ('OBS Studio', ['obs-studio']),
-    ],
-    'Windows Apps': [
-        ('Bottles', ['bottles']),
-        ('Wine + Winetricks', ['wine', 'winetricks']),
-        ('PlayOnLinux', ['playonlinux']),
-    ],
-    'Creative Tools': [
-        ('GIMP', ['gimp']),
-        ('Inkscape', ['inkscape']),
-        ('Krita', ['krita']),
-        ('Blender', ['blender']),
-        ('Kdenlive', ['kdenlive']),
-        ('Audacity', ['audacity']),
-    ],
-    'Developer Tools': [
-        ('Git', ['git']),
-        ('Podman', ['podman']),
-        ('Docker tools', ['docker.io', 'docker-compose-plugin']),
-        ('Python tooling', ['python3-venv', 'python3-pipx', 'pipx']),
-        ('Node.js tooling', ['nodejs', 'npm']),
-    ],
-    'Android Apps / Waydroid': [
-        ('Waydroid', ['waydroid']),
-    ],
-}
+# Source-tree fallback; installed applications share /usr/lib/mi-linux.
+import sys
+try:
+    from mi_app_runtime import APT_APPS, NVIDIA_PACKAGES, APP_PACKAGES, CommandTask
+except ModuleNotFoundError as exc:
+    if exc.name != 'mi_app_runtime':
+        raise
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'mi-linux-update-manager'))
+    from mi_app_runtime import APT_APPS, NVIDIA_PACKAGES, APP_PACKAGES, CommandTask
 
 WEB_APPS = {
     'Browsers': [
@@ -59,17 +37,17 @@ WEB_APPS = {
     ],
 }
 
-NVIDIA_PACKAGES = ['nvidia-driver', 'nvidia-settings', 'firmware-misc-nonfree']
 
 
 def has_nvidia_gpu():
     if not shutil.which('lspci'):
         return False
-    try:
-        out = subprocess.check_output(['lspci', '-nn'], text=True, stderr=subprocess.DEVNULL)
-    except Exception:
+    task = CommandTask([['/usr/bin/lspci', '-nn']], readonly_timeout=4)
+    task.run()
+    if task.rc != 0:
         return False
-    return 'NVIDIA' in out or '10de:' in out.lower()
+    return 'NVIDIA' in task.output or '10de:' in task.output.lower()
+
 
 
 def autostart_override_path():
@@ -82,7 +60,14 @@ def welcome_autostart_enabled():
     if not override.exists():
         return True
     try:
-        return 'Hidden=true' not in override.read_text()
+        import configparser
+        entry = configparser.ConfigParser(interpolation=None)
+        with override.open(encoding='utf-8') as stream:
+            text = stream.read(65537)
+        if len(text) > 65536:
+            return True
+        entry.read_string(text)
+        return not entry.getboolean('Desktop Entry', 'Hidden', fallback=False)
     except Exception:
         return True
 
@@ -94,7 +79,17 @@ def set_welcome_autostart(enabled):
         if override.exists():
             override.unlink()
         return
-    override.write_text('[Desktop Entry]\nType=Application\nName=Welcome to MI Linux\nExec=mi-linux-welcome\nHidden=true\n')
+    import tempfile
+    pending = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=override.parent,
+                                         prefix='.mi-welcome-', delete=False) as stream:
+            pending = Path(stream.name)
+            stream.write('[Desktop Entry]\nType=Application\nName=Welcome to MI Linux\nExec=mi-linux-welcome\nHidden=true\n')
+        os.replace(pending, override)
+    finally:
+        if pending is not None:
+            pending.unlink(missing_ok=True)
 
 
 def command_exists(name):
@@ -108,6 +103,9 @@ class Welcome(Gtk.Application):
         self.win = None
 
     def do_activate(self):
+        if self.win is not None:
+            self.win.present()
+            return
         self.win = Gtk.ApplicationWindow(application=self)
         self.win.set_title('Welcome to MI Linux')
         self.win.set_default_size(940, 720)
@@ -119,12 +117,12 @@ class Welcome(Gtk.Application):
         box.set_margin_start(18)
         box.set_margin_end(18)
 
-        title = Gtk.Label(label='Welcome to MI Linux Forky Founder')
+        title = Gtk.Label(label='Welcome to MI Linux · Mann Industries')
         title.add_css_class('title-1')
         title.set_xalign(0)
         box.append(title)
 
-        self.status = Gtk.Label(label='Security protection is active\nFirewall: On\nSecurity updates: On\nMalware scan schedule: On\nRootkit scan schedule: On')
+        self.status = Gtk.Label(label='Welcome to MI Linux Forky Founder. Open Update Manager to check configured services and update timers. Security protection and recovery points have not been verified by this screen.')
         self.status.set_xalign(0)
         self.status.set_wrap(True)
         box.append(self.status)
@@ -170,7 +168,7 @@ class Welcome(Gtk.Application):
         rec.add_css_class('title-2')
         rec.set_xalign(0)
         box.append(rec)
-        note = Gtk.Label(label='Click an app to install it. Apps installed from the live USB are temporary; install MI Linux first if you want them to remain after reboot.')
+        note = Gtk.Label(label='Click an app to open its installer. Availability depends on your configured repositories; unsupported packages are reported, not silently substituted. Waydroid needs compatible kernel support and separate setup. NVIDIA drivers may need Secure Boot configuration. Live USB changes are temporary; install MI Linux first to keep them.')
         note.set_xalign(0)
         note.set_wrap(True)
         box.append(note)
@@ -215,8 +213,19 @@ class Welcome(Gtk.Application):
             self.status.set_text(text)
 
     def on_startup_toggled(self, button):
+        if getattr(self, '_saving_startup', False):
+            return
         enabled = button.get_active()
-        set_welcome_autostart(enabled)
+        try:
+            set_welcome_autostart(enabled)
+        except OSError as exc:
+            self.set_status('Could not save the startup preference: ' + str(exc))
+            self._saving_startup = True
+            try:
+                button.set_active(welcome_autostart_enabled())
+            finally:
+                self._saving_startup = False
+            return
         if enabled:
             self.set_status('Welcome will open automatically after login.')
         else:
@@ -224,31 +233,25 @@ class Welcome(Gtk.Application):
 
     def run_plain(self, cmd):
         try:
-            subprocess.Popen(cmd)
-            self.set_status('Opened: ' + ' '.join(cmd))
+            subprocess.Popen(cmd, stdin=subprocess.DEVNULL)
+            self.set_status('Launch requested: ' + ' '.join(cmd))
         except Exception as exc:
             self.set_status(f'Could not run {cmd[0]}: {exc}')
 
     def install_apt(self, label, packages, reboot=False):
-        pkg_text = ' '.join(packages)
-        self.set_status(f'Opening installer for {label}...')
-        command = (
-            'set -e; '
-            'echo "Installing ' + label.replace('"', '\\"') + '"; '
-            'sudo apt-get update; '
-            'sudo apt-get install -y ' + pkg_text + '; '
-            'echo; echo "Done."; '
-        )
-        if reboot:
-            command += 'echo "Reboot after installing the NVIDIA driver before gaming or testing performance."; '
-        command += 'echo "Press Enter to close."; read _'
-        terminal = shutil.which('x-terminal-emulator') or shutil.which('gnome-terminal')
-        if terminal and terminal.endswith('gnome-terminal'):
-            subprocess.Popen([terminal, '--', 'sh', '-lc', command])
-        elif terminal:
-            subprocess.Popen([terminal, '-e', 'sh', '-lc', command])
-        else:
-            subprocess.Popen(['pkexec', 'sh', '-lc', command])
+        # Labels/package sets must match the reviewed catalog exactly. No shell,
+        # terminal script, or user-controlled privileged command is constructed.
+        if APP_PACKAGES.get(label) != tuple(packages):
+            self.set_status('This package selection is unsupported. No installation was started.')
+            return
+        try:
+            subprocess.Popen(['/usr/bin/mi-linux-update-manager', '--install-app', label],
+                             stdin=subprocess.DEVNULL)
+            note = ' A restart may be required after successful driver installation.' if reboot else ''
+            self.set_status('Installer launch requested for ' + label +
+                            '. Review progress and the final result in Update Manager.' + note)
+        except OSError as exc:
+            self.set_status('Could not open the installer: ' + str(exc))
 
     def show_nvidia_notice(self):
         dialog = Gtk.AlertDialog(

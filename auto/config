@@ -1,16 +1,65 @@
 #!/bin/sh
-set -e
+set -eu
+# Profiles are source recipe choices, not evidence of historical ISO contents.
+ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$ROOT"
+# A failed reconfiguration must never authorize building a previous profile.
 if [ "${1:-}" != "noauto" ]; then
+  rm -f -- "$ROOT/.build/profile"
+fi
+export LIVE_BUILD="$ROOT/config/live-build"
+STAMP=$(python3 "$ROOT/scripts/build-inputs.py" stamp)
+MIRROR="https://snapshot.debian.org/archive/debian/$STAMP/"
+SECURITY_MIRROR="https://snapshot.debian.org/archive/debian-security/$STAMP/"
+PROFILE=${MI_LINUX_BUILD_PROFILE:-live-only}
+case "$PROFILE" in
+  live-only) INSTALLER=none; GUI=false ;;
+  installer) INSTALLER=live; GUI=true ;;
+  *) echo "Unknown MI_LINUX_BUILD_PROFILE: $PROFILE" >&2; exit 2 ;;
+esac
+if [ "${1:-}" != "noauto" ]; then
+  # Do not let trailing arguments silently override the reviewed profile.
+  for arg in "$@"; do
+    case "$arg" in --debian-installer*|--architectures*|--linux-flavours*|--archive-areas*|--mirror-*|--parent-*|--distribution*|--mode*|--apt-*|--security*|--updates*|--backports*|--proposed-updates*)
+      echo 'Select MI_LINUX_BUILD_PROFILE instead of overriding installer flags' >&2; exit 2 ;;
+    esac
+  done
+  rm -f -- "$ROOT/.build/profile"
   lb config noauto \
-    --distribution forky \
+    --mode debian \
+    --distribution forky --distribution-chroot forky --distribution-binary forky \
+    --parent-distribution forky \
+    --parent-distribution-chroot forky \
+    --parent-distribution-binary forky \
+    --mirror-bootstrap "$MIRROR" \
+    --mirror-chroot "$MIRROR" \
+    --mirror-binary "$MIRROR" \
+    --mirror-debian-installer "$MIRROR" \
+    --mirror-chroot-security "$SECURITY_MIRROR" \
+    --mirror-binary-security "$SECURITY_MIRROR" \
+    --parent-mirror-bootstrap "$MIRROR" \
+    --parent-mirror-chroot "$MIRROR" \
+    --parent-mirror-binary "$MIRROR" \
+    --parent-mirror-debian-installer "$MIRROR" \
+    --parent-mirror-chroot-security "$SECURITY_MIRROR" \
+    --parent-mirror-binary-security "$SECURITY_MIRROR" \
+    --security true --updates true --backports false --proposed-updates false \
+    --apt-source-archives false \
+    --apt-options "-o Acquire::Languages=none -o APT::Update::Error-Mode=any" \
     --architectures amd64 \
     --linux-flavours amd64 \
     --archive-areas "main contrib non-free non-free-firmware" \
+    --parent-archive-areas "main contrib non-free non-free-firmware" \
     --binary-images iso-hybrid \
     --bootappend-live "boot=live components live-config username=milinux user-fullname=MI-Linux hostname=mi-linux quiet splash" \
-    --debian-installer none \
+    --debian-installer "$INSTALLER" \
+    --debian-installer-distribution forky --parent-debian-installer-distribution forky \
+    --debian-installer-gui "$GUI" \
+    --apt-secure true \
     --iso-application "MI Linux Founder Preview" \
     --iso-publisher "Mann Industries" \
     --iso-volume "MI-Linux-Founder" \
     "$@"
+  mkdir -p "$ROOT/.build"
+  printf '%s\n' "$PROFILE" >"$ROOT/.build/profile"
 fi

@@ -9,6 +9,10 @@ if [ "$1" = configure ]; then
             [ -n "$path" ] && rm -f -- "$root/$path"
         done < "$state/missing"
     fi
+    expiry_helper="$root/usr/lib/mi-linux/mi-linux-scope-snapshot-expiry"
+    if [ -f "$expiry_helper" ]; then
+        python3 "$expiry_helper" --root "${root:-/}"
+    fi
     python3 "$root/usr/lib/mi-linux/mi-linux-retire-wallpaper-sync" --root "${root:-/}"
     if [ -z "${2:-}" ] && [ ! -f "$state/preserved.tar" ]; then
         # Initial installation only. Preserve any pre-existing static image.

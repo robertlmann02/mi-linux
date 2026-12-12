@@ -11,6 +11,8 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import gzip
+import hashlib
+import io
 import json
 import os
 import re
@@ -19,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
+import urllib.parse
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -30,15 +33,24 @@ DEBIAN_SNAPSHOT_BASE = "https://snapshot.debian.org/archive/debian"
 DEBIAN_SECURITY_SNAPSHOT_BASE = "https://snapshot.debian.org/archive/debian-security"
 
 
-def run(cmd: list[str], *, input_bytes: bytes | None = None, timeout: int = 120) -> dict:
-    p = subprocess.run(cmd, input=input_bytes, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
+def run(cmd: list[str], *, input_bytes: bytes | None = None, timeout: int = 120, env: dict | None = None) -> dict:
+    p = subprocess.run(cmd, input=input_bytes, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout, env=env)
     return {"cmd": cmd, "returncode": p.returncode, "output": p.stdout.decode("utf-8", "replace")}
 
 
 def fetch(url: str, timeout: int = 30) -> bytes:
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme != 'https' or parsed.hostname not in ('apt.mannindustries.org', 'snapshot.debian.org') or parsed.username or parsed.password or parsed.port not in (None, 443):
+        raise ValueError('Only approved HTTPS metadata origins are permitted')
     req = urllib.request.Request(url, headers={"User-Agent": "mi-linux-quarterly-update/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+        final = urllib.parse.urlsplit(r.geturl())
+        if final.scheme != 'https' or final.hostname != parsed.hostname or final.port not in (None, 443):
+            raise ValueError('Metadata redirect left the approved HTTPS origin')
+        data = r.read(32 * 1024 * 1024 + 1)
+        if len(data) > 32 * 1024 * 1024:
+            raise ValueError("Repository metadata exceeds 32 MiB limit")
+        return data
 
 
 def subtract_months(day: dt.date, months: int) -> dt.date:
@@ -56,6 +68,39 @@ def quarter_name(day: dt.date) -> str:
     return f"{day.year}Q{((day.month - 1) // 3) + 1}"
 
 
+def verify_index(release: bytes, payload: bytes, path: str) -> bool:
+    """Bind downloaded index bytes to the authenticated Release SHA256 section."""
+    section = False
+    matches = []
+    for line in release.decode('utf-8', 'strict').splitlines():
+        if line == 'SHA256:':
+            section = True
+        elif line and not line[0].isspace():
+            section = False
+        elif section:
+            fields = line.split()
+            if len(fields) == 3 and fields[2] == path:
+                matches.append(fields)
+    return len(matches) == 1 and matches[0][0] == hashlib.sha256(payload).hexdigest() and matches[0][1] == str(len(payload))
+
+
+def verify_archive_key(key: Path, home: Path) -> None:
+    key_info = run(['gpg', '--batch', '--no-options', '--homedir', str(home), '--with-colons', '--show-keys', str(key)])
+    primary_fingerprints = []
+    primary = False
+    for line in key_info['output'].splitlines():
+        fields = line.split(':')
+        if fields[0] == 'pub':
+            primary = True
+        elif fields[0] == 'sub':
+            primary = False
+        elif fields[0] == 'fpr' and primary:
+            primary_fingerprints.append(fields[9])
+            primary = False
+    if key_info['returncode'] != 0 or primary_fingerprints != [KEY_FP]:
+        raise ValueError('Downloaded archive key does not match pinned primary fingerprint')
+
+
 def public_repo_checks() -> dict:
     result: dict[str, object] = {"base": APT_BASE, "suites": {}}
     key_gpg = fetch(f"{APT_BASE}/mi-linux-archive-keyring.gpg")
@@ -66,23 +111,34 @@ def public_repo_checks() -> dict:
         t = Path(td)
         key = t / "key.gpg"
         key.write_bytes(key_gpg)
+        verify_archive_key(key, t)
         for suite in SUITES:
             release = fetch(f"{APT_BASE}/dists/{suite}/Release")
             release_gpg = fetch(f"{APT_BASE}/dists/{suite}/Release.gpg")
             inrelease = fetch(f"{APT_BASE}/dists/{suite}/InRelease")
             packages_gz = fetch(f"{APT_BASE}/dists/{suite}/main/binary-amd64/Packages.gz")
-            packages = gzip.decompress(packages_gz).decode("utf-8", "replace")
-            package_names = re.findall(r"^Package: (.+)$", packages, re.M)
+            package_names = []
             (t / f"{suite}.Release").write_bytes(release)
             (t / f"{suite}.Release.gpg").write_bytes(release_gpg)
-            sig = run(["gpgv", "--keyring", str(key), str(t / f"{suite}.Release.gpg"), str(t / f"{suite}.Release")])
+            sig = run(["gpgv", "--homedir", str(t), "--keyring", str(key), str(t / f"{suite}.Release.gpg"), str(t / f"{suite}.Release")])
+            (t / f"{suite}.InRelease").write_bytes(inrelease)
+            clear_sig = run(["gpgv", "--homedir", str(t), "--keyring", str(key), str(t / f"{suite}.InRelease")])
+            index_ok = verify_index(release, packages_gz, 'main/binary-amd64/Packages.gz')
+            if sig['returncode'] == 0 and index_ok:
+                with gzip.GzipFile(fileobj=io.BytesIO(packages_gz)) as stream:
+                    unpacked = stream.read(128 * 1024 * 1024 + 1)
+                if len(unpacked) > 128 * 1024 * 1024:
+                    raise ValueError('Decompressed package index exceeds 128 MiB limit')
+                package_names = re.findall(r'^Package: (.+)$', unpacked.decode('utf-8', 'strict'), re.M)
             result["suites"][suite] = {
                 "release_bytes": len(release),
                 "inrelease_bytes": len(inrelease),
                 "packages_gz_bytes": len(packages_gz),
                 "package_count": len(package_names),
                 "packages": package_names,
-                "signature_ok": sig["returncode"] == 0,
+                "signature_ok": sig["returncode"] == 0 and clear_sig["returncode"] == 0 and index_ok,
+                "index_hash_ok": index_ok,
+                "inrelease_signature_ok": clear_sig["returncode"] == 0,
                 "signature_output": sig["output"],
             }
     return result
@@ -99,8 +155,12 @@ def apt_client_check(founder_snapshot_date: dt.date | None = None, tester_snapsh
         ]:
             (root / rel).mkdir(parents=True, exist_ok=True)
         (root / "var/lib/dpkg/status").write_text("")
-        (root / "etc/apt/apt.conf.d/99mi-linux-snapshot-policy").write_text('Acquire::Check-Valid-Until "false";\n')
-        (root / "etc/apt/keyrings/mi-linux-archive-keyring.gpg").write_bytes(fetch(f"{APT_BASE}/mi-linux-archive-keyring.gpg"))
+        (root / "etc/apt/apt.conf.d/99mi-linux-snapshot-policy").write_text("// Exceptions are source-scoped.\n")
+        archive_key = root / "etc/apt/keyrings/mi-linux-archive-keyring.gpg"
+        archive_key.write_bytes(fetch(f"{APT_BASE}/mi-linux-archive-keyring.gpg"))
+        keyhome = root / "key-check"
+        keyhome.mkdir(mode=0o700)
+        verify_archive_key(archive_key, keyhome)
         debian_key = Path("/usr/share/keyrings/debian-archive-keyring.gpg")
         if debian_key.exists():
             (root / "etc/apt/keyrings/debian-archive-keyring.gpg").write_bytes(debian_key.read_bytes())
@@ -128,6 +188,13 @@ def apt_client_check(founder_snapshot_date: dt.date | None = None, tester_snapsh
             "Check-Valid-Until: no\n"
             f"Signed-By: {root}/etc/apt/keyrings/debian-archive-keyring.gpg\n"
         )
+        apt_config = root / "isolated-apt.conf"
+        apt_config.write_text(
+            f'Dir "{root}";\nDir::Etc::main "{root}/etc/apt/apt.conf";\n'
+            f'Dir::Etc::parts "{root}/etc/apt/apt.conf.d";\n'
+            'APT::Architecture "amd64";\n#clear APT::Architectures;\nAPT::Architectures { "amd64"; };\n'
+        )
+        apt_env = dict(os.environ, APT_CONFIG=str(apt_config))
         common = [
             "-o", f"Dir={root}",
             "-o", "Dir::Etc::sourcelist=sources.list",
@@ -137,9 +204,13 @@ def apt_client_check(founder_snapshot_date: dt.date | None = None, tester_snapsh
             "-o", f"Dir::State::status={root}/var/lib/dpkg/status",
             "-o", "Apt::Architecture=amd64",
             "-o", "Debug::NoLocking=1",
+            "-o", "APT::Update::Error-Mode=any",
+            "-o", "Acquire::Retries=0",
+            "-o", "Acquire::http::Timeout=30",
+            "-o", "Acquire::https::Timeout=30",
         ]
-        update = run(["apt-get", *common, "update"], timeout=240)
-        policy = run(["apt-cache", *common, "policy", "bash", "mi-linux-branding", "mi-linux-default-settings"], timeout=120)
+        update = run(["apt-get", *common, "update"], timeout=240, env=apt_env)
+        policy = run(["apt-cache", *common, "policy", "bash", "mi-linux-branding", "mi-linux-default-settings"], timeout=120, env=apt_env)
         list_names = []
         if (root / "var/lib/apt/lists").exists():
             list_names = sorted(p.name for p in (root / "var/lib/apt/lists").iterdir() if p.is_file())
@@ -191,6 +262,9 @@ def kernel_policy_check() -> dict:
 
 
 def write_report(release_date: dt.date, mode: str) -> tuple[Path, dict]:
+    reviewed = run([sys.executable, str(REPO_ROOT / "scripts/build-inputs.py"), "release-date"])
+    if reviewed["returncode"] != 0 or reviewed["output"].strip() != release_date.isoformat():
+        raise ValueError("Release date/input policy mismatch; update and review the source recipe first")
     founder_snapshot_date = subtract_months(release_date, 6)
     tester_snapshot_date = release_date
     out = OUT_ROOT / release_date.isoformat()
@@ -202,7 +276,9 @@ def write_report(release_date: dt.date, mode: str) -> tuple[Path, dict]:
         "quarter": quarter_name(release_date),
         "founder_snapshot_date": founder_snapshot_date.isoformat(),
         "tester_snapshot_date": tester_snapshot_date.isoformat(),
-        "snapshot_policy": "forky-founder is release date minus six months; forky-tester is current release date",
+        "snapshot_policy": "forky-founder feature inputs are release date minus six months; forky-tester is current release date",
+        "gate_scope": "Repository authentication and APT source selection only; not image, installer, security-service or release acceptance",
+        "expedited_security_channel_implemented": False,
         "apt_repository": public_repo_checks(),
         "apt_client": apt_client_check(founder_snapshot_date, tester_snapshot_date),
         "kernel_policy": kernel_policy_check(),
@@ -239,10 +315,13 @@ def write_report(release_date: dt.date, mode: str) -> tuple[Path, dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--release-date", help="Quarterly release date, YYYY-MM-DD. Defaults to today.")
+    ap.add_argument("--release-date", help="Quarterly release date, YYYY-MM-DD. Defaults to current quarter start.")
     ap.add_argument("--mode", default="prepare", choices=["prepare", "verify-only"])
     args = ap.parse_args()
-    release_date = dt.date.fromisoformat(args.release_date) if args.release_date else dt.date.today()
+    today = dt.date.today()
+    release_date = dt.date.fromisoformat(args.release_date) if args.release_date else dt.date(today.year, ((today.month - 1) // 3) * 3 + 1, 1)
+    if (args.release_date and args.release_date != release_date.isoformat()) or release_date > today or release_date.day != 1 or release_date.month not in (1, 4, 7, 10):
+        ap.error('Release date must be a canonical current/past quarter start (YYYY-MM-DD)')
     report, checks = write_report(release_date, args.mode)
     print(report)
     print("gates_green=", checks["gates_green"])

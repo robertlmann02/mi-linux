@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible MI Linux problem, with image/source identity.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Experimental live USB only; installation is not recommended. Search known issues first. Do not post secrets or unredacted logs. Vulnerability details belong in SECURITY.md's reporting route."
+  - type: input
+    id: identity
+    attributes:
+      label: Image SHA256 or source commit and package version
+      placeholder: Exact tested artifact or source revision
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Test mode
+      options:
+        - Live USB
+        - Live VM
+        - Disposable installation experiment
+        - Package upgrade on disposable system
+        - Source-only test
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps, expected result and actual result
+      description: Include the last responsive step. Successful authentication does not prove desktop acceptance.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Relevant environment
+      description: Hardware model, firmware mode, Secure Boot state and component versions; redact serials, usernames and network identifiers.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Redacted evidence and checks actually performed
+      description: Separate passed, failed and not tested. Review attachments before posting.

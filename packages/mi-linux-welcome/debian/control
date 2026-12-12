@@ -8,6 +8,8 @@ Rules-Requires-Root: no
 
 Package: mi-linux-welcome
 Architecture: all
-Depends: ${misc:Depends}
-Description: mi linux welcome for MI Linux
- Founder Preview package skeleton for Mann Industries Linux.
+Depends: ${misc:Depends}, python3, python3-gi, gir1.2-gtk-4.0,
+ mi-linux-update-manager (>= 0.1.0-6)
+Description: Mann Industries welcome and recommended applications
+ GTK welcome screen with setup links and catalog-based installation through
+ MI Linux Update Manager. Repository availability is checked during installation.

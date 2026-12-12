@@ -8,7 +8,8 @@ set -e
 rm -f /etc/apt/sources.list
 mkdir -p /etc/apt/apt.conf.d /etc/apt/sources.list.d
 cat >/etc/apt/apt.conf.d/99mi-linux-snapshot-policy <<'EOF'
-Acquire::Check-Valid-Until "false";
+// Historical expiry exceptions belong only to the pinned snapshot stanzas.
+// Keep expiry checking enabled for signed current/custom repositories.
 EOF
 cat >/etc/apt/sources.list.d/debian.sources <<'EOF'
 # MI Linux Founder channel: Debian/Forky packages are pinned to the

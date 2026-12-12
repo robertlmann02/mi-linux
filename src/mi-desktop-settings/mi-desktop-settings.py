@@ -7,7 +7,7 @@ import sys
 import threading
 
 from mi_settings_core import (BACKGROUND, CATEGORIES, INTERFACE, PANEL, diagnose,
-                              guarded_write, render, set_volume, volume_percent)
+                              guarded_write, observation_summary, set_volume, volume_percent)
 
 
 def main(argv=None):
@@ -16,12 +16,16 @@ def main(argv=None):
     parser.add_argument('--smoke-test', action='store_true', help='Build every page; prohibit mutations and exit after observations')
     args = parser.parse_args(argv)
     if args.diagnose:
-        print(json.dumps(diagnose(), indent=2, ensure_ascii=False))
-        return 0
+        try:
+            print(json.dumps(diagnose(), indent=2, ensure_ascii=False))
+            return 0
+        except Exception as exc:
+            print('Could not collect local diagnostics: ' + str(exc), file=sys.stderr)
+            return 1
     try:
         import gi
         gi.require_version('Gtk', '4.0')
-        from gi.repository import Gtk, Gio, GLib, Gdk
+        from gi.repository import Gtk, Gio, GLib, Gdk, Pango
     except (ImportError, ValueError) as exc:
         print(f'MI Settings requires GTK4 and python3-gi: {exc}. Use --diagnose without GTK.', file=sys.stderr)
         return 2
@@ -31,6 +35,7 @@ def main(argv=None):
             super().__init__(application_id='org.mannindustries.MISettings', flags=Gio.ApplicationFlags.NON_UNIQUE)
             self.settings = []
             self.status_views = {}
+            self.detail_views = {}
             self.refreshers = []
             self.exit_status = 0
             self.constructed = []
@@ -45,13 +50,13 @@ def main(argv=None):
         def do_activate(self):
             self.win = Gtk.ApplicationWindow(application=self, title='MI Settings', default_width=1060, default_height=740)
             header = Gtk.HeaderBar()
-            header.set_title_widget(self.label('MI Settings · MI Desktop', 'heading'))
+            header.set_title_widget(self.label('MI Settings · Mann Industries', 'heading'))
             self.win.set_titlebar(header)
             self.refresh_button = Gtk.Button(label='Refresh status')
             self.refresh_button.connect('clicked', lambda _b: self.refresh())
             header.pack_end(self.refresh_button)
             outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-            self.message = self.label('Initial vertical slice. MI Desktop policy locks are preserved. Unsupported actions are clearly disabled.')
+            self.message = self.label('Manage supported desktop preferences and view local status. Administrator policy locks are preserved; unavailable actions are disabled.')
             self.message.set_margin_start(16)
             self.message.set_margin_end(16)
             self.message.set_margin_top(10)
@@ -101,10 +106,37 @@ def main(argv=None):
             box.append(button)
 
         def observation(self, box, key):
+            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+            card.add_css_class('mi-card')
             text = self.label('Reading local status…')
-            text.add_css_class('mi-card')
-            box.append(text)
+            text.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
+            text.set_width_chars(1)
+            text.set_max_width_chars(64)
+            text.set_hexpand(True)
+            card.append(text)
+            details = Gtk.Expander(label='Technical details')
+            details.set_expanded(False)
+            raw = Gtk.TextView()
+            raw.set_editable(False)
+            raw.set_cursor_visible(False)
+            raw.set_monospace(True)
+            raw.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
+            raw.update_property([Gtk.AccessibleProperty.LABEL], ['Read-only diagnostic JSON'])
+            scroll = Gtk.ScrolledWindow()
+            scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+            scroll.set_min_content_height(120)
+            scroll.set_max_content_height(240)
+            scroll.set_propagate_natural_height(True)
+            scroll.set_child(raw)
+            details.set_child(scroll)
+            card.append(details)
+            box.append(card)
             self.status_views[key] = text
+            self.detail_views[key] = raw.get_buffer()
+
+        def update_observation(self, key, value):
+            self.status_views[key].set_text(observation_summary(key, value))
+            self.detail_views[key].set_text(json.dumps(value, indent=2, ensure_ascii=False))
 
         def load_setting(self, schema_id, key):
             source = Gio.SettingsSchemaSource.get_default()
@@ -159,6 +191,7 @@ def main(argv=None):
             else:
                 widget = Gtk.Entry(text=str(current.unpack()))
                 get_value = widget.get_text
+            widget.update_property([Gtk.AccessibleProperty.LABEL], [title])
             card.append(widget)
             chooser_button = None
             if key in ('picture-uri', 'picture-uri-dark'):
@@ -204,8 +237,8 @@ def main(argv=None):
                             raise ValueError('Choose an existing local image file (.png/.jpg/.webp/.svg).')
                         value = path.resolve().as_uri()
                     result = guarded_write(settings, key, GLib.Variant(signature, value), smoke=args.smoke_test)
-                    self.message.set_text(title + ': saved; current value ' + result.print_(False))
-                except (PermissionError, ValueError, RuntimeError, GLib.Error) as exc:
+                    self.message.set_text(title + ': change requested; current value ' + result.print_(False))
+                except (OSError, ValueError, RuntimeError, GLib.Error) as exc:
                     self.message.set_text(title + ': ' + str(exc))
                 update()
 
@@ -237,6 +270,7 @@ def main(argv=None):
                 self.observation(box, 'sound')
                 self.volume = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 0, 100, 1)
                 self.volume.set_draw_value(True)
+                self.volume.update_property([Gtk.AccessibleProperty.LABEL], ['Output volume percent'])
                 self.volume.set_sensitive(False)
                 box.append(self.volume)
                 self.volume_button = Gtk.Button(label='Apply output volume')
@@ -244,7 +278,7 @@ def main(argv=None):
                 def apply_volume(_):
                     try:
                         actual = set_volume(self.volume.get_value(), smoke=args.smoke_test)
-                        self.status_views['sound'].set_text(render(actual))
+                        self.update_observation('sound', actual)
                     except (PermissionError, ValueError, RuntimeError) as exc:
                         self.message.set_text(str(exc))
                 self.volume_button.connect('clicked', apply_volume)
@@ -272,11 +306,11 @@ def main(argv=None):
             elif name == 'Recovery':
                 self.observation(box, 'recovery')
                 self.unsupported(box, 'Create recovery point', 'Only filesystem/tool availability is observed. Presence of Timeshift, Snapper or Btrfs does not establish recoverability.')
-                self.unsupported(box, 'Roll back system', 'Not supported in this slice. A future system rollback must preserve personal files and verify a valid recovery point.')
-                self.unsupported(box, 'Reset MI Desktop', 'Not supported in this slice. Desktop-only reset scope and confirmation must be defined; policy locks must remain intact. This is separate from system rollback.')
+                self.unsupported(box, 'Roll back system', 'System rollback is not available in MI Settings. A future rollback must preserve personal files and verify a valid recovery point.')
+                self.unsupported(box, 'Reset MI Desktop', 'Desktop reset is not available in MI Settings. Its scope and confirmation must be defined, and administrator policy locks must remain intact. This is separate from system rollback.')
             elif name == 'About':
                 self.observation(box, 'system')
-                box.append(self.label('MI Settings 0.1.0 · Initial unified GTK4 vertical slice. No separate control-center tools are launched. Diagnostics can contain local account/device information; review before sharing.'))
+                box.append(self.label('MI Settings 0.1.0 · Mann Industries. No separate control-center tools are launched. Diagnostics can contain local account/device information; review before sharing.'))
 
         def refresh(self):
             if self.loading:
@@ -297,11 +331,17 @@ def main(argv=None):
             self.loading = False
             self.refresh_button.set_sensitive(True)
             if error:
-                self.message.set_text('Status collection failed: ' + error)
+                detail = ' '.join(str(error)[:160].split())
+                self.message.set_text('Status collection failed: ' + detail)
+                for widget in self.status_views.values():
+                    widget.set_text('Latest status unavailable: ' + detail + '\nTechnical details, if present, are from the previous observation.')
                 self.exit_status = 1
+                self.volume.set_sensitive(False)
+                self.volume_button.set_sensitive(False)
             else:
-                for key, widget in self.status_views.items():
-                    widget.set_text(render(data[key]))
+                for key in self.status_views:
+                    self.update_observation(key, data[key])
+                self.message.set_text('Local status refreshed. Unavailable items are shown below; no system changes were made by this refresh.')
                 value = volume_percent(data['sound'])
                 self.volume.set_sensitive(value is not None and not args.smoke_test)
                 self.volume_button.set_sensitive(value is not None and not args.smoke_test)

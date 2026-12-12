@@ -27,9 +27,13 @@ three installer derivatives at revision `+mi20261105.4`.
   references. Those references are **not** proof that every native source archive
   has been obtained or verified.
 
-The current default recipe is deliberately unchanged. The archive README in this
-snapshot documents the larger archive layout; the artwork/full recipe files are
-in that prepared archive, not duplicated in this Git snapshot.
+These exports preserve the historical recipe rather than changing newer source
+to match it. The archive README in this snapshot documents the larger archive
+layout; the artwork/full recipe files are in that prepared archive, not duplicated
+in this Git snapshot. The [December 11 exact-image audit](IMAGE-AUDIT-2026-12-11.md)
+confirmed the three modified installer udebs match the published inventory, and
+also confirmed a separate Calamares desktop path remains in the image. Neither
+installer path is recommended; correspondence is not runtime or rights closure.
 
 ## Published audited source assets
 

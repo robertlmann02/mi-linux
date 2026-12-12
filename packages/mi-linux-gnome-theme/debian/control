@@ -9,5 +9,7 @@ Rules-Requires-Root: no
 Package: mi-linux-gnome-theme
 Architecture: all
 Depends: ${misc:Depends}
-Description: mi linux gnome theme for MI Linux
- Founder Preview package skeleton for Mann Industries Linux.
+Description: MI Linux GNOME integration compatibility package
+ Retains the MI Linux GNOME theme package identity. This package currently
+ ships no standalone theme; desktop defaults and artwork are supplied by other
+ MI Linux packages. Candidate desktop and extension compatibility needs testing.

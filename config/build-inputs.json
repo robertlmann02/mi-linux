@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "release_date": "2026-10-01",
+  "snapshot_date": "2026-04-01",
+  "distribution": "forky",
+  "architecture": "amd64",
+  "components": ["main", "contrib", "non-free", "non-free-firmware"],
+  "security_coverage": "historical-input-only; expedited security delivery is not implemented"
+}

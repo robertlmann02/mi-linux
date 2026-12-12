@@ -9,5 +9,6 @@ Rules-Requires-Root: no
 Package: mi-linux-archive-keyring
 Architecture: all
 Depends: ${misc:Depends}
-Description: mi linux archive keyring for MI Linux
- Founder Preview package skeleton for Mann Industries Linux.
+Description: MI Linux package archive public keyring
+ Provides the public archive key used to authenticate MI Linux repository
+ metadata. Key authentication does not establish release or update acceptance.

@@ -23,7 +23,12 @@ class EvolutionDefaultTests(unittest.TestCase):
         control = (ROOT / 'packages/mi-linux-default-settings/debian/control').read_text()
         self.assertIn('\n evolution | geary,', control)
         self.assertNotIn('\n geary,', control)
-        self.assertTrue((ROOT / 'packages/mi-linux-default-settings/debian/changelog').read_text().startswith('mi-linux-default-settings (0.1.0-20)'))
+        header = (ROOT / 'packages/mi-linux-default-settings/debian/changelog').read_text().splitlines()[0]
+        self.assertTrue(header.startswith('mi-linux-default-settings ('))
+        version = header.partition('(')[2].partition(')')[0]
+        self.assertEqual(subprocess.run(['dpkg', '--compare-versions', version, 'ge', '0.1.0-20'],
+                                        timeout=10).returncode, 0,
+                         'Keep the Evolution/default-policy fix in this or a later source revision')
 
     def test_every_default_favorite_list_uses_evolution(self):
         paths = [ROOT / 'packages/mi-linux-default-settings/defaults/dconf/00-mi-linux-defaults', ROOT / 'packages/mi-linux-default-settings/defaults/dconf/90-mannpro-gnome-hardening', ROOT / 'config/includes.chroot/etc/dconf/db/local.d/00-mi-linux-defaults']

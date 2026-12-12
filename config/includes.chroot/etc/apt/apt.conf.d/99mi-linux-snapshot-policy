@@ -1,5 +1,3 @@
-// MI Linux uses Debian snapshots for the Founder channel so normal
-// systems stay on the quarterly six-month delayed package target.
-// Snapshot Release files are intentionally historical, so apt must not
-// reject them only because their Valid-Until date has passed.
-Acquire::Check-Valid-Until "false";
+// Historical expiry exceptions are scoped to the Debian snapshot source
+// stanzas (Check-Valid-Until: no), not to all repositories. Authentication,
+// TLS validation and current/custom repository expiry remain enabled.

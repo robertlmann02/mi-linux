@@ -1,2 +1,3 @@
 ../../src/mi-linux-update-manager/mi-linux-update-manager usr/bin/
 ../../src/mi-linux-update-manager/mi-linux-update-manager.py usr/lib/mi-linux/
+../../src/mi-linux-update-manager/mi_app_runtime.py usr/lib/mi-linux/

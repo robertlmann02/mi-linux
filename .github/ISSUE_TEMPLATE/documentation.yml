@@ -1,0 +1,17 @@
+name: Documentation issue
+description: Report confusing, outdated, inaccessible or incorrect documentation.
+title: "[Docs] "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Page and section
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Problem and suggested correction
+      description: Distinguish historical ISO, current source and future goals. Include supporting public evidence if available.
+    validations:
+      required: true

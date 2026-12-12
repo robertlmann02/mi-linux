@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Known issues and preview limitations
+    url: https://github.com/robertlmann02/mi-linux/blob/main/docs/KNOWN-ISSUES.md
+    about: Read before testing or reporting the experimental preview.
+  - name: Security reporting guidance
+    url: https://github.com/robertlmann02/mi-linux/blob/main/SECURITY.md
+    about: Do not publish vulnerability details or private data in an ordinary issue.

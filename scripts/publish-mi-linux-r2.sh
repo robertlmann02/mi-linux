@@ -13,8 +13,9 @@ SHA256_FILE="${MI_LINUX_SHA256:-${ISO}.sha256}"
 SHA512_FILE="${MI_LINUX_SHA512:-${ISO}.sha512}"
 SIG_FILE="${MI_LINUX_SIG:-${ISO}.sig}"
 WEBSITE_DIR="${MI_LINUX_WEBSITE_DIR:-$PWD/website}"
-WRANGLER="${WRANGLER:-npx --yes wrangler@latest}"
-RCLONE="${RCLONE:-rclone --config /dev/null}"
+# Overrides name a single reviewed executable/wrapper, never shell text.
+WRANGLER="${WRANGLER:-wrangler}"
+RCLONE="${RCLONE:-rclone}"
 DRY_RUN=0
 UPDATE_WEBSITE="${UPDATE_WEBSITE:-0}"
 PUBLIC_BASE="${MI_LINUX_R2_PUBLIC_BASE:-}"
@@ -30,10 +31,12 @@ if [[ "${1:-}" == "--dry-run" ]]; then
 fi
 
 run() {
-  printf '+ %s\n' "$*"
-  if [[ "$DRY_RUN" != "1" ]]; then
-    eval "$@"
+  # Log a shell-escaped plan, but execute the original argv without reparsing.
+  printf '+'; printf ' %q' "$@"; printf '\n'
+  if [[ "$DRY_RUN" == "1" ]]; then
+    return 0
   fi
+  "$@"
 }
 
 need_file() {
@@ -79,7 +82,7 @@ EOF
 fi
 
 if [[ -n "${CLOUDFLARE_API_TOKEN:-}" ]]; then
-  run "$WRANGLER r2 bucket create '$BUCKET' || true"
+  run "$WRANGLER" r2 bucket create "$BUCKET" || printf 'Bucket creation did not complete (it may already exist); uploads must still succeed.\n' >&2
 else
   printf 'No CLOUDFLARE_API_TOKEN set; skipping automatic bucket creation. Create bucket %s in the dashboard if needed.\n' "$BUCKET"
 fi
@@ -89,20 +92,22 @@ export RCLONE_CONFIG_MI_R2_PROVIDER=Cloudflare
 export RCLONE_CONFIG_MI_R2_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID"
 export RCLONE_CONFIG_MI_R2_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY"
 export RCLONE_CONFIG_MI_R2_ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-run "$RCLONE copyto '$ISO' 'MI_R2:$BUCKET/$PREFIX/$ISO_NAME' --s3-upload-cutoff 64M --s3-chunk-size 64M --s3-no-check-bucket --progress"
-run "$RCLONE copyto '$SHA256_FILE' 'MI_R2:$BUCKET/$PREFIX/$SHA256_NAME' --s3-no-check-bucket"
-run "$RCLONE copyto '$SHA512_FILE' 'MI_R2:$BUCKET/$PREFIX/$SHA512_NAME' --s3-no-check-bucket"
-run "$RCLONE copyto '$SIG_FILE' 'MI_R2:$BUCKET/$PREFIX/$SIG_NAME' --s3-no-check-bucket"
-run "$RCLONE ls 'MI_R2:$BUCKET/$PREFIX' --s3-no-check-bucket"
+run "$RCLONE" --config /dev/null copyto "$ISO" "MI_R2:$BUCKET/$PREFIX/$ISO_NAME" --s3-upload-cutoff 64M --s3-chunk-size 64M --s3-no-check-bucket --progress
+run "$RCLONE" --config /dev/null copyto "$SHA256_FILE" "MI_R2:$BUCKET/$PREFIX/$SHA256_NAME" --s3-no-check-bucket
+run "$RCLONE" --config /dev/null copyto "$SHA512_FILE" "MI_R2:$BUCKET/$PREFIX/$SHA512_NAME" --s3-no-check-bucket
+run "$RCLONE" --config /dev/null copyto "$SIG_FILE" "MI_R2:$BUCKET/$PREFIX/$SIG_NAME" --s3-no-check-bucket
+run "$RCLONE" --config /dev/null ls "MI_R2:$BUCKET/$PREFIX" --s3-no-check-bucket
 
 if [[ -n "${CLOUDFLARE_API_TOKEN:-}" ]]; then
-  run "$WRANGLER r2 bucket dev-url enable '$BUCKET' || true"
-  run "$WRANGLER r2 bucket dev-url get '$BUCKET'"
+  run "$WRANGLER" r2 bucket dev-url enable "$BUCKET" || printf 'Enabling the bucket public URL did not complete; querying its current URL.\n' >&2
+  run "$WRANGLER" r2 bucket dev-url get "$BUCKET"
 else
   printf 'No CLOUDFLARE_API_TOKEN set; enable the bucket public r2.dev URL in Cloudflare dashboard, then rerun with MI_LINUX_R2_PUBLIC_BASE.\n'
 fi
 
-if [[ "$UPDATE_WEBSITE" == "1" ]]; then
+if [[ "$UPDATE_WEBSITE" == "1" && "$DRY_RUN" == "1" ]]; then
+  printf 'Dry run: website files are not modified.\n'
+elif [[ "$UPDATE_WEBSITE" == "1" ]]; then
   if [[ -z "$PUBLIC_BASE" ]]; then
     echo "UPDATE_WEBSITE=1 requires MI_LINUX_R2_PUBLIC_BASE, e.g. https://pub-xxxx.r2.dev" >&2
     exit 3

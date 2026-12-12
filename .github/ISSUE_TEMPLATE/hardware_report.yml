@@ -1,0 +1,27 @@
+name: Hardware report
+description: Share scoped hardware results, not certification.
+title: "[Hardware] "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not install the preview on a working system to create this report. A live boot is not installation acceptance. Redact device serials and private data."
+  - type: input
+    id: identity
+    attributes:
+      label: Image SHA256 or exact source/package revision
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Device models, firmware mode and test mode
+      description: Include CPU/GPU, relevant drivers, UEFI/Legacy, Secure Boot state, and live versus installed experiment.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results by capability
+      description: Boot, graphics, network, audio, suspend, peripherals. Mark each pass, fail or not tested and describe the actual steps.
+    validations:
+      required: true

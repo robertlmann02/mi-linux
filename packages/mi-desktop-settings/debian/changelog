@@ -1,3 +1,10 @@
+mi-desktop-settings (0.1.0-2) forky-founder; urgency=medium
+
+  * Bound diagnostic pipe/file reads and verify volume readback failures.
+  * Improve accessible control labels and report diagnostic startup errors.
+
+ -- Mann Industries <mi-linux-maintainers@mannindustries.org>  Fri, 11 Dec 2026 20:00:00 -0500
+
 mi-desktop-settings (0.1.0-1) forky-founder; urgency=medium
 
   * Initial unified GTK4 settings vertical slice with policy-preserving writes.

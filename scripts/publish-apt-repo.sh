@@ -19,6 +19,12 @@ SRC_DIR=${SRC_DIR:-$PROJECT_ROOT/packages}
 TESTER_SRC_HOST=${TESTER_SRC_HOST:-}
 TESTER_SRC_DIR=${TESTER_SRC_DIR:-$PROJECT_ROOT/packages-tester}
 KEY_UID=${KEY_UID:-mi-linux-archive@mannindustries.org}
+# Provisioning/rotating archive trust is a separate reviewed operation.
+KEY_FINGERPRINT=${KEY_FINGERPRINT:-0094056963428AE05D79A4DB027156E99ED09243}
+case "$KEY_FINGERPRINT" in
+  *[!A-F0-9]*|'') echo 'Expected an uppercase archive key fingerprint' >&2; exit 2 ;;
+esac
+[ "${#KEY_FINGERPRINT}" -eq 40 ] || { echo 'Expected a 40-hex archive key fingerprint' >&2; exit 2; }
 
 if ! sudo -n true 2>/dev/null; then
   echo "This publisher needs passwordless sudo on the repository host." >&2
@@ -27,6 +33,17 @@ fi
 
 TMPDIR=$(mktemp -d)
 trap 'rm -rf "$TMPDIR"' EXIT
+
+# Check the existing primary secret-key fingerprint BEFORE touching the public
+# repository. A missing key is a hard error, never a reason to create new trust.
+actual_fp=$(sudo GNUPGHOME="$GPGHOME" gpg --batch --with-colons --list-secret-keys "$KEY_FINGERPRINT" |
+  awk -F: '$1 == "fpr" && !seen { print $10; seen=1 }')
+[ "$actual_fp" = "$KEY_FINGERPRINT" ] || {
+  echo 'Archive signing key missing or fingerprint mismatch; provision separately.' >&2
+  exit 1
+}
+KEY_UID=$KEY_FINGERPRINT
+
 
 stage_deb() {
   local file=$1 dest=$2 name arch target
@@ -123,17 +140,9 @@ for suite in forky-founder forky-tester; do
   done
 done
 
-if ! sudo GNUPGHOME="$GPGHOME" gpg --list-secret-keys --with-colons "$KEY_UID" >/dev/null 2>&1; then
-  cat >"$TMPDIR/keyparams" <<KEYEOF
-Key-Type: RSA
-Key-Length: 4096
-Name-Real: MI Linux Archive Signing Key
-Name-Email: $KEY_UID
-Expire-Date: 0
-%no-protection
-%commit
-KEYEOF
-  sudo GNUPGHOME="$GPGHOME" gpg --batch --gen-key "$TMPDIR/keyparams" >/dev/null
+if ! sudo GNUPGHOME="$GPGHOME" gpg --batch --list-secret-keys "$KEY_FINGERPRINT" >/dev/null 2>&1; then
+  echo 'Archive key disappeared before signing; refusing publication.' >&2
+  exit 1
 fi
 
 sudo GNUPGHOME="$GPGHOME" gpg --export "$KEY_UID" | sudo gpg --dearmor -o "$REPO/mi-linux-archive-keyring.gpg.tmp"

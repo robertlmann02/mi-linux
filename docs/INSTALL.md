@@ -13,7 +13,7 @@ Use a disposable USB and a 64-bit x86_64 PC. Writing the image erases the entire
 1. Download the ISO and matching checksum files from the [download page](https://mi-linux.mannindustries.org/download.html) or [prerelease](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105).
 2. Verify the SHA256 is `1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b` and the size is 3,011,379,200 bytes. See the download page for signature verification when signatures are available.
 3. Follow [Create a bootable USB](CREATE-BOOTABLE-USB.md) for Windows, macOS or Linux writing steps.
-4. Boot the USB and select the live session. Avoid the graphical installation menu entry. The stock Debian-branded installer is not a supported production installation path.
+4. Boot the USB and select the live session. Avoid both the graphical installation menu entry and the desktop `Install MI Linux` launcher. The boot-menu Debian-based graphical installer has MI component modifications; the separate Calamares desktop path is present but unverified. Neither is recommended. See [exact-image audit](IMAGE-AUDIT-2026-12-11.md).
 5. Evaluate without storing important data. Record firmware mode, hardware and symptoms for feedback; shut down and remove the USB when finished.
 
 ## Installation experiments are not installation readiness

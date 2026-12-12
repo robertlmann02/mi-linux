@@ -29,23 +29,28 @@ quarter_release_date() {
   python3 - <<'PY'
 import datetime as dt
 now = dt.date.today()
-q_months = [1, 4, 7, 10]
-# Timer runs in quarter months. If manually run later in a quarter month,
-# keep the current quarter's release date instead of jumping ahead.
-if now.month in q_months:
-    print(dt.date(now.year, now.month, 1).isoformat())
-    raise SystemExit
-# If manually run in another month, pick the next quarterly release month.
-for m in q_months:
-    if (now.month, now.day) <= (m, 1):
-        print(dt.date(now.year, m, 1).isoformat())
-        break
-else:
-    print(dt.date(now.year + 1, 1, 1).isoformat())
+# Manual invocations use the current quarter, never a future feature cohort.
+print(dt.date(now.year, ((now.month - 1) // 3) * 3 + 1, 1).isoformat())
 PY
 }
 
 RELEASE_DATE="${MI_LINUX_RELEASE_DATE:-$(quarter_release_date)}"
+# Values below cross a remote shell boundary: refuse metacharacters and
+# destructive/path-traversal destinations before contacting the builder.
+for value in "$BUILDER_HOST" "$BUILDER_USER" "$BUILDER_REPO" "$REMOTE_URL" "$BRANCH"; do
+  case "$value" in ''|*[!a-zA-Z0-9_./:@+-]*) fail 'Unsafe remote build parameter' ;; esac
+done
+case "$BUILDER_REPO" in /|*/../*|*/..) fail 'Unsafe builder repository path' ;; /*) ;; *) fail 'Builder repository must be absolute' ;; esac
+python3 - "$RELEASE_DATE" <<'PY'
+import datetime as dt
+import sys
+day = dt.date.fromisoformat(sys.argv[1])
+if day.isoformat() != sys.argv[1] or day.day != 1 or day.month not in (1, 4, 7, 10) or day > dt.date.today():
+    raise SystemExit('Release date must be a current/past canonical quarter start')
+PY
+: "${MI_LINUX_ONLYOFFICE_SHA256:?Stage and pin the reviewed ONLYOFFICE input on the builder}"
+case "$MI_LINUX_ONLYOFFICE_SHA256" in *[!a-f0-9]*|'') fail 'Invalid vendor SHA256' ;; esac
+[ "${#MI_LINUX_ONLYOFFICE_SHA256}" -eq 64 ] || fail 'Invalid vendor SHA256 length'
 RELEASE_COMPACT="${RELEASE_DATE//-/}"
 REMOTE="${BUILDER_USER}@${BUILDER_HOST}"
 REMOTE_OUT="${BUILDER_REPO}/out/quarterly-iso/${RELEASE_DATE}"
@@ -60,18 +65,22 @@ log "builder_repo=$BUILDER_REPO"
 log "local_candidate_out=$LOCAL_OUT"
 
 cd "$RUNNER_REPO"
+REVIEWED_RELEASE=$(python3 ./scripts/build-inputs.py release-date)
+[ "$RELEASE_DATE" = "$REVIEWED_RELEASE" ] || fail 'Release date is not the version-controlled reviewed input cohort'
 git fetch origin "$BRANCH"
 LOCAL_HEAD="$(git rev-parse HEAD)"
-ORIGIN_HEAD="$(git rev-parse origin/$BRANCH)"
+ORIGIN_HEAD="$(git rev-parse FETCH_HEAD)"
 log "runner_repo_head=$LOCAL_HEAD origin_$BRANCH=$ORIGIN_HEAD"
 
-if ! ssh -o BatchMode=yes -o ConnectTimeout=20 "$REMOTE" 'hostname; uname -m' >/tmp/mi-linux-builder-check.$$ 2>&1; then
-  cat /tmp/mi-linux-builder-check.$$ || true
-  rm -f /tmp/mi-linux-builder-check.$$
+CHECK_FILE=$(mktemp "$LOG_ROOT/builder-check.XXXXXXXX")
+trap 'rm -f -- "$CHECK_FILE"' EXIT
+if ! ssh -o BatchMode=yes -o ConnectTimeout=20 "$REMOTE" 'hostname; uname -m' >"$CHECK_FILE" 2>&1; then
+  cat "$CHECK_FILE" || true
+  rm -f -- "$CHECK_FILE"
   fail "builder is unreachable; leaving existing public ISO untouched"
 fi
-cat /tmp/mi-linux-builder-check.$$
-rm -f /tmp/mi-linux-builder-check.$$
+cat "$CHECK_FILE"
+rm -f -- "$CHECK_FILE"
 
 ssh "$REMOTE" "set -euo pipefail
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
@@ -82,18 +91,19 @@ if [ ! -d \"$BUILDER_REPO/.git\" ]; then
   git clone \"$REMOTE_URL\" \"$BUILDER_REPO\"
 fi
 cd \"$BUILDER_REPO\"
-sudo -n chown -R \"$(id -u):$(id -g)\" \"$BUILDER_REPO\"
+[ -z \"\$(git status --porcelain --untracked-files=normal)\" ] || { echo 'Builder working tree is dirty' >&2; exit 2; }
 git fetch origin \"$BRANCH\"
 git checkout \"$BRANCH\"
-git reset --hard \"origin/$BRANCH\"
-git clean -fd -e cache -e config/packages.chroot/onlyoffice-desktopeditors_amd64.deb
+git merge --ff-only \"origin/$BRANCH\"
+[ \"\$(git rev-parse HEAD)\" = \"$ORIGIN_HEAD\" ] || { echo 'Builder source does not match fetched runner revision' >&2; exit 2; }
+[ -z \"\$(git status --porcelain --untracked-files=normal)\" ] || { echo 'Builder working tree is dirty; preserve and review it' >&2; exit 2; }
 printf 'builder_head='
 git rev-parse HEAD
 ./scripts/validate-tree.sh
 python3 ./scripts/mi-linux-quarterly-update.py --release-date \"$RELEASE_DATE\" --mode prepare
-sudo -n ./auto/clean || true
+sudo -n ./auto/clean
 sudo -n ./auto/config
-sudo -n ./auto/build
+sudo -n env MI_LINUX_ONLYOFFICE_SHA256=\"$MI_LINUX_ONLYOFFICE_SHA256\" ./auto/build
 mkdir -p \"$REMOTE_OUT\"
 iso=''
 for candidate in live-image-amd64.hybrid.iso mi-linux-live-image-amd64.hybrid.iso mi-linux-forky-founder-amd64.iso; do

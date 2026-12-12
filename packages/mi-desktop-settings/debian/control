@@ -10,7 +10,7 @@ Package: mi-desktop-settings
 Architecture: all
 Depends: ${misc:Depends}, python3, python3-gi, gir1.2-gtk-4.0, gsettings-desktop-schemas
 Recommends: network-manager, wireplumber, pciutils, util-linux
-Description: Unified MI Desktop settings initial vertical slice
+Description: MI Linux desktop settings with policy-aware controls
  Native GTK4 settings with policy-aware appearance and taskbar controls,
  local background and output volume controls, and read-only system status.
  Updates, driver installation, account administration and recovery mutations

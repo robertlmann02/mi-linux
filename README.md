@@ -1,213 +1,194 @@
-# Mann Industries Linux (MI Linux)
+<p align="center"><img src=".github/assets/mannindustries-logo.png" alt="Mann Industries logo" width="320"></p>
 
-<p align="center">
-  <img src=".github/assets/mannindustries-logo.png" alt="MI Linux logo" width="420">
-</p>
+# MI Linux
 
-Mann Industries Linux, short name **MI Linux**, is a Debian Testing/Forky-based desktop operating system project from Mann Industries. The first public release is **MI Linux Forky Founder — Founder Preview**.
+**Mann Industries Linux** · Maintained by **Mann Industries**
 
-MI Linux is being created for people who want a polished, beginner-friendly Linux desktop without giving up modern hardware support, gaming-ready performance, privacy, or control over system updates. It is not just a theme pack. The goal is a real installable operating system with a live ISO, validated graphical installer, MI Linux update path, documentation, checksums, signatures, and a public build recipe.
+**Your computer. Your choice.**
 
-> Website status: the MI Linux website is live at `https://mannindustries.org/mi-linux/`. A direct subdomain is also available at `https://mi-linux.mannindustries.org/`. The site is published with downloads, checksums, install guidance, known issues, and source links.
+*A familiar desktop. A modern Linux foundation.*
 
+> **Experimental preview: live-USB evaluation only. Installation is not recommended.**
+> The downloadable Founder Preview is not production-ready or installation-ready.
+> A physical live-USB boot was reported successful, but the installed VM desktop
+> froze after successful authentication. Do not replace your working operating system.
 
-## Current public preview
+[Website](https://mi-linux.mannindustries.org/) · [Download & verify](https://mi-linux.mannindustries.org/download.html) · [Releases](https://github.com/robertlmann02/mi-linux/releases) · [Known issues](docs/KNOWN-ISSUES.md) · [Getting started](docs/GETTING-STARTED.md) · [Feedback](https://github.com/robertlmann02/mi-linux/issues) · [Contribute](CONTRIBUTING.md) · [Support development](https://buymeacoffee.com/robertlmann02)
 
-**Founder Preview 2026-11-05 v3 — EXPERIMENTAL LIVE-USB preview**. Built **November 5, 2026**; released **December 5, 2026**.
+## 1. Overview
 
-> **Experimental live USB evaluation only. Not production-ready or installation-ready. The maintainer reports a successful physical live-USB boot; installation was NOT tested by the maintainer. VM installed-system login/desktop handoff freezes despite successful PAM authentication.**
+MI Linux is a desktop operating system project built around Debian Testing/Forky
+and GNOME. Its aim is a familiar menu and bottom taskbar, everyday applications,
+clear update choices, and public documentation of what works and what does not.
+It is intended for people exploring Linux, including those moving from Windows
+or macOS. Today, it is a preview for careful evaluation, not a daily-driver recommendation.
 
-Exact size: **3,011,379,200 bytes**. SHA256: `1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b`. This is a historical frozen baseline, not a fresh security update or APT rollout.
+An **ISO** is the downloadable system image. A **live USB** lets you try that image
+without installing it to your computer's internal drive. Writing the USB still
+erases the USB drive, so choose it carefully.
 
-Read the [release notes](docs/RELEASE-NOTES-2026-11-05-v3.md), [known issues](docs/KNOWN-ISSUES.md) and [live USB guide](docs/INSTALL.md) before downloading. Passed installed UEFI boot and account audits are separate from failed installed-desktop acceptance. Secure Boot and MI Settings/Evolution GUI acceptance remain unverified. Old tour screenshots are not captures of this build.
+## 2. Why MI Linux?
 
-**Source availability:** Audited historical recipe and modified-installer source exports are published with [coverage, checksums and remaining gaps](docs/CORRESPONDING-SOURCE-2026-11-05-v3.md). The public default recipe is unchanged. These partial exports are not complete whole-ISO source closure or a standalone/byte-identical reproduction claim. Whole-image source and reconstruction gaps remain documented; private build logs and workspaces are not published.
+The project aims to make a Linux desktop approachable without hiding its foundations:
 
-## Who is this for?
+- A familiar starting point: a menu, taskbar, and selected everyday apps.
+- User choice: optional software rather than a required online service account.
+- A curated update model rather than an unreviewed move to every new Testing package.
+- Open build recipes, candid release notes, and feedback that helps set priorities.
 
-MI Linux is for new and everyday Linux users who want a desktop that feels familiar immediately, but is still built on a real Debian base. It is meant for people moving from Windows or macOS, gamers who need good hardware and graphics support, and users who want a clean desktop that does not require online accounts, telemetry, or confusing app-store decisions before they can start working.
+These are product goals, not evidence that this preview has passed stability,
+security, installation, or hardware certification.
 
-It is also for users who like Debian but want a more complete desktop experience from the first boot: GNOME already shaped into a practical taskbar/menu layout, common apps selected, firmware included, updates managed clearly, and rollback/security tools visible without making the system feel heavy or corporate.
+## 3. Screenshots
 
-## Why this OS was created
+![Historical MI Linux desktop illustration, cropped to remove an old machine annotation; not the downloadable November 5 v3 image](docs/assets/historical-desktop.png)
 
-MI Linux was created because many Linux choices force users to pick between extremes:
+**Older reference image, not a screenshot of the current download.** This cropped
+historical tour image illustrates the intended bottom-taskbar layout. Apps,
+wallpaper, installer, and behavior may differ. [Screenshot provenance](docs/SCREENSHOTS.md).
 
-- very stable but older packages;
-- very current but too risky for normal users;
-- polished desktops that hide too much control;
-- powerful systems that expect new users to know too much up front;
-- app ecosystems that push users toward unwanted defaults.
+## 4. Current status
 
-MI Linux is designed to sit in the middle: more current than Debian Stable, calmer than raw Debian Testing, polished enough for beginners, and transparent enough for advanced users. The Founder Preview is the first step toward a Mann Industries desktop OS that can be downloaded, verified, booted, installed, updated, and improved in the open.
+| Track | What it means |
+|---|---|
+| Download | **Founder Preview 2026-11-05 v3**, built **November 5, 2026**, released **December 5, 2026**. Experimental live USB only. |
+| Recorded results | Physical live boot reported; VM installed UEFI boot and account audit passed separately; installed desktop handoff **failed** after PAM authentication. |
+| Unverified | Secure Boot, broad hardware compatibility, MI Settings/Evolution installed-desktop GUI acceptance, and complete late installer cleanup evidence. |
+| Current source | Recipe/package work can be newer than the ISO. Wallpaper synchronization is retired in the newer source; that does **not** alter the historical image. |
+| Future | A validated installer, tested update delivery, broader hardware coverage, and accepted replacement media remain release gates. |
 
-## Design goals (not acceptance claims for this preview)
+The public ISO has **two installer paths**: a boot-menu Debian-based graphical
+installer with documented MI component modifications, and a separate Calamares
+desktop path that is present but unverified. **Neither is recommended.** The
+[December 11 exact-image audit](docs/IMAGE-AUDIT-2026-12-11.md) corrects earlier
+claims that Calamares was absent or the engine wholly stock. [Release notes](docs/RELEASE-NOTES-2026-11-05-v3.md)
+retain the detailed passed, failed, and incomplete checks.
 
-- **Curated Debian Testing/Forky base:** MI Linux tracks Debian Testing/Forky through a controlled, roughly 6-month delayed update model instead of sending normal users directly into raw Testing updates.
-- **MI Linux update channel:** systems use MI Linux apt suites such as `forky-founder` and `forky-tester`, with a dedicated archive signing key and a custom Update Manager planned around the delayed-update policy.
-- **Polished GNOME desktop:** GNOME is configured around a familiar bottom taskbar, MI Linux menu identity, AppIndicator support, Blur my Shell, User Themes, ArcMenu, and Dash to Panel.
-- **Beginner-friendly installer goal:** this preview has a stock Debian-branded graphical installer; installation readiness is not established.
-- **Gaming ready:** i386 multiarch, Vulkan support, GameMode, MangoHud, controller support, and Proton-management support are part of the plan while Steam stays optional.
-- **Waydroid-ready direction:** MI Linux targets a latest stable Secure Boot-supported kernel with Waydroid, Android binder IPC, and binderfs support.
-- **Secure Boot goal:** support on compatible UEFI systems remains unverified for this image.
-- **Debian packages plus Flatpak:** app discovery uses Debian packages, Flatpak/Flathub, and GNOME Software by default.
-- **Privacy-first defaults:** no telemetry, no analytics, no automatic usage reporting, no required online account, and user-initiated bug reporting.
-- **Mann Industries security baseline:** UFW firewall defaults, unattended security updates, Timeshift, ClamAV, rkhunter, chkrootkit, and low-impact scheduled background scans are included in the design.
-- **Real release artifacts:** ISO downloads will include SHA256, SHA512, and GPG signature verification.
+## 5. Features and direction
 
-## Longer-term release goals (not verified features of this image)
+The [current package recipe](config/package-lists/mi-linux-base.list.chroot) selects
+a GNOME desktop, taskbar/menu extensions, Firefox ESR, ONLYOFFICE, Evolution,
+GNOME Software/Flatpak components, and media tools. MI Linux also has Welcome,
+Update Manager, and an initial MI Settings app in source.
 
-- Debian live-build based ISO
-- Live desktop with a validated graphical installer
-- Debian Testing/Forky base with a curated 6-month delayed update model
-- Live MI Linux apt repository at `https://apt.mannindustries.org`
-- Release-specific apt suites: `forky-founder` and `forky-tester`
-- Dedicated archive signing key/keyring package
-- Custom MI Linux Update Manager
-- MI Linux Welcome app
-- Flatpak/Flathub enabled
-- GNOME Software included for apps
-- Firefox default browser
-- ONLYOFFICE default office suite
-- Evolution mail, Rhythmbox music, VLC media playback
-- Timeshift/System Restore support
-- UFW, ClamAV, rkhunter, chkrootkit, and unattended security updates
-- Secure Boot, UEFI, and Legacy BIOS support
-- Checksums and GPG signatures for ISO releases
+**Presence in source is not a tested feature in the download.** MI Settings is not
+a full GNOME Settings replacement; several categories are read-only. The separate
+desktop-policy model is proposal-only, not an installed background service.
+See [architecture](docs/ARCHITECTURE.md) and [MI Settings scope](docs/MI-SETTINGS.md).
 
-## Recent fixes and why they matter
+## 6. Requirements
 
-### Evolution mail default
+- **Architecture:** 64-bit x86 PCs (`amd64` / `x86_64`). This is not an ARM or Apple Silicon image.
+- **Evaluation guidance:** 8 GB RAM, with 16 GB preferred; a disposable USB of 16 GB or larger.
+- **Planning only:** 128 GB internal storage, with 500 GB preferred, is a future desktop target, not permission to install this preview.
+- **Firmware and devices:** compatibility must be tested on your own spare/test hardware. Secure Boot remains unverified.
 
-The current recipe and `mi-linux-default-settings` 0.1.0-18 use Evolution for
-mail and EML files, replacing Geary's dependency and pinned launcher. This recipe choice does not prove GUI acceptance in the experimental preview; see
-[mail-default migration](docs/MAIL-DEFAULT-MIGRATION.md).
+These are project targets, not measured minimums or a certified hardware list.
+Read [requirements](docs/REQUIREMENTS.md) and [hardware reporting](docs/HARDWARE.md).
 
-### Initial MI Settings integration
+## 7. Download and verification
 
-The next source build and package update include **MI Settings 0.1.0-1**, an
-initial GTK4 settings app, not a complete GNOME Settings replacement. Allowed
-appearance, background, taskbar and output-volume controls are joined by read-only
-system status. Existing desktop policy locks are preserved. Network editing,
-Bluetooth pairing, display changes, account administration, update/driver installs,
-recovery and restart scheduling are **not implemented** in this app.
+> **Stop before downloading if you need a reliable installed system. This image is for experimental live-USB evaluation only.**
 
-`mi-linux-default-settings` 0.1.0-17 depends on MI Settings so existing systems can
-receive it when that upgrade and its dependency are published together. Both MI
-Settings and GNOME Settings remain pinned. This source change is not evidence that
-the public apt repository or downloadable ISO has already been updated. See
-`docs/MI-SETTINGS.md` for scope, build instructions and release checks.
+Use the [download page](https://mi-linux.mannindustries.org/download.html) or the
+[existing prerelease](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105).
+The [Mann Industries website alias](https://mannindustries.org/mi-linux/) is also available.
 
-The current source includes fixes from installed-system testing that are intended for future builds and package updates:
+| Identity | Expected value |
+|---|---|
+| Image | `mi-linux-forky-founder-amd64.iso` |
+| Exact size | **3,011,379,200 bytes** |
+| SHA256 | `1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b` |
 
-- **Lock screen follows the desktop wallpaper:** MI Linux now installs a wallpaper sync helper and user service. When a user changes the desktop wallpaper, the lock screen is updated to match instead of staying on an older image.
-- **Login screen follows the same wallpaper:** GDM receives matching dconf defaults, a readable synced wallpaper copy, and a GNOME Shell theme override. This prevents the login screen from falling back to a plain grey background on GNOME Shell 50.
-- **Update Manager uses plain language:** the GTK Update Manager now reports results such as “Updates were installed successfully” or “Your system is up to date” instead of showing technical exit codes.
-- **Update Manager handles common apt conflicts:** update installation now stops the background PackageKit updater when needed, waits for apt locks, uses noninteractive config handling, and keeps existing config choices unless the package can safely use its default.
-- **Package metadata was tightened:** the affected MI Linux packages now declare the runtime tools they actually use, so fresh installs and package updates have the required components available.
-- **Boot and shutdown image fills the screen:** the Plymouth boot/shutdown theme now scales the MI Linux splash art to the active display size instead of centering it at its original pixel dimensions. This keeps the startup and shutdown screens from looking like a small image on high-resolution displays.
-- **Stable GNOME desktop policy:** MI Linux now documents the Zorin-style approach for keeping the familiar bottom-taskbar desktop stable: package the GNOME Shell extensions, ship system dconf defaults, lock critical taskbar/menu keys, and verify GNOME Shell extension compatibility before promoting desktop updates. See `docs/STABLE-GNOME-DESKTOP.md`.
+[Verification instructions](docs/VERIFY-DOWNLOAD.md) cover Windows, macOS, Linux,
+and signatures when supplied. A checksum match checks the file's bytes; it does
+not prove desktop stability, installation readiness, or the absence of vulnerabilities.
+The December publication was not a fresh security rebuild.
 
-These changes were added because a beginner-friendly desktop should make update, wallpaper, and taskbar/menu behavior predictable without requiring users to understand Linux service names, apt locks, dconf databases, or GNOME Shell extension internals.
+## 8. Getting started
 
-## Website and downloads
+1. Read the [known issues](docs/KNOWN-ISSUES.md).
+2. Download and [verify the image](docs/VERIFY-DOWNLOAD.md).
+3. [Create a bootable USB](docs/CREATE-BOOTABLE-USB.md), checking the target before erasing it.
+4. Choose the **live session**, not installation. Avoid important data and sensitive accounts.
+5. Shut down, remove the USB, and [share a redacted report](docs/COMMUNITY.md).
 
-The primary download is served by the MI Linux website. Verification details and limitations are in the [release notes](https://mi-linux.mannindustries.org/release-notes.html).
+Start with the [beginner guide](docs/GETTING-STARTED.md). The historical
+[installation-guide address](docs/INSTALL.md) now explains the live-only boundary.
 
-- GitHub prerelease: `https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105`
-- Website: `https://mi-linux.mannindustries.org/`
-- ISO: `https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso`
-- SHA256: `https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha256`
-- SHA512: `https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha512`
-- ISO signature (when published): `https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sig`
-- Signed SHA256 (when published): `https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha256.asc`
-- October 4 historical ISO: `https://mi-linux.mannindustries.org/downloads/archive/2026-10-04/mi-linux-forky-founder-amd64.iso`
+## 9. Gaming and hardware
 
-## Support MI Linux
+The recipe includes graphics/gaming support components such as Mesa Vulkan,
+GameMode, MangoHud, and controller rules. Steam and other game launchers are optional
+directions, not a guarantee that a game works. Windows-game compatibility,
+anti-cheat, proprietary drivers, and Waydroid need separate validation.
+No FPS, universal GPU support, or gaming-ready claim is made.
+See [gaming](docs/GAMING.md) and [hardware](docs/HARDWARE.md).
 
-If MI Linux helped you, you can support development, hosting, download bandwidth, test hardware, and future builds here:
+## 10. Privacy and security
 
-```text
-https://buymeacoffee.com/robertlmann02
-```
+MI Linux's policy is user-initiated feedback and no MI Linux usage-tracking
+service. That is not a claim that every browser, store, upstream package, website,
+or optional service makes no network requests or collects no data.
+Read [Privacy](PRIVACY.md) before sharing diagnostics or signing into services.
 
-MI Linux may add tasteful sponsor placements later, but the download path should stay clean and trustworthy. Good fits are Linux hardware, open-source tooling, privacy, developer, hosting, and gaming-related sponsors. Avoid popups, autoplay/video ads, deceptive buttons, or generic ads beside ISO downloads.
+Debian Testing does not have the same security support as Debian Stable.
+A delayed snapshot can retain known vulnerabilities. **Security fixes should
+receive expedited review, separately from the roughly six-month feature cadence**;
+this policy is not a promise of working end-to-end delivery. See [Security](SECURITY.md)
+and [update policy](docs/UPDATES.md), including the official Debian security reference.
 
-## Search indexing
+## 11. Updates
 
-Site-side search indexing files are published at:
+Founder is the intended default curated channel; Tester is an opt-in development
+channel. A signed repository, source change, package upload, ISO, and tested client
+upgrade are different deliverables. None automatically proves the others.
+Do not switch repositories or force upgrades to try to fix this preview's desktop
+freeze. [Update guidance](docs/UPDATES.md) explains the limits and older updater transition.
 
-```text
-https://mi-linux.mannindustries.org/robots.txt
-https://mi-linux.mannindustries.org/sitemap.xml
-```
+## 12. Documentation
 
-Google Search Console still requires manual account verification. The checklist is in `docs/GOOGLE-SEARCH-CONSOLE.md`.
+The [documentation index](docs/README.md) groups beginner guides, troubleshooting,
+privacy/security, contributor references, and release evidence.
 
-## Create a bootable USB from GitHub
+- [FAQ](docs/FAQ.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Build guide](docs/BUILDING.md) · [Architecture](docs/ARCHITECTURE.md)
+- [Testing and release gates](docs/TESTING.md) · [Changelog](CHANGELOG.md)
+- [Historical corresponding-source coverage](docs/CORRESPONDING-SOURCE-2026-11-05-v3.md)
 
-Users can create a bootable USB from the GitHub release page:
+## 13. Community and contributions
 
-1. Open the Founder Preview release: `https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105`.
-2. Download the MI Linux ISO using the primary website ISO link in the release notes.
-3. Download the matching `.sha256` and `.sha512` files from the release assets or public download links.
-4. Download the GPG signature when it is provided.
-5. Verify the ISO checksums/signature.
-6. Write the ISO to a USB drive:
-   - PC/Windows users: use Rufus or balenaEtcher.
-   - Mac users: use balenaEtcher, or the macOS Terminal `diskutil`/`dd` method in the full guide.
-   - Linux users: use GNOME Disks, Ventoy, or the included `scripts/write-usb.sh` helper.
-7. Boot the computer from the USB and choose the **live session only**. Do not install this experimental preview on a working system.
+Use [GitHub Issues](https://github.com/robertlmann02/mi-linux/issues) for bugs,
+hardware reports, and feature requests. Include the image hash and whether the
+report concerns a live session, installation experiment, or current source.
+Read [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+For sensitive reports, use the [security reporting guidance](SECURITY.md) instead of
+publishing exploit details or personal logs.
 
-Full step-by-step instructions for PC, Mac, and Linux users are in:
+## 14. Roadmap
 
-```text
-docs/CREATE-BOOTABLE-USB.md
-```
+Priority is evidence before expansion: resolve installed-desktop failure, complete
+installer/cleanup and update-path validation, verify source/licensing coverage,
+then broaden hardware and application tests. Quarterly candidates are a planning
+cadence, not a release guarantee. [Roadmap](ROADMAP.md) lists gates without invented dates.
 
-Linux users can also clone this repository and use the included checked writer:
+## 15. Support the project
 
-```bash
-git clone https://github.com/robertlmann02/mi-linux.git
-cd mi-linux
-lsblk -o NAME,PATH,SIZE,MODEL,VENDOR,TRAN,RM,RO,TYPE,MOUNTPOINTS,FSTYPE,LABEL
-OVERWRITE=YES sudo -E ./scripts/write-usb.sh /path/to/mi-linux-forky-founder-amd64.iso /dev/sdX
-```
+[Support development through the original Buy Me a Coffee page](https://buymeacoffee.com/robertlmann02).
+Contributions can help with development, hosting, bandwidth, and test hardware.
+Donations are optional and do not buy a support contract or change preview readiness.
+Documentation fixes and careful test reports help too. [Support options](docs/SUPPORT.md).
 
-Use the whole USB disk, such as `/dev/sdb`, not a partition such as `/dev/sdb1`. The helper refuses non-removable targets and verifies that the USB matches the ISO after writing.
+## 16. Licenses and branding
 
-## Plans going forward
+- Build scripts: [GPLv3](LICENSES/BUILD-SCRIPTS-GPL-3.0.txt).
+- Documentation: [CC BY-SA 4.0](LICENSES/DOCUMENTATION-CC-BY-SA-4.0.txt).
+- MI Linux/Mann Industries names, logos, wallpapers, boot art, and visual identity:
+  **All Rights Reserved / Mann Industries-owned**, under [Branding Rights](BRANDING-RIGHTS.md).
+- Third-party packages keep their own licenses and notices. A source repository
+  does not imply complete corresponding source for every ISO component.
 
-The roadmap for MI Linux includes:
-
-1. **Founder Preview ISO testing** — boot the live ISO, verify the desktop, test installation, confirm update behavior, and document known issues.
-2. **Public website launch** — live at `https://mannindustries.org/mi-linux/` with install guidance, release links, checksums, known issues, and source links.
-3. **MI Linux apt repository** — live at `https://apt.mannindustries.org` with signed `forky-founder` and `forky-tester` suites.
-4. **Custom Update Manager** — ship a GTK/GNOME MI Linux Update Manager that shows channel status, applies the 6-month delay policy, handles non-security update prompts, and recommends Timeshift snapshots before larger updates.
-5. **Welcome app and Recommended Apps** — provide a clear first-run experience with optional browsers, gaming apps, Windows-app tools, creative tools, developer tools, NVIDIA driver setup, and Waydroid choices.
-6. **Secure Boot and Waydroid validation** — verify the selected kernel, Secure Boot path, binder/binderfs support, and Waydroid install experience on real hardware.
-7. **Quarterly releases** — publish updated ISOs quarterly after testing and documenting changes.
-8. **Community feedback** — use GitHub Issues for first-release bug reports and improve hardware notes after real users report results.
-
-## Repository layout
-
-- `auto/` — live-build helper scripts
-- `config/` — live-build configuration, package lists, hooks, includes
-- `packages/` — MI Linux `.deb` package source skeletons
-- `src/mi-linux-update-manager/` — GTK/GNOME Update Manager
-- `src/mi-linux-welcome/` — GTK/GNOME Welcome app
-- `src/mi-desktop-settings/` — initial MI Settings app, respecting existing policy
-- `src/mi-desktop-policy/` — proposal-only policy model; not installed or integrated
-- `apt-repo/` — apt repository policy and publishing notes
-- `docs/` — user and release documentation
-- `docs/CREATE-BOOTABLE-USB.md` — GitHub download and bootable USB instructions
-- `docs/STABLE-GNOME-DESKTOP.md` — stable GNOME taskbar/menu policy and verification checklist
-- `docs/UPDATE-SERVER.md` — MI Linux apt repository/update server instructions
-- `website/` — static website content for `mannindustries.org/mi-linux`
-
-## Licensing
-
-- Build scripts: GPLv3
-- Documentation: CC BY-SA 4.0
-- MI Linux/Mann Industries names, logos, wallpapers, boot art, and visual branding: All Rights Reserved / Mann Industries-owned
-- Unofficial remixes are allowed only if MI Linux/Mann Industries branding is removed and the remix is not presented as an official MI Linux build.
+Unofficial remixes must remove MI Linux/Mann Industries branding and must not
+present themselves as official builds. Preserve upstream notices. Read
+[source coverage and remaining gaps](docs/CORRESPONDING-SOURCE-2026-11-05-v3.md)
+before making redistribution or reproducibility claims.

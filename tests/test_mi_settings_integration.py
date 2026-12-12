@@ -87,7 +87,7 @@ class SourceIntegrationTests(unittest.TestCase):
         self.assertNotIn('dist-upgrade', tokens)
         self.assertIn('DPkg::Lock::Timeout=180', tokens)
         self.assertTrue((ROOT / 'packages/mi-linux-update-manager/debian/changelog').read_text().startswith(
-            'mi-linux-update-manager (0.1.0-5)'))
+            'mi-linux-update-manager (0.1.0-6)'))
 
 
 class BuildHelperTests(unittest.TestCase):
@@ -99,8 +99,15 @@ class BuildHelperTests(unittest.TestCase):
             shutil.copy2(ROOT / 'scripts/build-local-debs.sh', helper)
             stage = root / 'config/packages.chroot'
             stage.mkdir(parents=True)
-            # Deliberate test archive; fake ar below avoids downloads entirely.
-            (stage / 'onlyoffice-desktopeditors_amd64.deb').write_text('fixture')
+            # A real local metadata fixture, never installed on the host.
+            import hashlib
+            vendor = root / 'vendor-fixture'
+            (vendor / 'DEBIAN').mkdir(parents=True)
+            (vendor / 'DEBIAN/control').write_text(
+                'Package: onlyoffice-desktopeditors\nVersion: 1.0-fixture\nArchitecture: amd64\nMaintainer: Fixture <fixture@example.invalid>\nDescription: Isolated metadata fixture\n')
+            vendor_deb = stage / 'onlyoffice-desktopeditors_amd64.deb'
+            subprocess.run(['dpkg-deb', '--root-owner-group', '--build', str(vendor), str(vendor_deb)], check=True, capture_output=True, timeout=30)
+            vendor_sha256 = hashlib.sha256(vendor_deb.read_bytes()).hexdigest()
             (stage / 'third-party_1_all.deb').write_text('keep')
             for name in ('mi-linux-fixture', 'mi-desktop-settings'):
                 (root / 'packages' / name / 'debian').mkdir(parents=True)
@@ -116,7 +123,7 @@ class BuildHelperTests(unittest.TestCase):
                 script = binaries / name
                 script.write_text(body)
                 script.chmod(0o755)
-            result = subprocess.run(['sh', str(helper)], env={**os.environ, 'PATH': str(binaries) + os.pathsep + os.environ['PATH']},
+            result = subprocess.run(['sh', str(helper)], env={**os.environ, 'MI_LINUX_ONLYOFFICE_SHA256': vendor_sha256, 'PATH': str(binaries) + os.pathsep + os.environ['PATH']},
                                     capture_output=True, text=True, timeout=30)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertFalse(list(root.rglob('*_0.0-1_all.deb')))

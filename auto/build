@@ -1,7 +1,35 @@
 #!/bin/bash
 set -euo pipefail
 if [ "${1:-}" != "noauto" ]; then
-  "$(dirname "$0")/../scripts/build-local-debs.sh"
-  lb build noauto "$@" 2>&1 | tee build.log
-  exit ${PIPESTATUS[0]}
+  ROOT=$(cd -- "$(dirname -- "$0")/.." && pwd)
+  cd "$ROOT"
+  export LIVE_BUILD="$ROOT/config/live-build"
+  python3 "$ROOT/scripts/build-inputs.py" verify
+  [ -f .build/profile ] || { echo 'Run auto/config with an explicit build profile first' >&2; exit 2; }
+  PROFILE=$(cat .build/profile)
+  case "$PROFILE" in live-only|installer) ;; *) echo 'Invalid configured profile' >&2; exit 2 ;; esac
+  python3 "$ROOT/scripts/build-inputs.py" verify-generated "$PROFILE"
+  [ "${MI_LINUX_BUILD_PROFILE:-$PROFILE}" = "$PROFILE" ] || { echo 'Profile changed: rerun auto/config' >&2; exit 2; }
+  mkdir -p .build
+  RUN=$(mktemp -d "$ROOT/.build/run.XXXXXXXX")
+  finish() {
+    local rc=$?
+    if ! printf '%s\n' "$rc" >"$RUN/exit-status"; then
+      echo 'Could not retain the build exit-status receipt' >&2
+      [ "$rc" -ne 0 ] || rc=1
+    fi
+    exit "$rc"
+  }
+  trap finish EXIT
+  export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-$(git log -1 --format=%ct)}
+  "$ROOT/scripts/build-local-debs.sh"
+  python3 "$ROOT/scripts/build-provenance.py" before "$PROFILE" "$RUN/before.json"
+  # With errexit/pipefail disabled only here, retain both builder and logger status.
+  set +e
+  lb build noauto "$@" 2>&1 | tee "$RUN/build.log" build.log
+  statuses=("${PIPESTATUS[@]}")
+  set -e
+  [ "${statuses[0]}" -eq 0 ] || exit "${statuses[0]}"
+  [ "${statuses[1]}" -eq 0 ] || exit "${statuses[1]}"
+  python3 "$ROOT/scripts/build-provenance.py" after "$PROFILE" "$RUN/after.json"
 fi

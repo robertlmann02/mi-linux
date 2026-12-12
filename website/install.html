@@ -1,31 +1,93 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Install MI Linux — USB and Live Installer Guide</title>
-  <meta name="description" content="Install MI Linux Founder Preview by downloading the ISO, verifying checksums, writing a USB installer, booting live, and using the Calamares installer.">
-  <meta name="robots" content="index, follow">
-  <meta property="og:site_name" content="Mann Industries">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Install MI Linux — USB and Live Installer Guide">
-  <meta property="og:description" content="Install MI Linux Founder Preview by downloading the ISO, verifying checksums, writing a USB installer, booting live, and using the Calamares installer.">
-  <meta property="og:url" content="https://mi-linux.mannindustries.org/install.html">
-  <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Install MI Linux — USB and Live Installer Guide">
-  <meta name="twitter:description" content="Install MI Linux Founder Preview by downloading the ISO, verifying checksums, writing a USB installer, booting live, and using the Calamares installer.">
-  <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MI Linux live-USB guide | Installation not recommended</title>
+<meta name="description" content="Experimental November 5 v3: live evaluation only. Boot-menu Debian-based installer has MI modifications; separate Calamares desktop path is unverified. Neither is recommended.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mi-linux.mannindustries.org/install.html">
+<meta property="og:site_name" content="MI Linux · Mann Industries">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MI Linux live-USB guide | Installation not recommended">
+<meta property="og:description" content="Experimental November 5 v3: live evaluation only. Boot-menu Debian-based installer has MI modifications; separate Calamares desktop path is unverified. Neither is recommended.">
+<meta property="og:url" content="https://mi-linux.mannindustries.org/install.html">
+<meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MI Linux live-USB guide | Installation not recommended">
+<meta name="twitter:description" content="Experimental November 5 v3: live evaluation only. Boot-menu Debian-based installer has MI modifications; separate Calamares desktop path is unverified. Neither is recommended.">
+<meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
 </head>
 <body>
-  <main class="panel" style="margin-top:2rem">
-    <p class="eyebrow">Install</p>
-    <h1>Beginner Install Guide</h1>
-    <p>The MI Linux website is live at <a href="https://mannindustries.org/mi-linux/">mannindustries.org/mi-linux</a>. Downloads are hosted on MannCloud and release notes are published on GitHub.</p>
-    <h2>Create a bootable USB from GitHub</h2>
-    <p>Download the ISO and checksum files, verify the checksum, write the ISO to a USB drive, boot the live desktop, then launch the MI Linux installer.</p>
-    <p><a href="index.html">Back to MI Linux website</a> · <a href="projects.html">Projects</a></p>
-  </main>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="index.html" aria-label="MI Linux home">
+<img src="assets/mannindustries-logo.png" alt="Mann Industries" width="1566" height="436">
+</a>
+<nav aria-label="Primary navigation">
+<a href="index.html">Overview</a>
+<a href="download.html">Download</a>
+<a href="tour.html">Tour</a>
+<a href="install.html" aria-current="page">USB guide</a>
+<a href="known-issues.html">Known issues</a>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-intro">
+<p class="eyebrow">Live-USB guide</p>
+<h1>Try the preview without replacing your system.</h1>
+<p class="lede">This guide is for experimental evaluation, not a recommended installation path.</p>
+</section>
+<section class="panel">
+<aside class="release-notice" aria-label="Experimental release warning">
+<strong>Experimental · live-USB evaluation only</strong>
+<p>Installation is not recommended. The November 5 v3 image has an unresolved GNOME login-to-desktop handoff failure, even after successful authentication. A usable desktop is not guaranteed. <a href="known-issues.html">Read known issues before continuing.</a>
+</p>
+</aside>
+<h2>Before writing a USB</h2>
+<ul class="prose-list">
+<li>Back up important files and use a spare USB drive. Writing an image erases the selected drive.</li>
+<li>Disconnect other removable drives and identify the intended USB carefully. Do not select an internal system disk.</li>
+<li>Use a spare computer or isolated test environment. Do not rely on this image for daily work.</li>
+<li>Hardware compatibility and Secure Boot support are not universally verified.</li>
+</ul>
+<h2 class="subheading">Evaluation steps</h2>
+<ol class="prose-list">
+<li>
+<a class="text-link" href="download.html">Review the download warning and obtain the ISO and checksum.</a>
+</li>
+<li>Verify the complete SHA256 and exact byte size before writing the image.</li>
+<li>Write the image to the spare USB using an image-writing tool you trust. Recheck the destination drive before confirming the destructive write.</li>
+<li>Use your computer's one-time boot menu to select the USB. Choose the live evaluation option rather than an installation option.</li>
+<li>If the session stalls at login or the desktop handoff, stop the evaluation. Do not interpret successful authentication as a working desktop.</li>
+</ol>
+<h2 class="subheading">Why there are no installation steps here</h2>
+<p>The November 5 v3 image includes a boot-menu Debian-based graphical installer with documented MI component modifications. Calamares is also shipped through a separate <strong>Install MI Linux</strong> desktop launcher; that path is present but unverified. Neither path is recommended. See the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">December 11 exact-image audit correction</a>. Installed-system desktop usability has not cleared the release acceptance gate, and a GNOME login-to-desktop handoff failure is known. <strong>Installation is not recommended.</strong>
+</p>
+<p>Do not repartition your everyday computer to work around the session failure. No password workaround or later source fix is represented here as an image repair.</p>
+<div class="link-row">
+<a href="known-issues.html">Known issues</a>
+<a href="release-notes.html">Exact image record</a>
+<a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/CREATE-BOOTABLE-USB.md">Project USB reference</a>
+</div>
+</section>
+</main>
+<footer>
+<img src="assets/mannindustries-logo.png" alt="Mann Industries" width="1566" height="436">
+<p>MI Linux · Mann Industries Linux<br>Your computer. Your choice.</p>
+<div class="footer-links">
+<a href="release-notes.html">Release notes</a>
+<a href="updates.html">Update policy</a>
+<a href="https://github.com/robertlmann02/mi-linux">Source &amp; documentation</a>
+<a href="https://github.com/robertlmann02/mi-linux/issues">Report an issue</a>
+<a id="custom-builds" href="projects.html#pc-builds-hardware">Projects &amp; custom PC builds</a>
+<a href="mailto:Robert.Mann@mannindustries.org?subject=MI%20Linux%20Sponsor%20Spot">Sponsorship inquiries</a>
+<a href="https://buymeacoffee.com/robertlmann02">Support development</a>
+<a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
+</div>
+<p class="small">Founder Preview is experimental, not a production or installation-ready release.</p>
+</footer>
 </body>
 </html>

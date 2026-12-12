@@ -3,4 +3,16 @@ Description=MI Linux quick security scan
 
 [Service]
 Type=oneshot
+UMask=0077
+LogsDirectory=mi-linux-security
+LogsDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+TimeoutStartSec=7h
 ExecStart=/usr/local/sbin/mi-linux-security-scan quick

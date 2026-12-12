@@ -1,3 +1,10 @@
+mi-linux-welcome (0.1.0-8) forky-founder; urgency=medium
+
+  * Route reviewed application selections through Update Manager without elevated shells.
+  * Replace unverified protection claims and handle launch/startup preference errors.
+
+ -- Mann Industries <mi-linux-maintainers@mannindustries.org>  Fri, 11 Dec 2026 20:00:00 -0500
+
 mi-linux-welcome (0.1.0-7) forky-founder; urgency=medium
 
   * Add a startup checkbox for disabling the Welcome popup.

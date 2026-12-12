@@ -1,3 +1,10 @@
+mi-linux-update-manager (0.1.0-6) forky-founder; urgency=medium
+
+  * Use shell-free sequential commands, preserve active package operations, and bound output.
+  * Report partial checks and authentication/lock failures accurately; support catalog installs.
+
+ -- Mann Industries <mi-linux-maintainers@mannindustries.org>  Fri, 11 Dec 2026 20:00:00 -0500
+
 mi-linux-update-manager (0.1.0-5) forky-founder; urgency=medium
 
   * Allow new dependencies during user-requested upgrades, without removals.

@@ -1,0 +1,49 @@
+# Updates and security maintenance
+
+## Distinguish feature cadence from security work
+
+Founder is intended to select a curated Debian Testing/Forky baseline roughly
+six months behind routine feature inputs. Tester is an opt-in development channel;
+quarterly candidate preparation is not a promise of quarterly accepted releases.
+
+**Security vulnerabilities require expedited review outside the feature delay.**
+Maintainers must assess affected versions, upstream patches, dependency/desktop
+impact, signed publication and client installation. A planned exception is not
+proof that backports or a separate emergency update channel exist.
+
+Debian's [security FAQ](https://www.debian.org/security/faq#testing) explains
+Testing's security limitations relative to Stable. Historical snapshots can lack
+current fixes. A configured `forky-security` snapshot URL does not prove a useful
+populated security archive or continuous coverage. Check actual signed metadata
+and package versions. Do not use this preview for sensitive production work.
+
+## What the source does not prove
+
+The repository contains an Update Manager and unattended-upgrade configuration.
+Configuration, signed server metadata, package presence and an installed client
+upgrade are separate gates. No end-to-end automatic security delivery is claimed
+here. The November 5 ISO did not become a fresh security build when published on
+December 5. An ISO replacement, package publication and a source merge are separate events.
+
+## Existing test installations
+
+Back up personal files independently before changes. Review the selected suite,
+trusted key, package transaction and holds. Do not paste arbitrary source lists,
+force dpkg dependencies, use unrestricted full-upgrade, or switch to an unreviewed Debian Testing source
+to work around this preview's desktop failure.
+
+The newer Update Manager source uses `--with-new-pkgs --no-remove upgrade` for
+user-requested updates. An older running manager can require a first pass to
+update itself, closing/reopening it, then another pass for new dependencies.
+This is a transition design, not proof the signed public suite contains every
+required package. See [MI Settings migration](MI-SETTINGS.md),
+[mail-default migration](MAIL-DEFAULT-MIGRATION.md), and
+[wallpaper retirement](WALLPAPER-SYNC-RETIREMENT.md).
+
+## For maintainers
+
+Review [update server](UPDATE-SERVER.md), [quarterly policy](QUARTERLY-ROLLING-RELEASE.md)
+and [release gates](RELEASE-CHECKLIST.md). Retain exact signed indexes, hashes,
+versions, candidate transactions and real disposable-client results. Never
+weaken signature verification or silently add current mirrors to recover missing
+snapshot packages. Publish blocked security coverage plainly under [Security](../SECURITY.md).

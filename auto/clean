@@ -1,5 +1,10 @@
 #!/bin/sh
-set -e
+set -eu
 if [ "${1:-}" != "noauto" ]; then
+  ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+  cd "$ROOT"
+  # Never clean the caller's unrelated current working directory.
   lb clean noauto --purge "$@"
+  # Preserve prior build receipts but require fresh profile configuration.
+  rm -f -- "$ROOT/.build/profile"
 fi

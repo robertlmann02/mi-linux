@@ -42,7 +42,20 @@ SquashFS creation warned about unrecognised system.posix_acl attributes in TPM s
 
 ## Installer presentation
 
-The graphical installer retains stock Debian branding. Older Calamares instructions/screenshots do not describe this preview installer.
+**December 11, 2026 exact-image audit correction:** earlier documentation
+incorrectly implied Calamares was absent or the installer engine wholly stock.
+The boot-menu Debian-based GTK installer includes `base-installer
+1.226+mi20261105.4`, `live-installer 58+mi20261105.4` and `apt-setup-udeb
+1:0.198+mi20261105.4` source-policy derivatives. Debian visual branding can remain,
+but it does not mean an unmodified engine. A separate Calamares `3.4.2-1` /
+settings `14.0.2-1` desktop path is also shipped through **Install MI Linux**;
+that path is present but unverified. **Neither path is recommended.** This is a
+documentation correction, not a historical image change. See [exact-image audit](IMAGE-AUDIT-2026-12-11.md).
+
+The shipped `add-calamares-desktop-icon` helper has a confirmed shell syntax
+error (`sh -n` exit 2 at line 43). Any newer-source fix is separate from the
+unchanged public image; no working-launcher or installation acceptance is inferred.
+
 
 ## Optional installer requests
 

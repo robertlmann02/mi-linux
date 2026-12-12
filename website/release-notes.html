@@ -1,13 +1,104 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=download.html">
-  <title>MI Linux Downloads</title>
-  <link rel="canonical" href="https://mi-linux.mannindustries.org/download.html">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MI Linux release notes | November 5 v3</title>
+<meta name="description" content="Exact release record: MI Linux November 5 v3, built November 5, 2026 and released December 5, 2026. Experimental evaluation only, with unresolved desktop handoff.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mi-linux.mannindustries.org/release-notes.html">
+<meta property="og:site_name" content="MI Linux · Mann Industries">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MI Linux release notes | November 5 v3">
+<meta property="og:description" content="Exact release record: MI Linux November 5 v3, built November 5, 2026 and released December 5, 2026. Experimental evaluation only, with unresolved desktop handoff.">
+<meta property="og:url" content="https://mi-linux.mannindustries.org/release-notes.html">
+<meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MI Linux release notes | November 5 v3">
+<meta name="twitter:description" content="Exact release record: MI Linux November 5 v3, built November 5, 2026 and released December 5, 2026. Experimental evaluation only, with unresolved desktop handoff.">
+<meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
 </head>
 <body>
-  <p><a href="download.html">Continue to MI Linux downloads and checksums.</a></p>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="index.html" aria-label="MI Linux home">
+<img src="assets/mannindustries-logo.png" alt="Mann Industries" width="1566" height="436">
+</a>
+<nav aria-label="Primary navigation">
+<a href="index.html">Overview</a>
+<a href="download.html">Download</a>
+<a href="tour.html">Tour</a>
+<a href="install.html">USB guide</a>
+<a href="known-issues.html">Known issues</a>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-intro">
+<p class="eyebrow">Release record</p>
+<h1>November 5 v3</h1>
+<p class="lede">MI Linux Forky Founder · Founder Preview · amd64 / x86_64</p>
+</section>
+<section class="panel">
+<aside class="release-notice" aria-label="Experimental release warning">
+<strong>Experimental · live-USB evaluation only</strong>
+<p>Installation is not recommended. The November 5 v3 image has an unresolved GNOME login-to-desktop handoff failure, even after successful authentication. A usable desktop is not guaranteed. <a href="known-issues.html">Read known issues before continuing.</a>
+</p>
+</aside>
+<dl class="release-facts">
+<div>
+<dt>Image</dt>
+<dd>November 5 v3 · amd64</dd>
+</div>
+<div>
+<dt>Built</dt>
+<dd>November 5, 2026</dd>
+</div>
+<div>
+<dt>Released</dt>
+<dd>December 5, 2026</dd>
+</div>
+<div>
+<dt>Use</dt>
+<dd>Experimental evaluation</dd>
+</div>
+</dl>
+<h2>Exact image identity</h2>
+<p>Public filename: <code>mi-linux-forky-founder-amd64.iso</code>
+<br>Exact size: <strong>3,011,379,200 bytes</strong>
+</p>
+<pre class="code">SHA256: 1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b</pre>
+<h2 class="subheading">What this release represents</h2>
+<p>A historical Debian Testing / Forky-based GNOME preview with Mann Industries branding. <strong>December 11, 2026 audit correction:</strong> the image contains a boot-menu Debian-based graphical installer with documented MI component modifications and a separate Calamares desktop path present but unverified. Neither path is recommended. This corrects earlier documentation, not the image or its release date. See the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">exact-image audit</a>.</p>
+<h2 class="subheading">Acceptance status</h2>
+<p>The GNOME login-to-desktop handoff remains unresolved even where PAM authentication succeeds. This release is offered for experimental live-USB evaluation only. Neither a reliable live desktop nor a usable installed desktop should be assumed.</p>
+<p>Application, hardware, graphics, gaming, and Secure Boot acceptance must be assessed separately. A published download or checksum is not a claim that those tests passed.</p>
+<h2 class="subheading">Source and image are separate</h2>
+<p>Website or source-recipe corrections made after this build are not included in this ISO. A future image needs its own identity, checksum, and acceptance evidence before any repair can be claimed.</p>
+<p>The public repository provides source and build-recipe material for review. A repository link alone is not a claim of byte-for-byte reproducibility or complete corresponding-source coverage for this exact binary.</p>
+<div class="link-row">
+<a href="download.html">Download details</a>
+<a href="known-issues.html">Known issues</a>
+<a href="updates.html">Update policy</a>
+<a href="https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview">GitHub release record</a>
+</div>
+</section>
+</main>
+<footer>
+<img src="assets/mannindustries-logo.png" alt="Mann Industries" width="1566" height="436">
+<p>MI Linux · Mann Industries Linux<br>Your computer. Your choice.</p>
+<div class="footer-links">
+<a href="release-notes.html">Release notes</a>
+<a href="updates.html">Update policy</a>
+<a href="https://github.com/robertlmann02/mi-linux">Source &amp; documentation</a>
+<a href="https://github.com/robertlmann02/mi-linux/issues">Report an issue</a>
+<a id="custom-builds" href="projects.html#pc-builds-hardware">Projects &amp; custom PC builds</a>
+<a href="mailto:Robert.Mann@mannindustries.org?subject=MI%20Linux%20Sponsor%20Spot">Sponsorship inquiries</a>
+<a href="https://buymeacoffee.com/robertlmann02">Support development</a>
+<a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
+</div>
+<p class="small">Founder Preview is experimental, not a production or installation-ready release.</p>
+</footer>
 </body>
 </html>

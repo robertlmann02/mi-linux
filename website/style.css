@@ -230,6 +230,58 @@ footer img { width: min(360px, 72vw); display: block; margin: 0 auto 1rem; }
   .hero-card { min-height: 420px; }
 }
 
+/* Shared release pages: keep the existing navy / blue / orange identity. */
+:root { --faint: #a8b8d0; }
+.skip-link { position: absolute; left: 1rem; top: -8rem; z-index: 100; padding: .8rem 1rem; background: #eaf2ff; color: #050813; border-radius: .5rem; font-weight: 800; }
+.skip-link:focus { top: 1rem; }
+a:focus-visible { outline: 3px solid #ffb14f; outline-offset: 5px; }
+.brand { flex-shrink: 0; }
+.brand img { width: min(275px, 62vw); height: auto; padding: .4rem .6rem; background: #edf2fa; border-radius: 8px; }
+nav a { padding: .55rem .15rem; }
+nav a[aria-current="page"] { color: #eaf2ff; text-decoration: underline; text-underline-offset: .4rem; }
+.hero { min-height: auto; padding-top: clamp(2.5rem, 5vw, 5rem); padding-bottom: clamp(2.5rem, 5vw, 5rem); }
+.hero h1 { font-size: clamp(3rem, 5.7vw, 6rem); letter-spacing: -.055em; }
+.hero h2 { font-size: clamp(2rem, 3.5vw, 3.4rem); }
+.hero-card { min-height: auto; }
+.hero-card p { color: var(--muted); }
+.hero-logo { height: auto; padding: .75rem; border-radius: 10px; background: #edf2fa; }
+.tagline { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 700; margin-bottom: 0; }
+.release-notice { margin: 1.5rem 0; padding: 1.15rem 1.25rem; border: 1px solid #e9a64e; border-left: 5px solid #ffb14f; border-radius: 12px; background: #211b15; color: #ffdfa3; }
+.release-notice strong { display: block; font-size: 1.05rem; }
+.release-notice p, .panel .release-notice p { color: #f4dfbf; font-size: 1rem; margin: .5rem 0 0; }
+.release-notice a { text-decoration: underline; text-underline-offset: .2rem; font-weight: 700; }
+.page-intro { max-width: 1100px; padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 5vw, 5rem) 1rem; }
+.page-intro h1 { font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -.055em; overflow-wrap: break-word; }
+.page-intro + .panel { margin-top: 1rem; }
+.panel h2 { font-size: clamp(1.85rem, 3.5vw, 3.2rem); }
+.subheading { margin-top: 2.4rem; }
+.prose-list { color: var(--muted); padding-left: 1.4rem; max-width: 85ch; }
+.prose-list li { padding: .4rem 0; }
+.text-link { color: #ffbf70; text-decoration: underline; text-underline-offset: .2rem; font-weight: 700; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1.5rem; max-width: 1000px; margin: 1.5rem auto; }
+.footer-links a { text-decoration: underline; text-underline-offset: .2rem; padding: .5rem 0; }
+footer img { width: min(320px, 80vw); height: auto; background: #edf2fa; padding: .6rem; border-radius: 8px; }
+.tour-shot figcaption strong { color: var(--text); }
+.tour-shot img { object-fit: contain; }
+code, pre { overflow-wrap: anywhere; }
+section[id] { scroll-margin-top: 8rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 680px) {
+  .site-header { flex-direction: column; gap: .75rem; padding: 1rem; }
+  nav { display: flex; justify-content: flex-start; gap: .2rem 1rem; width: 100%; }
+  nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  .hero { padding-top: 2rem; gap: 2rem; }
+  .hero h1 { font-size: clamp(2.7rem, 11.5vw, 4rem); }
+  .hero-card { min-height: auto; padding: 1.25rem; }
+  .panel, .features, .install, .source-band { padding: 1.4rem; }
+  .hero-actions { align-items: stretch; }
+  .hero-actions .button { width: 100%; }
+  .release-notice { padding: 1rem; }
+  .release-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .release-facts div { padding: .8rem; }
+  dd { font-size: .92rem; }
+  .tour-grid.two { grid-template-columns: 1fr; }
+}
 .tour-hero { min-height: 680px; }
 .tour-shot {
   margin: 0;
@@ -243,7 +295,7 @@ footer img { width: min(360px, 72vw); display: block; margin: 0 auto 1rem; }
   width: 100%;
   display: block;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
+  object-fit: contain;
   background: #020610;
 }
 .tour-shot figcaption {
@@ -256,6 +308,7 @@ footer img { width: min(360px, 72vw); display: block; margin: 0 auto 1rem; }
 .tour-section { align-items: start; }
 .tour-grid.two {
   display: grid;
+  align-items: start;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }

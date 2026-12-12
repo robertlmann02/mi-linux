@@ -1,5 +1,14 @@
 # MI Settings: initial integration
 
+**Source/integration reference, not historical ISO GUI acceptance.** Versioned
+steps below describe the initial 0.1.0-17 integration. Newer default-settings
+0.1.0-20 retires wallpaper sync and preserves either installed mail client; see
+[retirement](WALLPAPER-SYNC-RETIREMENT.md). Do not treat these initial version
+numbers as a current public repository inventory. The downloadable image's boot-menu Debian-based graphical installer includes
+MI component modifications; a separate Calamares desktop path is also present
+but unverified. Neither is recommended. See [exact-image audit](IMAGE-AUDIT-2026-12-11.md)
+and separate [known issues](KNOWN-ISSUES.md).
+
 This source integration targets the next ISO build and existing-system package
 update. It is not a claim that either artifact has already been published.
 
@@ -84,9 +93,10 @@ All three packages emit their `.deb` into `packages/`. The app's original nested
 output override was removed because it broke dpkg-genbuildinfo's standard parent
 artifact lookup. The local build helper still supports the prior nested layout:
 it clears stale distro artifacts in both layouts and stages both into
-`config/packages.chroot/`. That helper also
-has a pre-existing ONLYOFFICE download path when its cached archive is absent;
-use the direct package commands for offline/no-download verification.
+`config/packages.chroot/`. The current helper instead requires a separately staged ONLYOFFICE Debian
+archive and its reviewed `MI_LINUX_ONLYOFFICE_SHA256` before clearing old artifacts;
+it does not implicitly download/repack a moving vendor payload. Use direct
+package commands for narrowly scoped offline verification.
 
 The publisher collects only `mi-linux-*` and `mi-desktop-settings` artifacts from
 parent/one-level nested layouts, validates package identity and architecture,
@@ -94,9 +104,9 @@ adds them without deleting existing founder/tester pool contents, and rejects
 same-filename byte changes. Missing tester input preserves its existing packages.
 Publish only fresh intended artifacts: unchanged versions must not be rebuilt and
 substituted for public files with different bytes. Set repository/signing/source
-locations explicitly for the actual release host. The publisher still performs
-privileged metadata/signing work and retains its existing key-creation fallback;
-review the existing archive key and fingerprint before any real publication.
+locations explicitly for the actual release host. The current publisher still performs privileged metadata/signing work, but now
+requires the existing primary signing-key fingerprint before public writes and
+does not generate replacement trust. Review that established key before publication.
 This integration does not run the publisher.
 
 Regression tests cover source integration, preserved locks, updater command

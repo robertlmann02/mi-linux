@@ -74,19 +74,19 @@ class ObservationTests(unittest.TestCase):
         self.assertFalse(result['available'])
 
     def test_timeout_is_explicit(self):
-        with patch.object(core.shutil, 'which', return_value='/bin/tool'), patch.object(core.subprocess, 'run', side_effect=subprocess.TimeoutExpired('tool', 4)):
+        with patch.object(core.shutil, 'which', return_value='/bin/tool'), patch.object(core, '_run_bounded', side_effect=subprocess.TimeoutExpired('tool', 4)):
             result = core.command(['tool'])
         self.assertFalse(result['ok'])
         self.assertIn('timed out', result['error'])
 
     def test_nonzero_preserves_stderr(self):
         completed = subprocess.CompletedProcess(['tool'], 1, '', 'failure')
-        with patch.object(core.shutil, 'which', return_value='/bin/tool'), patch.object(core.subprocess, 'run', return_value=completed) as run:
+        with patch.object(core.shutil, 'which', return_value='/bin/tool'), patch.object(core, '_run_bounded', return_value=(completed, False)) as run:
             result = core.command(['tool'])
         self.assertFalse(result['ok'])
         self.assertEqual(result['stderr'], 'failure')
-        self.assertNotIn('shell', run.call_args.kwargs)
-        self.assertEqual(run.call_args.kwargs['timeout'], 4)
+        run.assert_called_once_with(['/bin/tool'], 4)
+        self.assertFalse(result['truncated'])
 
     def test_missing_file_is_not_invented(self):
         result = core.read_text('/nonexistent-mi-settings-test-path')

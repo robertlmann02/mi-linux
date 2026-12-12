@@ -14,9 +14,11 @@ Depends: ${misc:Depends},
  gir1.2-gtk-4.0,
  apt,
  sudo,
+ polkitd,
+ pkexec,
  gnome-software,
  timeshift
 Description: MI Linux graphical update manager
  GTK/GNOME update manager for MI Linux. It checks for available updates,
- recommends a Timeshift snapshot, installs approved updates with safe apt lock
- handling, and explains results in plain language for new Linux users.
+ recommends a Timeshift snapshot, applies user-requested package updates while
+ preserving APT locks, and explains results in plain language for new Linux users.

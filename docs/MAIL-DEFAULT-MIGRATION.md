@@ -1,6 +1,6 @@
 # Evolution mail default
 
-The current build recipe and `mi-linux-default-settings` 0.1.0-18 use Evolution instead of Geary. Evolution is a package dependency, the pinned mail launcher is `org.gnome.Evolution.desktop`, and system defaults associate both `mailto:` links and EML (`message/rfc822`) files with Evolution.
+The Evolution-default source change at `mi-linux-default-settings` 0.1.0-18 selected Evolution instead of Geary. Newer 0.1.0-20 retirement packaging accepts either already-installed Evolution or Geary to preserve existing installations; the fresh recipe still selects Evolution. Evolution is a package dependency, the pinned mail launcher is `org.gnome.Evolution.desktop`, and system defaults associate both `mailto:` links and EML (`message/rfc822`) files with Evolution.
 
 An existing user's explicit MIME choices take precedence over system defaults. Switching an existing desktop requires updating that user's mail associations and replacing only the Geary taskbar entry, preserving every other pin and all desktop policy locks.
 
@@ -8,7 +8,7 @@ Removing Geary must not purge or delete personal mail, accounts, or settings. Ma
 
 ## Existing installations
 
-Upgrade the default-settings package together with its Evolution dependency. The updater must support adding dependencies; older updater versions may require the documented two-pass update. Do not remove the default-settings package just to satisfy its old Geary dependency. Preview the transaction and reject unintended desktop/core removals. Avoid unrelated system-wide autoremove operations.
+For the historical Evolution migration, upgrade default-settings with its compatible Evolution dependency; the later retirement migration does not require adding the other mail client. The updater must support adding dependencies; older updater versions may require the documented two-pass update. Do not remove the default-settings package just to satisfy its old Geary dependency. Preview the transaction and reject unintended desktop/core removals. Avoid unrelated system-wide autoremove operations.
 
 ## ISO release boundary
 

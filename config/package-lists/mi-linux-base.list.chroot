@@ -63,9 +63,10 @@ system-config-printer
 sane-airscan
 ipp-usb
 
-# Installer and recovery
-calamares
-calamares-settings-debian
+# Recovery. Legacy Calamares inputs are preserved outside active live-build
+# directories in config/profiles/legacy-calamares/ for separate future review.
+# Both supported profiles omit a live-desktop installer; installer profile uses
+# only the stock independent Debian live-copy boot-menu installer.
 libxcb-cursor0
 qml6-module-qtqml
 qml6-module-qtqml-models

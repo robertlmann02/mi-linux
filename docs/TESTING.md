@@ -1,0 +1,44 @@
+# Testing and what a pass means
+
+Tests must identify the exact source revision or image SHA256, scope, environment,
+command and result. Use disposable fixtures/VM disks, not another person's desktop.
+
+## Source regression checks
+
+From the repository root with declared test dependencies available:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+Targeted examples:
+
+```sh
+python3 -m unittest discover -s tests -p 'test_mi*.py' -v
+python3 -m unittest discover -s tests -p 'test_wallpaper_sync_retirement.py' -v
+```
+
+These check source/model/package behavior. A mock, parsed file, widget-construction
+smoke test or dependency simulation is not GUI interaction, real package delivery,
+ISO boot or installation acceptance. Missing GTK/display dependencies should be
+reported as skips/blockers, not invented passes.
+
+## Image and installation checks
+
+Record independently: static image discovery; BIOS and UEFI live boot;
+responsive actual desktop; app interaction; installer completion including late
+finish hooks; installed-user safety; media-detached installed boot; desktop
+login/handoff; update-source/trust preservation; and hardware/Secure Boot results.
+Tie every result to the final bytes. Rebuilding invalidates earlier image acceptance.
+
+For the public November 5 v3 image, installed UEFI boot/account audit passed
+separately but the installed desktop froze after PAM authentication. This is not
+a password-failure diagnosis. Secure Boot and complete late cleanup evidence remain
+unverified. [Known issues](KNOWN-ISSUES.md) retain the full distinction.
+
+## Before publication
+
+Use [release checklist](RELEASE-CHECKLIST.md) and [release process](RELEASE-PROCESS.md).
+Report failed, incomplete and unverified items individually. A build exit code,
+checksum or completed plan does not authorize publication. A narrower experimental
+live-evaluation scope does not imply installation acceptance.

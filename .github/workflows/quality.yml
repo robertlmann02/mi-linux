@@ -1,0 +1,64 @@
+name: Source quality
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: source-quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # Official signed release commits verified through GitHub's API.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install isolated static-analysis tools
+        run: |
+          python -m venv "$RUNNER_TEMP/quality-tools"
+          "$RUNNER_TEMP/quality-tools/bin/python" -m pip install ruff==0.17.7 bandit==1.9.4 shellcheck-py==0.11.0.1 detect-secrets==1.5.0
+          echo "$RUNNER_TEMP/quality-tools/bin" >> "$GITHUB_PATH"
+      - name: Read-only source, local links, metadata and static-analysis gates
+        run: python scripts/quality_check.py --lint --json "$RUNNER_TEMP/quality-report.json"
+      - name: Offline regression suite
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -m unittest discover -s tests -v
+      # Hosted disposable runner only; never install dependencies on a user's PC.
+      - name: Install system Gio test bindings
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y python3-gi gir1.2-glib-2.0 libglib2.0-bin
+      - name: Exercise real system Gio backend
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: /usr/bin/python3 -m unittest discover -s tests -p test_mi_settings_gio.py -v
+      # No ISO builds, package publication, signing, release uploads or secrets.
+  debian-packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install package-build tools on disposable runner
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y build-essential debhelper fakeroot python3 python3-gi gir1.2-glib-2.0 libglib2.0-bin
+      - name: Build every first-party Debian package without vendor downloads
+        shell: bash
+        run: |
+          status=0
+          for package in packages/*; do
+            test -f "$package/debian/control" || continue
+            if (cd "$package" && dpkg-buildpackage -us -uc -b); then
+              echo "Package build passed: $package"
+            else
+              echo "::error::Package build failed: $package"
+              status=1
+            fi
+          done
+          exit "$status"

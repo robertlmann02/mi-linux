@@ -14,3 +14,4 @@ chroot/
 *.buildinfo
 out/
 selfhost-site/
+.gstack/

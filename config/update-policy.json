@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "feature_channel": {
+    "suite": "forky-founder",
+    "delay_calendar_months": 6,
+    "cadence": "quarterly",
+    "snapshot_expiry_exception": "source-stanza-only"
+  },
+  "security_channel": {
+    "delay_calendar_months": 0,
+    "cadence": "expedited-after-review",
+    "requires": ["authenticated provenance", "compatibility review", "signed promotion", "candidate verification"],
+    "status": "not-implemented",
+    "warning": "Historical debian-security snapshots do not provide ongoing security updates. Do not claim security coverage from the feature snapshot or unattended-upgrades alone."
+  },
+  "publication": {
+    "requires_existing_pinned_signing_key": true,
+    "insecure_apt_allowed": false,
+    "automatic_key_generation": false
+  }
+}

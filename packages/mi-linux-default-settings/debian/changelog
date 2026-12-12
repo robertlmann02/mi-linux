@@ -1,3 +1,12 @@
+mi-linux-default-settings (0.1.0-21) forky-founder; urgency=high
+
+  * Scope historical APT expiry exceptions to the reviewed snapshot sources.
+  * Migrate only the exact old factory global-expiry override; preserve custom
+    policy and all wallpaper-sync retirement, desktop, account and mail behavior.
+  * Source revision only; the historical staged 0.1.0-20 binary is not replaced.
+
+ -- Mann Industries <mi-linux-maintainers@mannindustries.org>  Fri, 11 Dec 2026 20:21:29 -0500
+
 mi-linux-default-settings (0.1.0-20) forky-founder; urgency=high
 
   * Remove wallpaper-sync services, watchers, timers, helpers and privilege grant.

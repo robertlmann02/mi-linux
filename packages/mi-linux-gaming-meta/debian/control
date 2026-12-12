@@ -22,8 +22,9 @@ Recommends:
  wine,
  winetricks,
  bottles
-Description: MI Linux gaming readiness meta package
- Installs the lightweight default gaming-readiness stack for MI Linux and
+Description: MI Linux graphics and gaming support components
+ Selects Mesa Vulkan, GameMode, MangoHud and controller support packages, and
  recommends heavier optional gaming, Windows-app, and Android-app tools for
  discovery through APT/GNOME Software/Welcome instead of forcing them onto
- every base install.
+ every base install. Package selection is not a hardware or game compatibility
+ guarantee.
