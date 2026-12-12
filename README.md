@@ -8,10 +8,11 @@
 
 *A familiar desktop. A modern Linux foundation.*
 
-**Founder Preview:** the maintainer reports successful bare-metal installation and
-use, and an installed physical reference system has been independently inspected.
-A separate tested VM configuration encountered a desktop handoff freeze; that is
-not evidence that physical installations are broken. [Physical and VM results](docs/BARE-METAL-VALIDATION.md).
+**Founder Preview:** the maintainer has successfully installed MI Linux on
+physical hardware and uses it daily. The installed physical reference system has
+also been independently inspected. A separate tested VM configuration encountered
+a desktop handoff freeze; that is not evidence that physical installations are broken.
+[Physical and VM results](docs/BARE-METAL-VALIDATION.md).
 
 [Website](https://mi-linux.mannindustries.org/) · [Download & verify](https://mi-linux.mannindustries.org/download.html) · [Releases](https://github.com/robertlmann02/mi-linux/releases) · [Known issues](docs/KNOWN-ISSUES.md) · [Getting started](docs/GETTING-STARTED.md) · [Feedback](https://github.com/robertlmann02/mi-linux/issues) · [Contribute](CONTRIBUTING.md) · [Support development](https://buymeacoffee.com/robertlmann02)
 
@@ -61,7 +62,7 @@ or a claim that every listed game ships in the ISO.
 | Track | What it means |
 |---|---|
 | Download | **Founder Preview 2026-11-05 v3**, built **November 5, 2026**, released **December 5, 2026**. Image bytes unchanged by newer documentation. |
-| Physical reference | Maintainer-reported successful installation and use; an installed NVMe-based MI Linux GNOME/Wayland session independently inspected. Exact original installation-media provenance was not recovered. |
+| Physical reference | Successfully installed on physical hardware and used daily by the maintainer; an installed NVMe-based MI Linux GNOME/Wayland session independently inspected. Exact original installation-media provenance was not recovered. |
 | VM issue | Installed UEFI boot and account audit passed separately; desktop handoff **failed in the tested VM configuration** after PAM authentication. |
 | Coverage limits | Secure Boot, broad hardware compatibility, per-application installed-session acceptance, and complete late installer cleanup evidence remain separate checks. |
 | Current source | Recipe/package work can be newer than the ISO. Wallpaper synchronization is retired in the newer source; that does **not** alter the historical image. |
