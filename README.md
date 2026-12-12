@@ -1,254 +1,302 @@
-<p align="center"><img src=".github/assets/mannindustries-logo.png" alt="Mann Industries logo" width="320"></p>
+<p align="center">
+  <img src=".github/assets/mannindustries-logo.png" alt="Mann Industries logo" width="320">
+</p>
 
 # MI Linux
 
-**Mann Industries Linux** · Maintained by **Mann Industries**
+**Mann Industries Linux**
 
 **Your computer. Your choice.**
 
 *A familiar desktop. A modern Linux foundation.*
 
-**Founder Preview:** the maintainer has successfully installed MI Linux on
-physical hardware and uses it daily. The installed physical reference system has
-also been independently inspected. A separate tested VM configuration encountered
-a desktop handoff freeze; that is not evidence that physical installations are broken.
-[Physical and VM results](docs/BARE-METAL-VALIDATION.md).
+MI Linux is an independently developed desktop operating system that brings together the freedom of Linux, the familiarity of a traditional desktop, and the flexibility of modern computing.
 
-[Website](https://mi-linux.mannindustries.org/) · [Download & verify](https://mi-linux.mannindustries.org/download.html) · [Releases](https://github.com/robertlmann02/mi-linux/releases) · [Known issues](docs/KNOWN-ISSUES.md) · [Getting started](docs/GETTING-STARTED.md) · [Feedback](https://github.com/robertlmann02/mi-linux/issues) · [Contribute](CONTRIBUTING.md) · [Support development](https://buymeacoffee.com/robertlmann02)
-
-## 1. Overview
-
-MI Linux is a desktop operating system project built around Debian Testing/Forky
-and GNOME. Its aim is a familiar menu and bottom taskbar, everyday applications,
-clear update choices, and public documentation of what works and what does not.
-It is intended for people exploring Linux, including those moving from Windows
-or macOS. Founder Preview is available to try and install, with documented
-physical-system observations and remaining hardware and VM testing limits.
-
-An **ISO** is the downloadable system image. A **live USB** lets you try that image
-without installing it to your computer's internal drive. Writing the USB still
-erases the USB drive, so choose it carefully.
-
-## 2. Why MI Linux?
-
-The project aims to make a Linux desktop approachable without hiding its foundations:
-
-- A familiar starting point: a menu, taskbar, and selected everyday apps.
-- User choice: optional software rather than a required online service account.
-- A curated update model rather than an unreviewed move to every new Testing package.
-- Open build recipes, candid release notes, and feedback that helps set priorities.
-
-These are product goals, not evidence that this preview has passed stability,
-security, installation, or hardware certification.
-
-## 3. Screenshots
-
-![Installed MI Linux GNOME Wayland desktop on physical reference hardware, captured December 12, 2026](docs/assets/installed-desktop-2026-12.png)
-
-**A real installed MI Linux desktop, captured December 12, 2026.** The screenshot
-shows the reference system's existing wallpaper, branding, taskbar and desktop icons;
-no generated interface or replacement artwork was added. It is an existing physical
-installation, not a screenshot of a newly rebuilt ISO. [Capture provenance](docs/SCREENSHOTS.md).
-
-[Watch the real desktop demo — MP4, 2 minutes](docs/assets/installed-desktop-demo-2026-12.mp4).
-The recording shows desktop navigation and application windows on that
-physical installation, including Settings, Files, Evolution, Welcome and MI Settings.
-Local account, network/device details and personal usage statistics are masked
-for privacy. Additional user-installed apps are visible; this is not a benchmark
-or a claim that every listed game ships in the ISO.
-
-## 4. Current status
-
-| Track | What it means |
-|---|---|
-| Download | **Founder Preview 2026-11-05 v3**, built **November 5, 2026**, released **December 5, 2026**. Image bytes unchanged by newer documentation. |
-| Physical reference | Successfully installed on physical hardware and used daily by the maintainer; an installed NVMe-based MI Linux GNOME/Wayland session independently inspected. Exact original installation-media provenance was not recovered. |
-| VM issue | Installed UEFI boot and account audit passed separately; desktop handoff **failed in the tested VM configuration** after PAM authentication. |
-| Coverage limits | Secure Boot, broad hardware compatibility, per-application installed-session acceptance, and complete late installer cleanup evidence remain separate checks. |
-| Current source | Recipe/package work can be newer than the ISO. Wallpaper synchronization is retired in the newer source; that does **not** alter the historical image. |
-| Further validation | Repeatable installer-path checks, tested update delivery, broader hardware coverage, and accepted replacement media remain release gates. |
-
-The public ISO has **two installer paths**: a boot-menu Debian-based graphical
-installer with documented MI component modifications, and a separate Calamares
-desktop path. The physical reference inspection did not replay either installer
-or establish its original installer-path provenance. The
-[December 11 exact-image audit](docs/IMAGE-AUDIT-2026-12-11.md) corrects earlier
-claims that Calamares was absent or the engine wholly stock. [Release notes](docs/RELEASE-NOTES-2026-11-05-v3.md)
-retain the detailed passed, failed, and incomplete checks.
-
-## 5. Features and Desktop Experience
-
-MI Linux brings together the flexibility of Linux, the familiarity of a traditional desktop, and the convenience of modern applications. Designed around simplicity, productivity, personalization, and user choice, MI Linux aims to deliver an enjoyable computing experience for beginners, enthusiasts, professionals, and gamers alike.
-
-### A Familiar and Intuitive Desktop
-
-Built around GNOME, MI Linux combines a modern desktop environment with a familiar application menu, bottom taskbar, and customizable workspace.
-
-Whether you are discovering Linux for the first time or transitioning from Windows or macOS, MI Linux is designed to help you feel comfortable from the start.
-
-### Everyday Productivity
-
-MI Linux's software selection is designed to support everyday computing, with applications and tools for work, education, communication, and entertainment.
-
-- Firefox ESR — Reliable web browsing with extended support.
-- ONLYOFFICE — Create and edit documents, spreadsheets, and presentations.
-- Evolution — Manage email, calendars, contacts, and tasks.
-- GNOME Software and Flatpak — Discover and install additional applications.
-- Multimedia Tools — Enjoy music, videos, and other digital content with VLC and Rhythmbox.
-
-### MI Settings (In Development)
-
-MI Settings provides a centralized interface for viewing system information and managing supported desktop preferences through a consistent MI Linux experience. The Founder Preview includes an early version, with interface and usability improvements continuing in the current source.
-
-Designed to complement GNOME Settings, it brings together system information, personalization, and supported configuration options in an approachable interface.
-
-Some categories currently provide information-only views, with expanded configuration capabilities and centralized desktop management planned for future releases. Explore the [MI Settings capabilities and controls](docs/MI-SETTINGS.md) and the proposed [desktop-policy architecture](docs/ARCHITECTURE.md).
-
-### MI Update Manager
-
-MI Update Manager is designed to make system and software maintenance straightforward and accessible.
-
-The MI Linux [curated update strategy](docs/UPDATES.md) aims to balance access to modern software with compatibility and reliability, while prioritizing timely security remediation.
-
-Development focuses on providing users with greater visibility and control over their system updates.
-
-### MI Welcome
-
-MI Welcome is designed to help users get started, discover useful applications, explore desktop features, access documentation, and become familiar with the MI Linux experience.
-
-Our goal is to make the transition to Linux as straightforward and enjoyable as possible. The [Getting Started guide](docs/GETTING-STARTED.md) introduces the desktop and everyday workflows.
-
-### Designed with Gaming in Mind
-
-MI Linux is being developed with modern Linux gaming in mind. Its software selection includes:
-
-- Mesa graphics drivers
-- Vulkan graphics components
-- GameMode
-- MangoHud
-
-Optional Steam and Proton setup and continued integration for modern graphics and gaming hardware are part of the project's gaming direction. The project aims to provide a flexible gaming foundation, with optional gaming platforms and continued improvements to hardware and software compatibility. See the [gaming guide](docs/GAMING.md) for setup scope and compatibility details.
-
-### Android Application Integration (Planned)
-
-MI Linux aims to extend the traditional desktop experience through Android application integration using Waydroid.
-
-This initiative is intended to give users greater flexibility in how they access their favorite applications, bringing Linux and Android experiences closer together as integration and compatibility testing progress. Follow the [Waydroid integration plan](docs/WAYDROID.md) for its current development scope.
-
-### Personalization and User Choice
-
-Your computer should reflect your preferences.
-
-MI Linux embraces personalization through supported desktop layout options, visual themes, wallpapers, application choices, and system preferences.
-
-- A distinctive MI Linux visual identity.
-- Custom desktop and boot artwork.
-- Desktop personalization tools.
-- Debian packages and Flatpak application support.
-- No required online account for the desktop.
-- No mandatory Snap ecosystem.
-
-MI Linux is designed to give users the freedom to choose how their computer looks, feels, and works.
-
-### Privacy-Conscious Design
-
-MI Linux follows a design philosophy centered on transparency, user control, and respect for personal information.
-The project does not operate its own desktop usage-tracking service and encourages informed choices when using third-party applications and online services. The [privacy policy](PRIVACY.md) explains these choices in more detail.
-
-Security, privacy, and responsible software maintenance remain important priorities throughout development.
-
-### Built on a Modern Linux Foundation
-
-Based on Debian Testing/Forky, MI Linux brings together modern Linux technologies, established open-source software, and independently developed desktop enhancements.
-
-Development focuses on delivering a cohesive desktop experience while maintaining transparency about software compatibility, system updates, and release quality.
-
-### Open Development and Community
-
-MI Linux is developed openly by Mann Industries, with a commitment to transparency, continuous improvement, and community participation.
-
-We welcome feedback, ideas, bug reports, and contributions from users of all experience levels. The [community guide](docs/COMMUNITY.md) and [contribution guide](CONTRIBUTING.md) explain how to take part.
-
-Whether you are a longtime Linux enthusiast or someone exploring Linux for the first time, your experience can help shape the future of MI Linux.
-
-### Continuing Innovation
-
-MI Linux is an actively developed operating system. New capabilities, desktop enhancements, and system management tools are introduced as development and validation progress.
-
-The Founder Preview provides an early opportunity to explore the MI Linux experience and participate in shaping its future.
-
-Feature availability varies by release. New capabilities become available following integration and testing. Please refer to the [release notes](docs/RELEASE-NOTES-2026-11-05-v3.md) and [project documentation](docs/README.md) for current availability, compatibility, and development progress.
+[Official Website](https://mi-linux.mannindustries.org/) · [Download](https://mi-linux.mannindustries.org/download.html) · [Releases](https://github.com/robertlmann02/mi-linux/releases) · [Getting Started](docs/GETTING-STARTED.md) · [Support Development](https://buymeacoffee.com/robertlmann02)
 
 ---
 
-Your computer. Your choice. Your MI Linux experience.
+## 1. Overview
 
-Explore. Experience. Make it yours.
+MI Linux (Mann Industries Linux) is a Debian-based desktop operating system designed to make Linux more approachable, enjoyable, and accessible.
 
-## 6. Requirements
+Built on Debian Testing/Forky and the GNOME desktop environment, MI Linux combines established open-source technologies with independently developed applications, desktop enhancements, and a distinctive visual identity.
 
-- **Architecture:** 64-bit x86 PCs (`amd64` / `x86_64`). This is not an ARM or Apple Silicon image.
-- **Evaluation guidance:** 8 GB RAM, with 16 GB preferred; a disposable USB of 16 GB or larger.
-- **Installation planning:** 128 GB internal storage, with 500 GB preferred; back up important data and confirm the target drive before installing.
-- **Firmware and devices:** compatibility must be tested on your own spare/test hardware. Secure Boot remains unverified.
+Whether you are exploring Linux for the first time, transitioning from Windows or macOS, or looking for a more customizable computing experience, MI Linux is being developed with you in mind.
 
-These are project targets, not measured minimums or a certified hardware list.
-Read [requirements](docs/REQUIREMENTS.md) and [hardware reporting](docs/HARDWARE.md).
+Developed and maintained by Mann Industries, the project is guided by a commitment to user choice, thoughtful innovation, and open development.
 
-## 7. Download and verification
+## 2. Why MI Linux?
 
-Try the live session before installation to check your hardware. Back up important
-data, verify the image, and read the [installation guidance](docs/INSTALL.md) and
-[VM-specific known issue](docs/KNOWN-ISSUES.md).
+We believe that an operating system should work for you, allowing you to focus on what matters rather than adapting your workflow to unnecessary restrictions.
 
-Use the [download page](https://mi-linux.mannindustries.org/download.html) or the
-[existing prerelease](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105).
-The [Mann Industries website alias](https://mannindustries.org/mi-linux/) is also available.
+MI Linux is built around five core principles:
 
-| Identity | Expected value |
-|---|---|
-| Image | `mi-linux-forky-founder-amd64.iso` |
-| Exact size | **3,011,379,200 bytes** |
-| SHA256 | `1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b` |
+- Familiarity: An approachable computing environment that helps users feel comfortable from the start.
+- Freedom: Greater flexibility in choosing applications, services, and how you use your computer.
+- Simplicity: An emphasis on intuitive interfaces and straightforward everyday computing.
+- Innovation: Continued development of modern desktop technologies and useful system enhancements.
+- Transparency: Open development, accessible documentation, and honest communication about the project's progress.
 
-[Verification instructions](docs/VERIFY-DOWNLOAD.md) cover Windows, macOS, Linux,
-and signatures when supplied. A checksum match checks the file's bytes; it does
-not prove desktop stability, installation readiness, or the absence of vulnerabilities.
-The December publication was not a fresh security rebuild.
+Our goal is to create an operating system that feels personal, capable, and enjoyable to use.
 
-## 8. Getting started
+## 3. Experience the MI Linux Desktop
 
-1. Read the [known issues](docs/KNOWN-ISSUES.md).
-2. Download and [verify the image](docs/VERIFY-DOWNLOAD.md).
-3. [Create a bootable USB](docs/CREATE-BOOTABLE-USB.md), checking the target before erasing it.
-4. Try the **live session** to check your display, keyboard, network and other devices.
-5. For installation, follow the [installation guide](docs/INSTALL.md), with a backup and a carefully identified destination drive.
-6. [Share a redacted report](docs/COMMUNITY.md), distinguishing physical hardware from a VM.
+![MI Linux desktop running on physical hardware](docs/assets/installed-desktop-2026-12.png)
 
-Start with the [beginner guide](docs/GETTING-STARTED.md) and
-[physical-system evidence](docs/BARE-METAL-VALIDATION.md).
+MI Linux running on physical reference hardware, captured December 12, 2026.
 
-## 9. Gaming and hardware
+The MI Linux desktop features a distinctive visual identity, a familiar bottom taskbar, an accessible application menu, and an organized workspace designed for everyday use.
 
-The recipe includes graphics/gaming support components such as Mesa Vulkan,
-GameMode, MangoHud, and controller rules. Steam and other game launchers are optional
-directions, not a guarantee that a game works. Windows-game compatibility,
-anti-cheat, proprietary drivers, and Waydroid need separate validation.
-No FPS, universal GPU support, or gaming-ready claim is made.
-See [gaming](docs/GAMING.md) and [hardware](docs/HARDWARE.md).
+### Desktop Demonstration
 
-## 10. Privacy and security
+[Watch MI Linux in action — Desktop Demonstration](docs/assets/installed-desktop-demo-2026-12.mp4)
 
-MI Linux's policy is user-initiated feedback and no MI Linux usage-tracking
-service. That is not a claim that every browser, store, upstream package, website,
-or optional service makes no network requests or collects no data.
-Read [Privacy](PRIVACY.md) before sharing diagnostics or signing into services.
+Explore the desktop, application navigation, system settings, file management, and productivity applications through a recording of an actual MI Linux installation.
 
-Debian Testing does not have the same security support as Debian Stable.
-A delayed snapshot can retain known vulnerabilities. **Security fixes should
-receive expedited review, separately from the roughly six-month feature cadence**;
-this policy is not a promise of working end-to-end delivery. See [Security](SECURITY.md)
-and [update policy](docs/UPDATES.md), including the official Debian security reference.
+The screenshots and demonstration represent an existing physical installation. Additional applications may have been installed separately and may not be included in the downloadable image.
+
+For additional information, see the [Desktop Screenshot Documentation](docs/SCREENSHOTS.md).
+
+## 4. Current Release — Founder Preview
+
+The Founder Preview introduces the MI Linux desktop experience and provides an opportunity for early adopters to explore the operating system and participate in its development.
+
+| Release Information | Details |
+| --- | --- |
+| Edition | Founder Preview 2026-11-05 v3 |
+| Build Date | November 5, 2026 |
+| Release Date | December 5, 2026 (US Eastern) |
+| Foundation | Debian Testing/Forky |
+| Desktop Environment | GNOME |
+| Architecture | AMD64 / x86-64 |
+| Release Status | Experimental Preview |
+
+### Physical Hardware Experience
+
+MI Linux has been successfully installed on physical hardware and is used daily by the project maintainer. The physical reference system has also undergone an independent inspection.
+
+These results represent an important development milestone and demonstrate the progress of the MI Linux desktop experience.
+The original installation media and installer path used for the reference system could not be conclusively established.
+
+### Preview Considerations
+
+The current release remains intended for evaluation and early adoption.
+
+A tested virtual machine configuration encountered a desktop session transition issue following successful authentication. This issue remains under investigation and is distinct from the successful physical hardware experience.
+
+Broader hardware compatibility, Secure Boot, installer validation, and update delivery require additional testing.
+
+The downloadable image includes a Debian-based graphical installer and a separate Calamares installation option. Both installation paths remain subject to further validation.
+
+The published ISO retains the frozen package baseline used for its November 2026 build. Subsequent source code improvements and documentation updates do not automatically modify the downloadable image.
+
+We recommend evaluating MI Linux on spare hardware or within an appropriate test environment before relying on it as your primary operating system.
+
+For detailed release information:
+
+- [Release Notes](docs/RELEASE-NOTES-2026-11-05-v3.md)
+- [Physical Hardware and Virtual Machine Validation](docs/BARE-METAL-VALIDATION.md)
+- [Known Issues](docs/KNOWN-ISSUES.md)
+- [Published Image Audit](docs/IMAGE-AUDIT-2026-12-11.md)
+
+## 5. Features and Desktop Experience
+
+MI Linux combines established Linux applications with custom system tools and desktop enhancements designed to support everyday computing.
+
+### Everyday Productivity
+
+The current MI Linux package selection includes applications and tools for work, education, communication, and entertainment.
+
+| Application | Purpose |
+| --- | --- |
+| Firefox ESR | Web browsing with extended support |
+| ONLYOFFICE | Documents, spreadsheets, and presentations |
+| Evolution | Email, calendars, contacts, and tasks |
+| GNOME Files | File and folder management |
+| GNOME Software | Application discovery and management |
+| Flatpak | Access to additional desktop applications |
+| Multimedia Tools | Music, video, and digital media |
+
+### MI Settings
+
+MI Settings brings system information and supported desktop preferences together through a consistent MI Linux interface. The Founder Preview includes an early version, with further interface improvements available in the current source.
+
+It complements GNOME Settings, providing a convenient starting point for personalization and system management. Some categories currently provide information-only views, with additional configuration capabilities planned as development progresses.
+
+### MI Update Manager
+
+MI Update Manager is being developed to simplify system maintenance through an approachable interface that provides greater visibility into software updates and system changes.
+
+Its development is aligned with the MI Linux release-channel strategy.
+
+### MI Welcome
+
+MI Welcome helps users become familiar with their operating system, discover available resources, explore desktop capabilities, and access useful documentation.
+
+### Personalization
+
+MI Linux embraces individuality through:
+
+- Distinctive desktop themes and wallpapers.
+- Custom boot and shutdown artwork.
+- Flexible desktop layouts.
+- Application and workspace customization.
+- A consistent Mann Industries visual identity.
+
+### Flexible Software Choices
+
+MI Linux follows a software distribution approach centered on Debian packages and Flatpak, without requiring Snap or a mandatory online account.
+
+Custom MI applications and desktop enhancements continue to evolve. Availability and functionality may vary between the current source code and published releases.
+
+For detailed application capabilities, see [MI Settings](docs/MI-SETTINGS.md) and [System Architecture](docs/ARCHITECTURE.md).
+
+## 6. System Requirements
+
+MI Linux is currently designed for modern 64-bit Intel and AMD computers.
+
+The following recommendations provide a practical starting point for evaluating the Founder Preview.
+| Component | Suggested Configuration | Preferred Configuration |
+| --- | --- | --- |
+| Processor | 64-bit Intel or AMD | Modern multi-core processor |
+| Memory | 8 GB RAM | 16 GB RAM or more |
+| Internal Storage | 128 GB | 500 GB or more |
+| Installation Media | 16 GB USB drive | 32 GB USB drive or larger |
+| Graphics | Compatible Intel, AMD, or NVIDIA hardware | Modern supported graphics hardware |
+| Network | Internet access recommended | Broadband connection |
+
+These specifications are project recommendations rather than certified minimum requirements.
+
+The current downloadable image targets x86-64 systems and does not support ARM or Apple Silicon as a native installation image.
+
+Hardware compatibility varies depending on the computer, firmware, graphics hardware, and connected devices.
+
+See [System Requirements](docs/REQUIREMENTS.md) and [Hardware Compatibility](docs/HARDWARE.md) for additional guidance.
+
+## 7. Download and Verification
+
+Download MI Linux from the official website or GitHub release page.
+
+### Official Download Locations
+
+- [MI Linux Download Page](https://mi-linux.mannindustries.org/download.html)
+- [GitHub Founder Preview Release](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105)
+- [Mann Industries Website](https://mannindustries.org/mi-linux/)
+
+### Image Information
+
+| Property | Value |
+| --- | --- |
+| Filename | `mi-linux-forky-founder-amd64.iso` |
+| Architecture | AMD64 |
+| File Size | 3,011,379,200 bytes |
+| Approximate Download Size | 3.01 GB |
+| Image Format | ISO |
+
+### SHA-256 Checksum
+
+```text
+1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b
+```
+
+Verifying the checksum helps confirm that the downloaded file matches the published image and has not been corrupted during transfer.
+
+Use the [Download Verification Guide](docs/VERIFY-DOWNLOAD.md) for instructions on Windows, macOS, and Linux, including signature verification where available.
+
+Checksum verification establishes file integrity; it does not independently establish system security or hardware compatibility.
+
+## 8. Getting Started
+
+You can explore MI Linux using a bootable USB drive before deciding whether to install it.
+
+### Try MI Linux
+
+1. Download the Founder Preview ISO.
+2. Verify the downloaded image.
+3. Create a bootable USB drive using the recommended instructions.
+4. Restart your computer and select the USB drive from its boot menu.
+5. Explore the live desktop environment.
+6. Check that your display, keyboard, network, audio, and other important devices function correctly.
+
+Creating bootable installation media erases the selected USB drive. Confirm the correct device before proceeding.
+
+### Installing MI Linux
+
+If you decide to install the Founder Preview, back up your important files and carefully review the installation instructions before making changes to your computer.
+
+Always confirm the destination drive before starting an installation.
+
+Helpful resources:
+
+- [Beginner's Getting Started Guide](docs/GETTING-STARTED.md)
+- [Create a Bootable USB Drive](docs/CREATE-BOOTABLE-USB.md)
+- [Installation Guide](docs/INSTALL.md)
+
+## 9. Gaming, Hardware and Application Compatibility
+
+MI Linux is being developed with modern gaming and flexible application compatibility in mind.
+
+### Linux Gaming
+
+The current package recipe incorporates technologies and utilities that provide a foundation for Linux gaming, including:
+
+- Mesa graphics technologies.
+- Vulkan graphics support.
+- GameMode performance optimization.
+- MangoHud performance monitoring.
+- Game controller support components.
+
+Optional gaming platforms, including Steam and Proton, offer additional opportunities to explore Linux gaming.
+
+### Hardware Compatibility
+
+Development and testing focus on modern Intel, AMD, and NVIDIA hardware, along with commonly used peripherals and desktop computing devices.
+
+Graphics drivers, proprietary components, and individual game compatibility depend on the hardware and software configuration.
+
+### Android Applications
+
+Waydroid is part of the project's application compatibility direction, with the goal of extending the desktop experience through Android applications.
+Integration and compatibility remain subject to development and validation.
+
+### Windows Applications and Games
+
+MI Linux supports the broader Linux compatibility ecosystem as a development direction, including technologies that can help users access selected Windows applications and games.
+
+Compatibility varies by application, graphics hardware, anti-cheat requirements, and supporting software.
+
+For additional information:
+
+- [Gaming Guide](docs/GAMING.md)
+- [Hardware Compatibility](docs/HARDWARE.md)
+
+## 10. Privacy and Security
+
+MI Linux follows a design philosophy that respects personal information and encourages informed choices about software and online services.
+
+### Privacy
+
+The project does not operate its own operating system usage-tracking service.
+
+Feedback and diagnostic reporting are user-initiated. Users are encouraged to review diagnostic information before sharing it publicly.
+
+Third-party applications, browsers, online services, and software repositories may have their own data collection practices and privacy policies.
+
+### Security
+
+Security considerations are incorporated into the development, packaging, and release processes.
+
+MI Linux aims to prioritize important vulnerability remediation independently of its regular feature update schedule.
+
+Because the operating system is based on Debian Testing, its upstream security support differs from Debian Stable. Delayed package snapshots can retain known vulnerabilities, and expedited security update delivery remains subject to infrastructure development and validation.
+
+We encourage responsible vulnerability reporting and transparent communication about security limitations.
+
+For detailed information:
+
+- [Privacy Policy](PRIVACY.md)
+- [Security Policy](SECURITY.md)
 
 ## 11. System Updates and Release Channels
 
@@ -320,52 +368,190 @@ For additional information, see:
 
 Modern software. Thoughtful updates. Greater user control.
 
-## 12. Documentation
+## 12. Documentation and Resources
 
-The [documentation index](docs/README.md) groups beginner guides, troubleshooting,
-privacy/security, contributor references, and release evidence.
+The MI Linux documentation provides resources for new users, experienced Linux enthusiasts, testers, and developers.
 
-- [FAQ](docs/FAQ.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
-- [Build guide](docs/BUILDING.md) · [Architecture](docs/ARCHITECTURE.md)
-- [Testing and release gates](docs/TESTING.md) · [Changelog](CHANGELOG.md)
-- [Historical corresponding-source coverage](docs/CORRESPONDING-SOURCE-2026-11-05-v3.md)
+### User Resources
 
-## 13. Community and contributions
+- [Documentation Index](docs/README.md)
+- [Frequently Asked Questions](docs/FAQ.md)
+- [Troubleshooting Guide](docs/TROUBLESHOOTING.md)
 
-Use [GitHub Issues](https://github.com/robertlmann02/mi-linux/issues) for bugs,
-hardware reports, and feature requests. Include the image hash and whether the
-report concerns a live session, installation experiment, or current source.
-Read [Contributing](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
-For sensitive reports, use the [security reporting guidance](SECURITY.md) instead of
-publishing exploit details or personal logs.
+### Developer Resources
 
-## 14. Roadmap
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Building MI Linux](docs/BUILDING.md)
+- [Testing and Release Validation](docs/TESTING.md)
+- [Release Checklist](docs/RELEASE-CHECKLIST.md)
+- [Changelog](CHANGELOG.md)
+### Source and Distribution Information
 
-Priority is evidence before expansion: investigate the VM-specific desktop failure, complete
-installer/cleanup and update-path validation, verify source/licensing coverage,
-then broaden hardware and application tests. Quarterly candidates are a planning
-cadence, not a release guarantee. [Roadmap](ROADMAP.md) lists gates without invented dates.
+- [Corresponding Source Documentation](docs/CORRESPONDING-SOURCE-2026-11-05-v3.md)
 
-## 15. Support the project
+These resources provide additional technical information without requiring users to understand the internal development process before exploring MI Linux.
 
-[Support development through the original Buy Me a Coffee page](https://buymeacoffee.com/robertlmann02).
-Contributions can help with development, hosting, bandwidth, and test hardware.
-Donations are optional and do not buy a support contract or change preview readiness.
-Documentation fixes and careful test reports help too. [Support options](docs/SUPPORT.md).
+## 13. Community and Contributions
 
-## 16. Licenses and branding
+MI Linux welcomes participation from users of all experience levels.
 
-- Original MI-owned code, configuration, packaging and project-owned public-key
-  material: [GPL version 3 only](LICENSES/MI-OWNED-COMPONENTS-GPL-3.0.txt),
-  authorized by the project owner on December 12, 2026. MI Settings retains GPL-3+.
-- Build scripts retain [GPLv3](LICENSES/BUILD-SCRIPTS-GPL-3.0.txt).
-- Documentation: [CC BY-SA 4.0](LICENSES/DOCUMENTATION-CC-BY-SA-4.0.txt).
-- MI Linux/Mann Industries names, logos, wallpapers, boot art, and visual identity:
-  **All Rights Reserved / Mann Industries-owned**, under [Branding Rights](BRANDING-RIGHTS.md).
-- Third-party packages keep their own licenses and notices. A source repository
-  does not imply complete corresponding source for every ISO component.
+Whether you are an experienced developer, a Linux enthusiast, a gamer, or someone exploring Linux for the first time, your perspective can help shape the future of the project.
 
-Unofficial remixes must remove MI Linux/Mann Industries branding and must not
-present themselves as official builds. Preserve upstream notices. Read
-[source coverage and remaining gaps](docs/CORRESPONDING-SOURCE-2026-11-05-v3.md)
-before making redistribution or reproducibility claims.
+### Get Involved
+
+You can contribute by:
+
+- Sharing your experience with MI Linux.
+- Reporting bugs and compatibility issues.
+- Suggesting new features.
+- Testing on different hardware configurations.
+- Improving documentation.
+- Contributing code and technical expertise.
+- Helping make Linux more approachable for new users.
+
+Visit [GitHub Issues](https://github.com/robertlmann02/mi-linux/issues) to report problems, submit suggestions, or share hardware compatibility results.
+
+When reporting an issue, include relevant release information, hardware details, and steps to reproduce the problem. Avoid publishing personal information, credentials, or unredacted diagnostic logs.
+
+Security vulnerabilities should be reported through the process described in the security policy.
+
+Before contributing, please review:
+
+- [Community Guide](docs/COMMUNITY.md)
+- [Contribution Guidelines](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+
+Every contribution, regardless of size, helps move MI Linux forward.
+
+## 14. Roadmap and Future Development
+
+The future of MI Linux is focused on delivering an increasingly refined, capable, and accessible desktop operating system.
+
+Our development priorities include:
+
+### Desktop Innovation
+
+- Expand the capabilities of MI Settings.
+- Introduce additional desktop management and personalization features.
+- Enhance accessibility and usability.
+- Refine the overall visual experience.
+
+### Installation and Reliability
+
+- Improve installer consistency and recovery options.
+- Resolve outstanding virtual machine compatibility issues.
+- Expand physical hardware validation.
+- Strengthen release acceptance and system reliability.
+
+### Application and Gaming Compatibility
+
+- Advance Android application integration.
+- Expand gaming platform compatibility.
+- Evaluate additional productivity and entertainment capabilities.
+- Improve peripheral and graphics hardware support.
+
+### System Infrastructure
+
+- Complete release-channel validation.
+- Refine signed package distribution.
+- Expand automated testing and build traceability.
+- Improve system maintenance and recovery capabilities.
+- Complete outstanding licensing and corresponding-source requirements.
+
+Development priorities evolve based on testing results, upstream software changes, available resources, and community feedback.
+
+The project aims to evaluate release candidates quarterly, with publication determined by readiness rather than fixed deadlines.
+
+Explore the [MI Linux Development Roadmap](ROADMAP.md) for detailed milestones and development priorities.
+
+## 15. Support the Project
+
+MI Linux is independently developed and maintained by Mann Industries.
+
+Developing and maintaining an operating system requires time, testing resources, infrastructure, hosting, and access to a variety of hardware.
+
+If you enjoy MI Linux and would like to support its continued development, voluntary contributions are always appreciated.
+
+### Support Development
+
+[Support MI Linux on Buy Me a Coffee](https://buymeacoffee.com/robertlmann02)
+
+Contributions can help support:
+
+- Software development.
+- Hosting and download infrastructure.
+- Hardware compatibility testing.
+- Development and testing equipment.
+- Documentation and community resources.
+
+Financial contributions are entirely optional and do not purchase a support contract or guarantee release dates.
+
+You can also support MI Linux by sharing the project, providing constructive feedback, reporting issues, and contributing your knowledge.
+
+For additional information, see [Support Options](docs/SUPPORT.md).
+
+Thank you for being part of the MI Linux journey.
+
+## 16. Licensing, Branding and Acknowledgments
+
+MI Linux brings together independently developed software and components from the broader open-source community.
+
+### Software Licensing
+
+| Component | License |
+| --- | --- |
+| Original MI-owned code, configuration, packaging, and project-owned public-key material | GPL-3.0-only |
+| MI Settings | GPL-3.0-or-later |
+| Build Scripts | GPLv3 |
+| Documentation | CC BY-SA 4.0 |
+| Third-Party Components | Respective upstream licenses |
+
+Detailed licensing information:
+
+- [MI-Owned Components License](LICENSES/MI-OWNED-COMPONENTS-GPL-3.0.txt)
+- [Build Scripts License](LICENSES/BUILD-SCRIPTS-GPL-3.0.txt)
+- [Documentation License](LICENSES/DOCUMENTATION-CC-BY-SA-4.0.txt)
+
+Third-party software retains its applicable copyright notices, licensing terms, and redistribution requirements.
+
+The availability of project source code does not establish complete corresponding-source coverage for every component in a historical ISO. Refer to the [corresponding-source documentation](docs/CORRESPONDING-SOURCE-2026-11-05-v3.md) for additional information regarding redistribution and reproducibility.
+
+### Mann Industries Branding
+
+The MI Linux and Mann Industries names, logos, wallpapers, boot artwork, and associated visual identity are owned by Mann Industries and remain **All Rights Reserved / Mann Industries-owned** under the project's branding rights.
+
+Unofficial remixes must remove protected Mann Industries and MI Linux branding as required by the applicable branding policy and must not represent themselves as official MI Linux releases.
+
+These branding requirements are separate from the rights granted under applicable software licenses.
+
+See [Branding Rights](BRANDING-RIGHTS.md) for additional information.
+
+### Acknowledgments
+
+MI Linux benefits from the work of the Debian, GNOME, Linux kernel, and broader open-source communities.
+
+We recognize the developers, contributors, maintainers, and organizations whose work makes projects like MI Linux possible.
+
+MI Linux is an independent operating system project and is not an official product of, or endorsed by, Debian, GNOME, or other upstream projects.
+
+---
+
+<p align="center">
+  <strong>MI Linux</strong><br>
+  Developed and maintained by Mann Industries
+</p>
+
+<p align="center">
+  <strong>Your computer. Your choice.</strong>
+</p>
+
+<p align="center">
+  Explore. Experience. Make it yours.
+</p>
+
+<p align="center">
+  <a href="https://mi-linux.mannindustries.org/">Official Website</a> ·
+  <a href="https://github.com/robertlmann02/mi-linux/releases">Downloads</a> ·
+  <a href="https://github.com/robertlmann02/mi-linux/issues">Community Feedback</a> ·
+  <a href="https://buymeacoffee.com/robertlmann02">Support Development</a>
+</p>
