@@ -250,14 +250,75 @@ receive expedited review, separately from the roughly six-month feature cadence*
 this policy is not a promise of working end-to-end delivery. See [Security](SECURITY.md)
 and [update policy](docs/UPDATES.md), including the official Debian security reference.
 
-## 11. Updates
+## 11. System Updates and Release Channels
 
-Founder is the intended default curated channel; Tester is an opt-in development
-channel. A signed repository, source change, package upload, ISO, and tested client
-upgrade are different deliverables. None automatically proves the others.
-Do not switch repositories or force upgrades to work around the unresolved
-VM-specific desktop freeze. [Update guidance](docs/UPDATES.md) explains the limits
-and older updater transition.
+MI Linux is designed around a curated update strategy that balances modern software, system reliability, security, and user choice.
+
+Rather than immediately adopting every new package introduced through Debian Testing, MI Linux aims to provide a more considered update experience through structured testing, compatibility evaluation, and controlled release management.
+
+### Founder Channel
+
+The Founder Channel is designed to be the default update channel for MI Linux users who prefer a more consistent and predictable desktop experience.
+
+Its intended benefits include:
+
+- Curated and evaluated software updates.
+- Greater emphasis on system compatibility and reliability.
+- A curated feature baseline roughly six months behind routine Debian Testing changes.
+- Reduced exposure to disruptive upstream changes.
+- A consistent desktop and application experience.
+
+The Founder Channel is intended for everyday computing, productivity, entertainment, and gaming. Candidate planning follows the [quarterly update policy](docs/QUARTERLY-ROLLING-RELEASE.md), with publication determined by testing and release readiness.
+
+### Tester Channel
+
+The Tester Channel is an optional development channel intended for enthusiasts, developers, and users who enjoy exploring newer technologies.
+
+Its intended benefits include:
+
+- Earlier access to emerging features.
+- Newer software and system components.
+- Opportunities to evaluate upcoming desktop improvements.
+- Participation in testing and shaping future releases.
+
+Users choosing the Tester Channel should be comfortable with the possibility of unexpected software behavior as development progresses.
+
+### Security Updates
+
+Security is an important part of the MI Linux update philosophy.
+
+Security fixes and critical vulnerability remediation are intended to receive expedited evaluation independently of the regular feature update cycle.
+
+The goal is to balance system protection with compatibility and reliability without unnecessarily delaying important security fixes.
+
+### MI Update Manager
+
+MI Update Manager is being developed to provide an approachable interface for managing system and application updates.
+
+Development priorities include:
+
+- Clear and informative update notifications.
+- Straightforward software maintenance.
+- Visibility into available updates.
+- Meaningful update descriptions.
+- Greater control over the update experience.
+- Integration with MI Linux release channels.
+
+### Our Update Philosophy
+
+MI Linux believes that users should have meaningful control over when and how their computers evolve.
+
+Our approach prioritizes transparency, informed choices, compatibility, and responsible software maintenance while continuing to benefit from the innovation of the Debian ecosystem.
+
+The curated update infrastructure and release-channel delivery are undergoing continued development and validation. Consult the current update guidance before changing repositories or performing major system upgrades.
+
+For additional information, see:
+
+- [System Update Policy](docs/UPDATES.md)
+- [Security Policy](SECURITY.md)
+- [Development Roadmap](ROADMAP.md)
+
+Modern software. Thoughtful updates. Greater user control.
 
 ## 12. Documentation
 
