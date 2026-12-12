@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MI Linux desktop tour | Real installed desktop</title>
-<meta name="description" content="See a real installed MI Linux desktop captured on physical reference hardware, with the original branding and taskbar. Older boot and login images are labeled separately.">
+<meta name="description" content="Explore MI Linux through screenshots and a two-minute recording of the installed GNOME desktop, with its familiar taskbar and Mann Industries artwork.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mi-linux.mannindustries.org/tour.html">
 <meta property="og:site_name" content="MI Linux · Mann Industries">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MI Linux desktop tour | Real installed desktop">
-<meta property="og:description" content="See a real installed MI Linux desktop captured on physical reference hardware, with the original branding and taskbar. Older boot and login images are labeled separately.">
+<meta property="og:description" content="Explore MI Linux through screenshots and a two-minute recording of the installed GNOME desktop, with its familiar taskbar and Mann Industries artwork.">
 <meta property="og:url" content="https://mi-linux.mannindustries.org/tour.html">
 <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MI Linux desktop tour | Real installed desktop">
-<meta name="twitter:description" content="See a real installed MI Linux desktop captured on physical reference hardware, with the original branding and taskbar. Older boot and login images are labeled separately.">
+<meta name="twitter:description" content="Explore MI Linux through screenshots and a two-minute recording of the installed GNOME desktop, with its familiar taskbar and Mann Industries artwork.">
 <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
@@ -38,16 +38,11 @@
 <section class="page-intro">
 <p class="eyebrow">The installed desktop</p>
 <h1>A look at the MI Linux desktop.</h1>
-<p class="lede">A real MI Linux GNOME Wayland desktop, captured on physical reference hardware on December 12, 2026. See the familiar bottom taskbar and the system's existing Mann Industries artwork, without a generated interface or replacement branding.</p>
+<p class="lede">Explore the familiar menu, bottom taskbar and Mann Industries artwork on a real installed MI Linux GNOME Wayland desktop, captured December 12, 2026.</p>
 </section>
 <section class="panel">
-<aside class="release-notice" aria-label="Experimental release warning">
-<strong>Founder Preview · evaluation and installation</strong>
-<p>A physical reference installation is observed working, and the maintainer reports successful installation and daily use. The retained GNOME handoff failure occurred in the tested VM configuration; its root cause is unresolved. Back up your files and check your hardware before installing. See <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/BARE-METAL-VALIDATION.md">physical installation evidence and limits</a> and <a href="known-issues.html">known issues</a>.
-</p>
-</aside>
-<p>The first two images are an actual installed-session capture and a taskbar detail from that same capture. Older boot and login images are individually labeled. The physical system is an existing reference installation; its exact original ISO and installation path were not recovered. See <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/SCREENSHOTS.md">capture provenance</a>. The separate tested VM freeze remains unresolved.</p>
-<a class="button secondary" href="download.html">Review experimental download details</a>
+<p>The screenshots and recording show an existing physical reference installation. Its exact original ISO and installer path were not recovered, so the media illustrates the installed experience rather than a newly built image. Older boot and login captures are labeled separately. Read the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/SCREENSHOTS.md">capture details</a> and <a href="known-issues.html">known issues</a>.</p>
+<a class="button secondary" href="download.html">Download Founder Preview</a>
 </section>
 <section class="panel" aria-labelledby="desktop-demo-heading">
 <h2 id="desktop-demo-heading">See the installed desktop in use.</h2>
@@ -55,11 +50,11 @@
 <source src="assets/tour/installed-desktop-demo-2026-12.mp4" type="video/mp4">
 <a href="assets/tour/installed-desktop-demo-2026-12.mp4">Download the desktop demo</a>
 </video>
-<p>A two-minute recording of real desktop navigation and application windows on the physical reference installation, captured December 12, 2026. It includes Settings, Files, Evolution's first-run wizard, Welcome and MI Settings. The full duration is retained, with clearly labeled privacy masks over local account/device details and personal usage statistics. Resized for the web; no audio or simulated application UI. Additional user-installed applications are visible, not a guarantee of ISO contents, security status or game performance.</p>
+<p>The recording shows two minutes of desktop navigation, Settings, Files, Evolution’s first-run wizard, Welcome and MI Settings on the physical reference installation. Captured December 12, 2026, with the full duration retained and no audio. Local account, device details and personal usage statistics are masked for privacy. Additional user-installed apps are visible; their presence does not mean they ship in the ISO or establish game performance.</p>
 </section>
 <section class="features">
 <div class="section-heading">
-<p class="eyebrow">Real desktop &amp; historical boot captures</p>
+<p class="eyebrow">Desktop and startup</p>
 <h2>Familiar layout. Original artwork.</h2>
 </div>
 <div class="tour-grid two">
@@ -73,13 +68,13 @@
 <img src="assets/tour/installed-taskbar-2026-12.png" alt="MI Linux menu and taskbar cropped from the December 12 installed desktop capture" loading="lazy" width="1200" height="56">
 <figcaption>
 <strong>Taskbar detail · same installed-session capture</strong>
-<br>Native-pixel detail of the MI Linux menu and app launchers. A crop of the desktop image above, not a separate capture or an application-performance test.</figcaption>
+<br>Native-pixel detail of the MI Linux menu and app launchers. Cropped from the desktop image above.</figcaption>
 </figure>
 <figure class="tour-shot">
 <img src="assets/tour/boot-menu.jpg" alt="Historical MI Linux boot menu" loading="lazy">
 <figcaption>
 <strong>Boot menu · historical capture</strong>
-<br>Earlier-build boot menu, not evidence of the current image's installer behavior. The exact public image has a boot-menu Debian-based graphical installer with MI component modifications and a separate Calamares desktop path present but unverified. The physical reference observation does not validate both installer paths.</figcaption>
+<br>Earlier-build boot menu. See the <a href="install.html">installation guide</a> for the current image’s installer options and verification limits.</figcaption>
 </figure>
 <figure class="tour-shot">
 <img src="assets/tour/boot-splash.jpg" alt="Historical MI Linux startup artwork" loading="lazy">
@@ -91,13 +86,13 @@
 <img src="assets/tour/live-user-select.png" alt="Historical MI Linux user selection" loading="lazy">
 <figcaption>
 <strong>User selection · historical capture</strong>
-<br>Earlier-build login screen; not proof of a usable desktop session.</figcaption>
+<br>Earlier-build user-selection screen.</figcaption>
 </figure>
 <figure class="tour-shot">
 <img src="assets/tour/live-password-screen.png" alt="Historical MI Linux login prompt" loading="lazy">
 <figcaption>
 <strong>Login prompt · historical capture</strong>
-<br>Earlier-build password prompt; authentication and desktop acceptance are separate checks.</figcaption>
+<br>Earlier-build password prompt.</figcaption>
 </figure>
 <figure class="tour-shot">
 <img src="assets/tour/wallpaper.jpg" alt="Historical MI Linux mann industries wallpaper" loading="lazy">
@@ -121,7 +116,7 @@
 <a href="https://buymeacoffee.com/robertlmann02">Support development</a>
 <a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
 </div>
-<p class="small">Founder Preview: back up before installation; hardware compatibility and security coverage have limits.</p>
+<p class="small">MI Linux is an independent desktop project from Mann Industries.</p>
 </footer>
 </body>
 </html>

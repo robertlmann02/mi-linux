@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download MI Linux | Founder Preview</title>
-<meta name="description" content="Download MI Linux Founder Preview for evaluation or installation. Verify the size and SHA256, back up your files, and review hardware and VM-specific known issues.">
+<meta name="description" content="Download MI Linux Founder Preview for 64-bit x86 PCs. Find the current ISO, checksums, release notes and installation guidance.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mi-linux.mannindustries.org/download.html">
 <meta property="og:site_name" content="MI Linux · Mann Industries">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Download MI Linux | Founder Preview">
-<meta property="og:description" content="Download MI Linux Founder Preview for evaluation or installation. Verify the size and SHA256, back up your files, and review hardware and VM-specific known issues.">
+<meta property="og:description" content="Download MI Linux Founder Preview for 64-bit x86 PCs. Find the current ISO, checksums, release notes and installation guidance.">
 <meta property="og:url" content="https://mi-linux.mannindustries.org/download.html">
 <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Download MI Linux | Founder Preview">
-<meta name="twitter:description" content="Download MI Linux Founder Preview for evaluation or installation. Verify the size and SHA256, back up your files, and review hardware and VM-specific known issues.">
+<meta name="twitter:description" content="Download MI Linux Founder Preview for 64-bit x86 PCs. Find the current ISO, checksums, release notes and installation guidance.">
 <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
@@ -36,16 +36,11 @@
 </header>
 <main id="main" tabindex="-1">
 <section class="page-intro">
-<p class="eyebrow">Experimental download</p>
+<p class="eyebrow">Download MI Linux</p>
 <h1>MI Linux Founder Preview</h1>
-<p class="lede">Review the limitations before downloading. This is the November 5 v3 image, built November 5, 2026 and released December 5, 2026.</p>
+<p class="lede">Try MI Linux from a live USB or prepare an installation. The current release is Founder Preview November 5 v3, built November 5, 2026 and released December 5, 2026.</p>
 </section>
 <section class="panel">
-<aside class="release-notice" aria-label="Experimental release warning">
-<strong>Founder Preview · evaluation and installation</strong>
-<p>A physical reference installation is observed working, and the maintainer reports successful installation and daily use. The retained GNOME handoff failure occurred in the tested VM configuration; its root cause is unresolved. Back up your files and check your hardware before installing. See <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/BARE-METAL-VALIDATION.md">physical installation evidence and limits</a> and <a href="known-issues.html">known issues</a>.
-</p>
-</aside>
 <dl class="release-facts">
 <div>
 <dt>Image</dt>
@@ -61,21 +56,22 @@
 </div>
 <div>
 <dt>Use</dt>
-<dd>Experimental evaluation</dd>
+<dd>Founder Preview</dd>
 </div>
 </dl>
-<p>This image ships a boot-menu Debian-based graphical installer with documented MI component modifications and a separate Calamares desktop path that is present but unverified. The physical reference observation does not establish which installer was used or validate both paths. The <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">December 11 exact-image audit</a> corrects earlier installer descriptions. It does not contain later source-only corrections. The maintainer reports daily use, but compatibility and security coverage are not universal guarantees. Back up your files and review the installation guide before making disk changes.</p>
+<p>Before installing, back up your files, verify the image and check the destination disk. A desktop handoff freeze remains unresolved in the tested VM configuration; a separate physical reference installation is working. Read the <a href="known-issues.html">known issues</a> for installer and hardware limits.</p>
+<p>The ISO has not changed with later source updates. Its November baseline is not a fresh security rebuild; see the release notes for the security and source-coverage details.</p>
 <p>
 <a class="text-link" href="release-notes.html">Release notes</a> · <a class="text-link" href="install.html">Installation and USB guidance</a>
 </p>
-<h2 class="subheading">Evaluation download</h2>
+<h2 class="subheading">Get Founder Preview</h2>
 <p>
 <strong>Founder Preview · evaluate or install with verified backups.</strong>
 </p>
 <div class="download-grid">
 <a class="download-card highlight" href="https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso">
-<strong>Download experimental ISO</strong>
-<span>amd64 / x86_64 · 3,011,379,200 bytes<br>November 5 v3 · verify backups before installing</span>
+<strong>Download MI Linux ISO</strong>
+<span>amd64 / x86_64 · 3,011,379,200 bytes<br>Founder Preview · November 5 v3</span>
 </a>
 <a class="download-card" href="https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha256">
 <strong>Download SHA256 file</strong>
@@ -87,7 +83,7 @@
 </a>
 <a class="download-card" href="https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview">
 <strong>GitHub release record</strong>
-<span>Historical release assets and project links; the same preview limitations apply</span>
+<span>Release assets and project links</span>
 </a>
 </div>
 </section>
@@ -102,7 +98,7 @@
 sha256sum mi-linux-forky-founder-amd64.iso
 # Or, with the matching checksum file in the same directory:
 sha256sum -c mi-linux-forky-founder-amd64.iso.sha256</pre>
-<p>Compare all 64 characters. Stop if the size or hash differs. A checksum match does not mean the desktop or installation has passed acceptance testing.</p>
+<p>Compare all 64 characters. Stop if the size or hash differs. A match confirms the file’s bytes, not hardware compatibility or security coverage.</p>
 <a class="button secondary" href="install.html">Next: installation and USB guidance</a>
 </section>
 </main>
@@ -119,7 +115,7 @@ sha256sum -c mi-linux-forky-founder-amd64.iso.sha256</pre>
 <a href="https://buymeacoffee.com/robertlmann02">Support development</a>
 <a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
 </div>
-<p class="small">Founder Preview: back up before installation; hardware compatibility and security coverage have limits.</p>
+<p class="small">MI Linux is an independent desktop project from Mann Industries.</p>
 </footer>
 </body>
 </html>

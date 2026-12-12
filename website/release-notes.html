@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MI Linux release notes | November 5 v3</title>
-<meta name="description" content="Exact release record: MI Linux November 5 v3, built November 5, 2026 and released December 5, 2026. Physical installation observed working; unresolved VM-specific handoff failure.">
+<meta name="description" content="Release notes for MI Linux Founder Preview November 5 v3: image identity, installer paths, physical and VM results, security baseline and source coverage.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mi-linux.mannindustries.org/release-notes.html">
 <meta property="og:site_name" content="MI Linux · Mann Industries">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MI Linux release notes | November 5 v3">
-<meta property="og:description" content="Exact release record: MI Linux November 5 v3, built November 5, 2026 and released December 5, 2026. Physical installation observed working; unresolved VM-specific handoff failure.">
+<meta property="og:description" content="Release notes for MI Linux Founder Preview November 5 v3: image identity, installer paths, physical and VM results, security baseline and source coverage.">
 <meta property="og:url" content="https://mi-linux.mannindustries.org/release-notes.html">
 <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MI Linux release notes | November 5 v3">
-<meta name="twitter:description" content="Exact release record: MI Linux November 5 v3, built November 5, 2026 and released December 5, 2026. Physical installation observed working; unresolved VM-specific handoff failure.">
+<meta name="twitter:description" content="Release notes for MI Linux Founder Preview November 5 v3: image identity, installer paths, physical and VM results, security baseline and source coverage.">
 <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
@@ -41,11 +41,6 @@
 <p class="lede">MI Linux Forky Founder · Founder Preview · amd64 / x86_64</p>
 </section>
 <section class="panel">
-<aside class="release-notice" aria-label="Experimental release warning">
-<strong>Founder Preview · evaluation and installation</strong>
-<p>A physical reference installation is observed working, and the maintainer reports successful installation and daily use. The retained GNOME handoff failure occurred in the tested VM configuration; its root cause is unresolved. Back up your files and check your hardware before installing. See <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/BARE-METAL-VALIDATION.md">physical installation evidence and limits</a> and <a href="known-issues.html">known issues</a>.
-</p>
-</aside>
 <dl class="release-facts">
 <div>
 <dt>Image</dt>
@@ -61,7 +56,7 @@
 </div>
 <div>
 <dt>Use</dt>
-<dd>Experimental evaluation</dd>
+<dd>Founder Preview</dd>
 </div>
 </dl>
 <h2>Exact image identity</h2>
@@ -70,13 +65,16 @@
 </p>
 <pre class="code">SHA256: 1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b</pre>
 <h2 class="subheading">What this release represents</h2>
-<p>A historical Debian Testing / Forky-based GNOME preview with Mann Industries branding. <strong>December 11, 2026 audit correction:</strong> the image contains a boot-menu Debian-based graphical installer with documented MI component modifications and a separate Calamares desktop path present but unverified. The physical reference observation does not validate both installer paths. This corrects earlier documentation, not the image or its release date. See the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">exact-image audit</a>.</p>
+<p>A Debian Testing / Forky-based GNOME desktop preview from Mann Industries. <strong>December 11, 2026 audit correction:</strong> the image contains a boot-menu Debian-based graphical installer with documented MI component modifications and a separate Calamares desktop path present but unverified. The physical reference observation does not validate both installer paths. This corrects earlier documentation, not the image or its release date. See the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">exact-image audit</a>.</p>
 <h2 class="subheading">Acceptance status</h2>
 <p><strong>December 12, 2026 documentation correction:</strong> a physical reference installation is observed working, with an active GNOME Wayland desktop and successful Mutter display-state query; the maintainer reports successful installation and daily use. The retained frozen handoff occurred in the tested VM configuration after successful PAM authentication; root cause remains unresolved. The reference observation does not establish the original ISO or installer path, replay both installers, or fill all cleanup/account checks. This correction changes neither the ISO, its checksum, nor its build or release dates. See <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/BARE-METAL-VALIDATION.md">physical installation evidence and limits</a>.</p>
 <p>Application, hardware, graphics, gaming, and Secure Boot acceptance must be assessed separately. A published download or checksum is not a claim that those tests passed.</p>
 <h2 class="subheading">Source and image are separate</h2>
 <p>Website or source-recipe corrections made after this build are not included in this ISO. A future image needs its own identity, checksum, and acceptance evidence before any repair can be claimed.</p>
 <p>The public repository provides source and build-recipe material for review. A repository link alone is not a claim of byte-for-byte reproducibility or complete corresponding-source coverage for this exact binary.</p>
+<h2 class="subheading">Security baseline and redistribution</h2>
+<p>The December publication was not a fresh security rebuild. Debian Testing does not have Debian Stable’s security support, and a delayed snapshot can retain known vulnerabilities. Security fixes need expedited review; a policy is not proof of end-to-end update delivery. Read the <a href="https://github.com/robertlmann02/mi-linux/blob/main/SECURITY.md">security guidance</a> before choosing a workload.</p>
+<p>Review the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/CORRESPONDING-SOURCE-2026-11-05-v3.md">corresponding-source coverage and remaining gaps</a>, individual licenses and <a href="https://github.com/robertlmann02/mi-linux/blob/main/BRANDING-RIGHTS.md">Mann Industries branding rights</a> before redistribution. MI Settings is not a full GNOME Settings replacement, and the desktop-policy model remains proposal-only.</p>
 <div class="link-row">
 <a href="download.html">Download details</a>
 <a href="known-issues.html">Known issues</a>
@@ -98,7 +96,7 @@
 <a href="https://buymeacoffee.com/robertlmann02">Support development</a>
 <a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
 </div>
-<p class="small">Founder Preview: back up before installation; hardware compatibility and security coverage have limits.</p>
+<p class="small">MI Linux is an independent desktop project from Mann Industries.</p>
 </footer>
 </body>
 </html>

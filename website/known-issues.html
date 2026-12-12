@@ -38,14 +38,9 @@
 <section class="page-intro">
 <p class="eyebrow">Release limitations</p>
 <h1>Known issues</h1>
-<p class="lede">These limitations apply to the downloadable November 5 v3 image, not merely to future development plans.</p>
+<p class="lede">Find the current limitations for Founder Preview November 5 v3, alongside the working physical reference and remaining validation work.</p>
 </section>
 <section class="panel">
-<aside class="release-notice" aria-label="Experimental release warning">
-<strong>Founder Preview · evaluation and installation</strong>
-<p>A physical reference installation is observed working, and the maintainer reports successful installation and daily use. The retained GNOME handoff failure occurred in the tested VM configuration; its root cause is unresolved. Back up your files and check your hardware before installing. See <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/BARE-METAL-VALIDATION.md">physical installation evidence and limits</a> and <a href="known-issues.html">known issues</a>.
-</p>
-</aside>
 <h2>GNOME handoff failure in the tested VM configuration</h2>
 <p>In the tested VM configuration, PAM authentication succeeded and GNOME Shell started, but the handoff visually froze. Root cause remains unresolved. A separate physical reference installation is observed working; the VM failure must not be generalized to all bare-metal installations.</p>
 <h2 class="subheading">Installer evidence and installation precautions</h2>
@@ -54,6 +49,8 @@
 <p>The image was built November 5, 2026 and released December 5, 2026. It is not a fresh security-updated build. Later source changes do not alter the bytes of this download.</p>
 <h2 class="subheading">Compatibility is not a blanket promise</h2>
 <p>Hardware, Secure Boot, graphics drivers, application behavior, gaming, and third-party services require separate testing. Neither screenshots nor a checksum establish that these work on your computer.</p>
+<h2 class="subheading">Source coverage and permissions</h2>
+<p>The public-source quality check flags eight unresolved package-permission records as release blockers. These need resolution before a replacement release. Public build recipes do not establish complete corresponding-source coverage or byte-for-byte reproducibility for the ISO. Read the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/CORRESPONDING-SOURCE-2026-11-05-v3.md">source-coverage record and remaining gaps</a> before redistributing. Build scripts, documentation and third-party packages have their own licenses; Mann Industries retains rights to its names, logos and artwork under the <a href="https://github.com/robertlmann02/mi-linux/blob/main/BRANDING-RIGHTS.md">branding terms</a>.</p>
 <h2 class="subheading">Help us record useful evidence</h2>
 <p>When reporting an issue, include the image SHA256, your hardware or VM configuration, the boot option, and what happened. Remove personal data, passwords, and other secrets from logs and screenshots before sharing them.</p>
 <div class="hero-actions">
@@ -75,7 +72,7 @@
 <a href="https://buymeacoffee.com/robertlmann02">Support development</a>
 <a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
 </div>
-<p class="small">Founder Preview: back up before installation; hardware compatibility and security coverage have limits.</p>
+<p class="small">MI Linux is an independent desktop project from Mann Industries.</p>
 </footer>
 </body>
 </html>
