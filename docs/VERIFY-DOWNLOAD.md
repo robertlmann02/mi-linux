@@ -3,11 +3,11 @@
 **Founder Preview supports live evaluation and installation with appropriate backups.** Verify
 before writing a USB. Download only through the
 [project download page](https://mi-linux.mannindustries.org/download.html) or the
-[existing prerelease](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105).
+[Founder Preview release](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261212).
 
 - Expected file: `mi-linux-forky-founder-amd64.iso`
-- Expected bytes: **3,011,379,200**
-- Expected SHA256: `1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b`
+- Expected bytes: **3,055,550,464**
+- Expected SHA256: `be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09`
 
 ## Windows PowerShell
 
@@ -67,7 +67,7 @@ gpg --verify mi-linux-forky-founder-amd64.iso.sha256.asc mi-linux-forky-founder-
 ```
 
 Do not invent a key fingerprint or treat a missing signature as verified. A good
-signature still does not prove a usable or secure OS. [Release notes](RELEASE-NOTES-2026-11-05-v3.md)
+signature still does not prove a usable or secure OS. [Release notes](RELEASE-NOTES-2026-12-12.md)
 state the actual runtime limits.
 
 ## Troubleshooting

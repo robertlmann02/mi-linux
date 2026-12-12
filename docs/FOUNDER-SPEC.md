@@ -1,8 +1,8 @@
 # MI Linux Founder design specification
 
 This is a product-direction reference, not a feature acceptance report.
-The public Founder Preview 2026-11-05 v3 remains a preview for live evaluation and installation with appropriate backups.
-Read [release notes](RELEASE-NOTES-2026-11-05-v3.md) for what was actually observed.
+The public Founder Preview 2026-12-12 remains a preview for live evaluation and installation with appropriate backups.
+Read [release notes](RELEASE-NOTES-2026-12-12.md) for what was actually observed.
 
 ## Identity
 

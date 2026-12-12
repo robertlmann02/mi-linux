@@ -25,7 +25,7 @@ done
 [ -n "$ASSET_DIR" ] || { echo "MI Linux boot branding: approved source missing" >&2; exit 1; }
 BOOT_ART="$ASSET_DIR/mi-linux-boot-splash.png"
 printf '%s  %s\n' '1a8dcdc53aed6e23beb846778d864b0194059da3f9a7a409b319e987e99dc1c6' "$BOOT_ART" | sha256sum -c -
-# Both boot menus use a 640x480 canvas. Fit, never crop or distort the original.
+# ISOLINUX uses a fixed 640x480 canvas; GRUB scales the full original at runtime.
 # Preserve the full-resolution original independently of this derived menu image.
 command -v convert >/dev/null 2>&1 || { echo "ImageMagick convert required" >&2; exit 1; }
 MENU_ART=$(mktemp --suffix=.png)
@@ -35,7 +35,7 @@ convert "$BOOT_ART" -resize 640x480 -background '#031224' -gravity center -exten
 
 if [ -d "$BINARY_DIR/boot/grub" ]; then
     cp "$BOOT_ART" "$BINARY_DIR/boot/grub/mi-linux-boot-original.png"
-    cp "$MENU_ART" "$BINARY_DIR/boot/grub/splash.png"
+    cp "$BOOT_ART" "$BINARY_DIR/boot/grub/splash.png"
     if [ -f "$BINARY_DIR/boot/grub/grub.cfg" ]; then
         sed -i \
           -e 's/menuentry "Live system (amd64)"/menuentry "Try or Install MI Linux"/' \
@@ -56,7 +56,7 @@ if [ -d "$BINARY_DIR/boot/grub" ]; then
                 echo 'insmod all_video'
                 echo 'insmod gfxterm'
                 echo 'loadfont /boot/grub/unicode.pf2'
-                echo 'set gfxmode=640x480'
+                echo 'set gfxmode=auto'
                 echo 'terminal_output gfxterm'
                 echo 'background_image /boot/grub/splash.png'
                 echo 'set menu_color_normal=white/black'
@@ -66,7 +66,7 @@ if [ -d "$BINARY_DIR/boot/grub" ]; then
             } > "$tmp"
             mv "$tmp" "$BINARY_DIR/boot/grub/grub.cfg"
         else
-            sed -i 's/^set gfxmode=.*/set gfxmode=640x480/' "$BINARY_DIR/boot/grub/grub.cfg"
+            sed -i 's/^set gfxmode=.*/set gfxmode=auto/' "$BINARY_DIR/boot/grub/grub.cfg"
             if grep -q '^set timeout=' "$BINARY_DIR/boot/grub/grub.cfg"; then
                 sed -i 's/^set timeout=.*/set timeout=5/' "$BINARY_DIR/boot/grub/grub.cfg"
             else
@@ -74,6 +74,7 @@ if [ -d "$BINARY_DIR/boot/grub" ]; then
             fi
         fi
     fi
+    python3 "$ASSET_DIR/../../../scripts/configure-grub-artwork.py" "$BINARY_DIR/boot/grub"
 fi
 
 if [ -d "$BINARY_DIR/isolinux" ]; then

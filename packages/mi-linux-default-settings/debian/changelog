@@ -1,3 +1,10 @@
+mi-linux-default-settings (0.1.0-23) forky-founder; urgency=medium
+
+  * Make GTK, panel, taskbar previews and menu surfaces fully opaque.
+  * Disable Blur My Shell by default; preserve dark colors, artwork and layout.
+
+ -- Mann Industries <mi-linux-maintainers@mannindustries.org>  Sat, 12 Dec 2026 08:13:00 -0500
+
 mi-linux-default-settings (0.1.0-22) forky-founder; urgency=medium
 
   * Record the owner-approved GPLv3 scope for original MI-owned components.

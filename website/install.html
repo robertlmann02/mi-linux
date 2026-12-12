@@ -41,7 +41,7 @@
 <p class="lede">Create a live USB, explore the desktop and check your hardware. When you are ready to install, start with verified backups and a carefully identified destination disk.</p>
 </section>
 <section class="panel">
-<p>Founder Preview has an unresolved desktop handoff freeze in the tested VM configuration. A separate physical reference installation works. Review the <a href="known-issues.html">known issues</a> before you begin.</p>
+<p>Founder Preview has an unresolved desktop handoff freeze in the historical November image’s tested VM configuration. A separate physical reference installation works. Review the <a href="known-issues.html">known issues</a> before you begin.</p>
 <h2>Before writing a USB</h2>
 <ul class="prose-list">
 <li>Back up important files and use a spare USB drive. Writing an image erases the selected drive.</li>
@@ -60,7 +60,7 @@
 <li>If the session stalls at login or the desktop handoff, stop the evaluation. Do not interpret successful authentication as a working desktop.</li>
 </ol>
 <h2 class="subheading">Installing the preview</h2>
-<p>The November 5 v3 image has two installer paths: a boot-menu Debian-based graphical installer with MI component modifications, and a separate <strong>Install MI Linux</strong> Calamares desktop launcher. The Calamares path is present but unverified. The working physical reference does not establish its original ISO or installer path or validate both installers. See the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">installer audit</a> for details.</p>
+<p>The 2026-12-12 image has two installer paths: a boot-menu Debian-based graphical installer with MI component modifications, and a separate <strong>Install MI Linux</strong> Calamares desktop launcher. The desktop launcher delivery is repaired in this refresh; a new Calamares installation acceptance test is not reported. The working physical reference does not establish its original ISO or installer path or validate both installers. See the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">installer audit</a> for details.</p>
 <p>If proceeding, choose the boot-menu graphical installer. Identify the destination by model and capacity, review all partitioning and formatting changes, and confirm only when you understand what will be erased. Keep independent backups and recovery media. Stop if the target or proposed disk changes are unclear.</p>
 <p>Complete the installer, remove the USB when prompted and check that the installed system reaches a responsive desktop. If it freezes, record the symptoms and consult the known issues; do not repartition another disk or switch repositories as a workaround.</p>
 <div class="link-row">

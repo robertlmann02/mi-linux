@@ -64,9 +64,9 @@ The Founder Preview introduces the MI Linux desktop experience and provides an o
 
 | Release Information | Details |
 | --- | --- |
-| Edition | Founder Preview 2026-11-05 v3 |
-| Build Date | November 5, 2026 |
-| Release Date | December 5, 2026 (US Eastern) |
+| Edition | Founder Preview 2026-12-12 |
+| Build Date | December 12, 2026 |
+| Release Date | December 12, 2026 (US Eastern) |
 | Foundation | Debian Testing/Forky |
 | Desktop Environment | GNOME |
 | Architecture | AMD64 / x86-64 |
@@ -83,22 +83,22 @@ The original installation media and installer path used for the reference system
 
 The current release remains intended for evaluation and early adoption.
 
-A tested virtual machine configuration encountered a desktop session transition issue following successful authentication. This issue remains under investigation and is distinct from the successful physical hardware experience.
+A tested virtual machine configuration using the historical November image encountered a desktop session transition issue following successful authentication. This issue remains under investigation and is distinct from the successful physical hardware experience.
 
 Broader hardware compatibility, Secure Boot, installer validation, and update delivery require additional testing.
 
 The downloadable image includes a Debian-based graphical installer and a separate Calamares installation option. Both installation paths remain subject to further validation.
 
-The published ISO retains the frozen package baseline used for its November 2026 build. Subsequent source code improvements and documentation updates do not automatically modify the downloadable image.
+The December 12 image is an offline refresh of the historical November 5 base, not a fresh security rebuild. It adds a visible Install MI Linux desktop launcher, opaque desktop surfaces with blur disabled, and adaptive original boot/shutdown artwork with proportional GRUB padding. The maintainer tested this exact image from USB and approved publication; this does not establish a newly tested installed system. Subsequent source changes do not automatically modify the image.
 
 We recommend evaluating MI Linux on spare hardware or within an appropriate test environment before relying on it as your primary operating system.
 
 For detailed release information:
 
-- [Release Notes](docs/RELEASE-NOTES-2026-11-05-v3.md)
+- [Release Notes](docs/RELEASE-NOTES-2026-12-12.md)
 - [Physical Hardware and Virtual Machine Validation](docs/BARE-METAL-VALIDATION.md)
 - [Known Issues](docs/KNOWN-ISSUES.md)
-- [Published Image Audit](docs/IMAGE-AUDIT-2026-12-11.md)
+- [Historical Published Image Audit](docs/IMAGE-AUDIT-2026-12-11.md)
 
 ## 5. Features and Desktop Experience
 
@@ -120,7 +120,7 @@ The current MI Linux package selection includes applications and tools for work,
 
 ### MI Settings
 
-MI Settings brings system information and supported desktop preferences together through a consistent MI Linux interface. The Founder Preview includes an early version, with further interface improvements available in the current source.
+MI Settings brings system information and supported desktop preferences together through a consistent MI Linux interface. The December 12 Founder Preview includes the refreshed interface; supported actions and information-only categories are documented separately.
 
 It complements GNOME Settings, providing a convenient starting point for personalization and system management. Some categories currently provide information-only views, with additional configuration capabilities planned as development progresses.
 
@@ -181,7 +181,8 @@ Download MI Linux from the official website or GitHub release page.
 ### Official Download Locations
 
 - [MI Linux Download Page](https://mi-linux.mannindustries.org/download.html)
-- [GitHub Founder Preview Release](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105)
+- [Download ISO](https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso)
+- [GitHub Founder Preview Release](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261212)
 - [Mann Industries Website](https://mannindustries.org/mi-linux/)
 
 ### Image Information
@@ -190,14 +191,14 @@ Download MI Linux from the official website or GitHub release page.
 | --- | --- |
 | Filename | `mi-linux-forky-founder-amd64.iso` |
 | Architecture | AMD64 |
-| File Size | 3,011,379,200 bytes |
-| Approximate Download Size | 3.01 GB |
+| File Size | 3,055,550,464 bytes |
+| Approximate Download Size | 3.06 GB |
 | Image Format | ISO |
 
 ### SHA-256 Checksum
 
 ```text
-1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b
+be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09
 ```
 
 Verifying the checksum helps confirm that the downloaded file matches the published image and has not been corrupted during transfer.
@@ -387,7 +388,7 @@ The MI Linux documentation provides resources for new users, experienced Linux e
 - [Changelog](CHANGELOG.md)
 ### Source and Distribution Information
 
-- [Corresponding Source Documentation](docs/CORRESPONDING-SOURCE-2026-11-05-v3.md)
+- [Corresponding Source Documentation](docs/CORRESPONDING-SOURCE-2026-12-12.md)
 
 These resources provide additional technical information without requiring users to understand the internal development process before exploring MI Linux.
 
@@ -514,7 +515,7 @@ Detailed licensing information:
 
 Third-party software retains its applicable copyright notices, licensing terms, and redistribution requirements.
 
-The availability of project source code does not establish complete corresponding-source coverage for every component in a historical ISO. Refer to the [corresponding-source documentation](docs/CORRESPONDING-SOURCE-2026-11-05-v3.md) for additional information regarding redistribution and reproducibility.
+The availability of project source code does not establish complete corresponding-source coverage for every component in a historical ISO. Refer to the [corresponding-source documentation](docs/CORRESPONDING-SOURCE-2026-12-12.md) for additional information regarding redistribution and reproducibility.
 
 ### Mann Industries Branding
 

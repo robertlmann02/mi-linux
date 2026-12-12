@@ -39,6 +39,9 @@ class BootArtworkTests(unittest.TestCase):
         self.assertIn('if (height_scale < scale) scale = height_scale;', script)
         self.assertIn('(Window.GetWidth() - splash.GetWidth()) / 2', script)
         self.assertIn('(Window.GetHeight() - splash.GetHeight()) / 2', script)
+        self.assertIn('cached_fit_width', script)
+        self.assertIn('while (Window.GetWidth(index))', script)
+        self.assertLess(script.index('if (width == cached_width'), script.index('splash = scaled_splash_image();'))
 
     def test_overlay_package_mapping_and_ownership(self):
         install = (ASSETS.parent / 'debian/install').read_text().splitlines()
@@ -55,7 +58,7 @@ class BootArtworkTests(unittest.TestCase):
         for p in other.rglob('*'):
             if p.is_file() and p.name in ('install', 'rules'):
                 self.assertNotIn('plymouth', p.read_text())
-        self.assertTrue((ASSETS.parent / 'debian/changelog').read_text().startswith('mi-linux-branding (0.1.0-8)'))
+        self.assertTrue((ASSETS.parent / 'debian/changelog').read_text().startswith('mi-linux-branding (0.1.0-9)'))
 
     def test_native_menu_hook_and_idempotence(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -63,20 +66,28 @@ class BootArtworkTests(unittest.TestCase):
             source = root / 'packages/mi-linux-branding/assets'
             source.mkdir(parents=True)
             shutil.copy2(ASSETS / 'mi-linux-boot-splash.png', source)
+            (root / 'scripts').mkdir()
+            shutil.copy2(ROOT / 'scripts/configure-grub-artwork.py', root / 'scripts')
             grub = root / 'binary/boot/grub'
             isolinux = root / 'binary/isolinux'
             grub.mkdir(parents=True)
             isolinux.mkdir(parents=True)
+            (grub / 'live-theme').mkdir()
+            (grub / 'live-theme/theme.txt').write_text('desktop-image: \"../splash.png\"\n+ boot_menu { left = 10% }\n')
+            (grub / 'config.cfg').write_text('set gfxmode=800x600\n')
             (grub / 'grub.cfg').write_text('menuentry "Live system (amd64)" {\n echo test\n}\n')
             (isolinux / 'isolinux.cfg').write_text('timeout 0\n')
             for _ in range(2):
                 subprocess.run(['sh', str(HOOK)], cwd=root, check=True, capture_output=True, timeout=30)
             for target in (grub, isolinux):
                 self.assertEqual(hashlib.sha256((target / 'mi-linux-boot-original.png').read_bytes()).hexdigest(), HASHES['mi-linux-boot-splash.png'])
-                self.assertEqual(subprocess.check_output(['identify', '-format', '%wx%h', str(target / 'splash.png')], text=True), '640x480')
+                expected = '3440x1440' if target == grub else '640x480'
+                self.assertEqual(subprocess.check_output(['identify', '-format', '%wx%h', str(target / 'splash.png')], text=True), expected)
             cfg = (grub / 'grub.cfg').read_text()
             self.assertEqual(cfg.count('MI Linux Founder Preview boot menu'), 1)
-            self.assertIn('set gfxmode=640x480', cfg)
+            self.assertIn('set gfxmode=auto', cfg)
+            self.assertEqual((grub / 'config.cfg').read_text(), 'set gfxmode=auto\n')
+            self.assertIn('desktop-image-scale-method: \"padding\"', (grub / 'live-theme/theme.txt').read_text())
             subprocess.run(['grub-script-check', str(grub / 'grub.cfg')], check=True, timeout=10)
             self.assertIn('timeout 50', (isolinux / 'isolinux.cfg').read_text())
 

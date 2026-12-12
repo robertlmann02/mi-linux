@@ -10,8 +10,8 @@ PHOTO = 'hyundai-ioniq-6-n-3440x1440.jpg'
 VERSIONS = {
     'mi-desktop-settings': '0.1.0-2',
     'mi-linux-archive-keyring': '0.1.0-6',
-    'mi-linux-branding': '0.1.0-8',
-    'mi-linux-default-settings': '0.1.0-22',
+    'mi-linux-branding': '0.1.0-9',
+    'mi-linux-default-settings': '0.1.0-23',
     'mi-linux-gaming-meta': '0.1.0-6',
     'mi-linux-gnome-theme': '0.1.0-6',
     'mi-linux-update-manager': '0.1.0-7',

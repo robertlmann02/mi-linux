@@ -33,13 +33,15 @@ Start with the live-USB and installation guides. A working physical reference in
 - [Contributing](../CONTRIBUTING.md), [conduct](../CODE_OF_CONDUCT.md), [roadmap](../ROADMAP.md),
   [changelog](../CHANGELOG.md), [licenses and branding](LICENSES-AND-BRANDING.md).
 
-## Historical image evidence
+## Release and historical image evidence
 
 - [December 11 exact-image audit and installer correction](IMAGE-AUDIT-2026-12-11.md).
-- [November 5 v3 release notes](RELEASE-NOTES-2026-11-05-v3.md).
+- [Founder Preview 2026-12-12 release notes](RELEASE-NOTES-2026-12-12.md).
+- [Historical November 5 v3 release notes](RELEASE-NOTES-2026-11-05-v3.md).
 - [Known issues](KNOWN-ISSUES.md).
 - [Physical reference installation evidence](BARE-METAL-VALIDATION.md).
-- [Corresponding-source coverage and remaining gaps](CORRESPONDING-SOURCE-2026-11-05-v3.md).
+- [Current corresponding-source coverage and remaining gaps](CORRESPONDING-SOURCE-2026-12-12.md).
+- [Historical corresponding-source record](CORRESPONDING-SOURCE-2026-11-05-v3.md).
 
 Current source is not a complete recipe for reproducing the historical image.
 Historical source snapshots retain their own notices and reconstruction limits.

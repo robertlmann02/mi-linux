@@ -1,3 +1,10 @@
+mi-linux-branding (0.1.0-9) forky-founder; urgency=medium
+
+  * Cache aspect-preserving boot/shutdown artwork until output geometry changes.
+  * Fit all logical outputs and retain the exact approved original PNG files.
+
+ -- Mann Industries <mi-linux-maintainers@mannindustries.org>  Sat, 12 Dec 2026 08:25:00 -0500
+
 mi-linux-branding (0.1.0-8) forky-founder; urgency=medium
 
   * Restore the approved original boot and shutdown artwork.

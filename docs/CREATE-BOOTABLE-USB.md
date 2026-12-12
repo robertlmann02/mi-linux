@@ -5,13 +5,13 @@
 ## Before you begin
 
 Use an amd64/x86_64 test PC, a disposable USB of 16 GB or larger, and the exact
-image described in [release notes](RELEASE-NOTES-2026-11-05-v3.md).
+image described in [release notes](RELEASE-NOTES-2026-12-12.md).
 **Writing erases the entire selected USB.** Back up its contents and confirm its
 model/capacity; do not select an internal/system disk.
 
 1. Read [known issues](KNOWN-ISSUES.md).
 2. Download through the [official page](https://mi-linux.mannindustries.org/download.html)
-   or [existing prerelease](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105).
+   or [Founder Preview release](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261212).
 3. Follow [verification](VERIFY-DOWNLOAD.md), including the exact byte count/hash
    and signatures when supplied. Stop on mismatch.
 

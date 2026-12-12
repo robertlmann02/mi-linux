@@ -5,8 +5,8 @@ The target architecture is amd64; Secure Boot is unverified.
 
 ## Compatibility evidence matrix
 
-This matrix separates existing-image observations and the later physical-reference observation; neither certifies a hardware family. Package selection and source changes are not hardware tests.
-See the [release record](RELEASE-NOTES-2026-11-05-v3.md) for exact image identity.
+This matrix separates historical November-image observations and the later physical-reference observation; neither certifies a hardware family. Package selection and source changes are not hardware tests.
+See the [release record](RELEASE-NOTES-2026-12-12.md) for exact image identity.
 
 | Area | Evidence and limits |
 |---|---|

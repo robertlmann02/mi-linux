@@ -9,9 +9,9 @@ A successful desktop on one PC is not proof of compatibility on yours.
 Read [known issues](KNOWN-ISSUES.md) first. Download from the
 [official download page](https://mi-linux.mannindustries.org/download.html).
 Use [verification instructions](VERIFY-DOWNLOAD.md). The expected image is
-Founder Preview 2026-11-05 v3, built November 5 and published December 5, 2026,
-with 3,011,379,200 bytes and SHA256
-`1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b`.
+Founder Preview 2026-12-12, built and released December 12, 2026,
+with 3,055,550,464 bytes and SHA256
+`be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09`.
 
 ## 2. Prepare a disposable USB
 

@@ -1,7 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=Add MI Linux Installer Desktop Icon
-Exec=sh -c 'sleep 3; add-calamares-desktop-icon'
+Exec=add-calamares-desktop-icon
+TryExec=add-calamares-desktop-icon
 StartupNotify=false
 NoDisplay=true
-X-KDE-autostart-phase=1
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=3

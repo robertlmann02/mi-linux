@@ -1,5 +1,5 @@
-Window.SetBackgroundTopColor(0.01, 0.07, 0.14);
-Window.SetBackgroundBottomColor(0.00, 0.02, 0.06);
+Window.SetBackgroundTopColor(3 / 255, 18 / 255, 36 / 255);
+Window.SetBackgroundBottomColor(3 / 255, 18 / 255, 36 / 255);
 
 mode = Plymouth.GetMode();
 if (mode == "boot") {
@@ -8,24 +8,48 @@ if (mode == "boot") {
     source_image = Image("mi-linux-shutdown-splash.png");
 }
 
-# Fit the complete approved original without clipping or changing its aspect ratio.
+# Plymouth mirrors a shared logical scene, centering smaller outputs inside it.
+# Fit inside every connected output, not only the largest virtual dimensions.
+fit_width = 0;
+fit_height = 0;
+cached_width = -1;
+cached_height = -1;
+cached_fit_width = -1;
+cached_fit_height = -1;
+sprite = Sprite();
+sprite.SetZ(-100);
+
 fun scaled_splash_image() {
-    scale = Window.GetWidth() / source_image.GetWidth();
-    height_scale = Window.GetHeight() / source_image.GetHeight();
+    scale = fit_width / source_image.GetWidth();
+    height_scale = fit_height / source_image.GetHeight();
     if (height_scale < scale) scale = height_scale;
     return source_image.Scale(source_image.GetWidth() * scale,
                               source_image.GetHeight() * scale);
 }
 
-splash = scaled_splash_image();
-sprite = Sprite(splash);
-sprite.SetZ(-100);
-
 fun refresh_callback() {
+    width = Window.GetWidth();
+    height = Window.GetHeight();
+    fit_width = width;
+    fit_height = height;
+    index = 0;
+    while (Window.GetWidth(index)) {
+        if (Window.GetWidth(index) < fit_width) fit_width = Window.GetWidth(index);
+        if (Window.GetHeight(index) < fit_height) fit_height = Window.GetHeight(index);
+        index++;
+    }
+    if (fit_width <= 0 || fit_height <= 0) return;
+    # Refresh can run 50 times per second: allocate/resample only on geometry change.
+    if (width == cached_width && height == cached_height &&
+        fit_width == cached_fit_width && fit_height == cached_fit_height) return;
     splash = scaled_splash_image();
     sprite.SetImage(splash);
     sprite.SetX((Window.GetWidth() - splash.GetWidth()) / 2);
     sprite.SetY((Window.GetHeight() - splash.GetHeight()) / 2);
+    cached_width = width;
+    cached_height = height;
+    cached_fit_width = fit_width;
+    cached_fit_height = fit_height;
 }
 
 refresh_callback();

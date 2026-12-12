@@ -3,6 +3,13 @@
 This file separates documentation/source changes from released image changes.
 It does not assign a new release or retroactively change historical media.
 
+## Founder Preview 2026-12-12 — December 12, 2026
+
+- Published source and release metadata for the owner-tested offline image refresh; no fresh Debian/security baseline or APT rollout is implied.
+- Repaired the desktop Install MI Linux launcher, made GTK/panel/menu surfaces opaque with blur disabled, and preserved original boot/shutdown art with adaptive Plymouth geometry and proportional GRUB padding.
+- The root and both live initrds carry the refreshed theme. The maintainer tested the USB image and approved publication; new installed-system acceptance is not reported.
+- Exact image identity and coverage: [release notes](docs/RELEASE-NOTES-2026-12-12.md) and [source record](docs/CORRESPONDING-SOURCE-2026-12-12.md). Historical entries below retain their original scope.
+
 ## December 12, 2026 — physical-installation documentation correction
 
 - Corrected blanket live-USB-only and installation-not-recommended guidance: the maintainer reports successful bare-metal installation and daily use, and a physical reference installation was independently observed with a working GNOME Wayland desktop.

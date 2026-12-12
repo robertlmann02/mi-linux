@@ -1,4 +1,4 @@
-/* MI Linux: make GNOME Settings/libadwaita surfaces translucent. */
+/* MI Linux: make GNOME Settings/libadwaita surfaces opaque. */
 window.background,
 window.background > contents,
 window.background .background,
@@ -11,7 +11,7 @@ window#root,
 .view,
 .content,
 headerbar {
-  background-color: rgba(23, 20, 33, 0.82);
+  background-color: rgba(23, 20, 33, 1.0);
 }
 
 window.background label,

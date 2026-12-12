@@ -1,8 +1,10 @@
-# Known issues — Founder Preview 2026-11-05 v3
+# Known issues — Founder Preview 2026-12-12
 
 **December 12, 2026 correction:** the maintainer reports successful bare-metal installation and daily use. A physical reference installation was independently observed running MI Linux from an NVMe ext4 root, with an active GNOME Wayland desktop and a successful Mutter display-state query. The retained login/desktop failure occurred in the tested VM configuration; its root cause remains unresolved. This is not evidence of a general bare-metal failure. See [physical installation evidence and limits](BARE-METAL-VALIDATION.md).
 
-Built November 5, 2026; released December 5, 2026. Exact ISO SHA256: `1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b`.
+Built and released December 12, 2026. Exact size: 3,055,550,464 bytes. SHA256: `be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09`. This is an offline refresh of the historical November 5 base, not a fresh security rebuild.
+
+The maintainer tested this exact USB image and approved publication after full-length checksum read-back. No new installed-system acceptance is reported. The VM boot, account, desktop, late-cleanup, ACL and optional-installer records below describe the historical November image; they are not new tests of the December successor.
 
 ## Physical live USB
 
@@ -34,7 +36,7 @@ Secure Boot unverified. A working physical reference installation and a physical
 
 ## Package baseline / security
 
-Historical frozen package baseline, built November 5, 2026; publication on December 5, 2026 is not a new security update, APT rollout or fresh image rebuild.
+The December 12 offline refresh retains the historical November package baseline. It is not a new security baseline or APT rollout; only scoped first-party changes are included. See [release notes](RELEASE-NOTES-2026-12-12.md).
 
 ## POSIX ACL preservation
 
@@ -52,9 +54,10 @@ settings `14.0.2-1` desktop path is also shipped through **Install MI Linux**;
 that path is present but unverified. The December 12 physical-installation correction does not establish which installer created the reference installation or validate both paths. This is a
 documentation correction, not a historical image change. See [exact-image audit](IMAGE-AUDIT-2026-12-11.md).
 
-The shipped `add-calamares-desktop-icon` helper has a confirmed shell syntax
-error (`sh -n` exit 2 at line 43). Any newer-source fix is separate from the
-unchanged public image; no working-launcher or installation acceptance is inferred.
+The historical November image shipped a confirmed shell syntax error in
+`add-calamares-desktop-icon` (`sh -n` exit 2 at line 43). The December 12
+image repairs launcher delivery and trust retries; installation acceptance is
+not inferred from that repair.
 
 
 ## Optional installer requests
@@ -71,4 +74,4 @@ Audited historical recipe and modified-installer source exports are published on
 
 These provide the audited historical recipe export and the three modified installer derivatives without replacing the current default recipe. **Whole-ISO source closure and standalone reproducibility remain incomplete.** Native source references are supplied, but full native/vendor source retrieval, historical assembly inputs and remaining license-scope checks are not claimed complete. See [exact coverage and remaining gaps](CORRESPONDING-SOURCE-2026-11-05-v3.md). Source publication does not repair the VM-specific failure or fill the remaining unverified checks; the separate physical-installation observation is recorded above.
 
-See [release notes](RELEASE-NOTES-2026-11-05-v3.md) and [installation and live USB guidance](INSTALL.md).
+See [current source coverage](CORRESPONDING-SOURCE-2026-12-12.md), [release notes](RELEASE-NOTES-2026-12-12.md) and [installation and live USB guidance](INSTALL.md).

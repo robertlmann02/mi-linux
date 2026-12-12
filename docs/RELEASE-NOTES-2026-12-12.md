@@ -1,0 +1,72 @@
+# Founder Preview 2026-12-12
+
+Built and released December 12, 2026. Tag: `v0.1.0-founder-preview-20261212`.
+
+## Image identity
+
+- Filename: `mi-linux-forky-founder-amd64.iso` (AMD64 / x86-64).
+- Exact size: **3,055,550,464 bytes**.
+- SHA256: `be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09`.
+- [Stable download](https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso).
+- [Versioned image](https://mi-linux.mannindustries.org/downloads/releases/2026-12-12/mi-linux-forky-founder-amd64.iso).
+- [GitHub release record](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261212) uses external ISO downloads and verification assets because the ISO exceeds GitHub's 2 GiB per-asset limit.
+
+## Included refresh
+
+This is an **offline refresh of the historical November 5 base**, not a fresh
+Debian rebuild or new security baseline. Source publication is not APT rollout.
+
+1. Visible executable **Install MI Linux** desktop launcher, with bounded
+   session-user XDG directory delivery and GVfs trust retries. The existing
+   `calamares-install-debian` command and installer internals are preserved.
+2. Opaque GTK3/4, panel, taskbar preview and ArcMenu surfaces; dynamic opacity,
+   gradients and Blur My Shell are disabled by default. The extension package,
+   decorative alpha, artwork, layout and unrelated locks are preserved.
+3. Original 3440×1440 boot/shutdown PNG bytes preserved. Plymouth caches scaled
+   images until geometry changes and fits shared logical output bounds, with
+   matching dark-blue padding. GRUB selects a native mode and proportionally
+   pads the original artwork. Root and both live initrds carry the updated theme;
+   legacy ISOLINUX artwork is unchanged.
+
+The final installed map has 1,774 package/version/architecture entries. Relative
+to the immediate offline-refresh predecessor (SHA256
+`4d92d02279ba70ec59c4be3fc34d418bccfb89716e464f2a3f7f5d07050b2be1`),
+only `mi-linux-default-settings 0.1.0-23` and `mi-linux-branding 0.1.0-9`
+changed package identities. This is not a claim that only two packages differ
+from the original November image. The preceding refresh's component-license
+notices and photograph exclusion remain intact.
+
+## Verification and acceptance scope
+
+Build verification compared the complete final extracted filesystem with the
+staged tree, checked package/dependency state, all 688 inherited media checksum
+entries, boot catalogs, hybrid partition metadata, and updated initrd contents.
+Native Plymouth renders exercised boot and shutdown across six output geometries;
+these synthetic-backend renders are not firmware or physical-boot tests.
+
+The written USB was verified by complete ISO-length SHA256 read-back, including
+an independent second read-back, then safely powered off. The maintainer tested
+the resulting USB image, reported it good, and explicitly approved publication.
+That report is separate from a newly installed-system acceptance test: no new
+installation result is reported for this image. Secure Boot, broader hardware,
+apps and gaming require their own testing.
+
+The historical November-image VM desktop handoff froze after successful PAM
+authentication; it remains an unresolved result for that tested configuration,
+not proof of universal bare-metal failure or a new test of this release. The
+working physical reference installation has separate
+[evidence and provenance limits](BARE-METAL-VALIDATION.md). The boot-menu
+Debian-based graphical installer and separate Calamares path must not be
+confused with validation of both installation paths. See the historical
+[image audit](IMAGE-AUDIT-2026-12-11.md) and [known issues](KNOWN-ISSUES.md).
+
+## Security and source
+
+The retained historical package baseline is not freshly security-updated.
+Debian Testing support and delayed snapshots have limitations described in
+[SECURITY.md](../SECURITY.md). The release does not establish end-to-end signed
+package-update delivery.
+
+See the [current corresponding-source record](CORRESPONDING-SOURCE-2026-12-12.md)
+for exact snapshot scope and remaining whole-image/native/vendor gaps. The
+[November release notes](RELEASE-NOTES-2026-11-05-v3.md) remain historical.
