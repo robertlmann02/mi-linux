@@ -45,4 +45,4 @@ No new release is authorized by this page. See [release process](RELEASE-PROCESS
 - [ ] Read back promised public artifacts/metadata and compare bytes/hashes.
 
 For the existing November 5 v3 preview, consult [release notes](RELEASE-NOTES-2026-11-05-v3.md),
-not this blank checklist. Its installed desktop acceptance failed and installation is not recommended.
+not this blank checklist. Desktop acceptance failed in the tested VM configuration; a [working physical reference installation](BARE-METAL-VALIDATION.md) was observed separately. Neither result fills every unchecked gate.

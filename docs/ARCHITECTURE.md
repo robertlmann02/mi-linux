@@ -33,6 +33,6 @@ machine are distinct states. Inspect the exact target for each claim. In particu
 source/history alone does not establish the exact image payload. The
 [December 11 image audit](IMAGE-AUDIT-2026-12-11.md) confirms both a boot-menu
 Debian-based graphical installer with three MI-modified components and a separate
-Calamares desktop path. Calamares is present but unverified; neither path is recommended.
+Calamares desktop path. Calamares is present but unverified. A [physical reference installation](BARE-METAL-VALIDATION.md) is observed working; its exact installer path is not established.
 See [Building](BUILDING.md), [Testing](TESTING.md), and
 [historical source coverage](CORRESPONDING-SOURCE-2026-11-05-v3.md).

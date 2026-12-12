@@ -1,6 +1,8 @@
 # Corresponding-source status: November 5, 2026 v3
 
-**Historical experimental live-USB evaluation, not stable or installed-desktop-ready.**
+**Historical Founder Preview source coverage; not a stable-release or complete source-closure claim.**
+
+December 12, 2026 documentation correction: a [physical reference installation](BARE-METAL-VALIDATION.md) is observed working. The retained desktop failure is specific to the tested VM configuration; this correction changes neither ISO bytes nor source-coverage gaps.
 
 Image identity: 3,011,379,200 bytes, SHA256
 `1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b`.
@@ -98,6 +100,6 @@ closure for the whole ISO. Remaining concrete items:
 4. Verify exact vendor ONLYOFFICE source correspondence, other vendor/firmware
    source availability and whole-image source/licensing closure.
 
-Physical USB boot was user-reported successful. Installed desktop handoff failed
+Physical USB boot was user-reported successful. Installed desktop handoff failed in the tested VM configuration
 after authentication; incomplete target audit evidence and unverified Secure
 Boot remain separate issues. Source publication does not change those results.

@@ -1,21 +1,19 @@
 # Hardware reports
 
-No certified hardware matrix is published. One reported physical live-USB boot
-does not establish broad GPU, Wi-Fi, suspend or installation compatibility.
+No certified hardware matrix is published. A working [physical reference installation](BARE-METAL-VALIDATION.md) and a reported physical live-USB boot do not establish broad GPU, Wi-Fi, suspend or installation compatibility.
 The target architecture is amd64; Secure Boot is unverified.
 
 ## Compatibility evidence matrix
 
-This matrix describes the existing experimental image, not certification of a
-hardware family. Package selection and source changes are not hardware tests.
+This matrix separates existing-image observations and the later physical-reference observation; neither certifies a hardware family. Package selection and source changes are not hardware tests.
 See the [release record](RELEASE-NOTES-2026-11-05-v3.md) for exact image identity.
 
 | Area | Evidence and limits |
 |---|---|
 | Physical live USB | One successful boot reported by the maintainer; no published device-specific compatibility certification. |
-| VM UEFI installed boot | Recorded as passed separately from desktop acceptance; usable installed desktop failed after authentication. |
+| VM UEFI installed boot | Recorded as passed separately from desktop acceptance; that VM desktop failed after authentication; not a general bare-metal failure. |
 | AMD graphics | Runtime validation unverified; Mesa package presence is not GPU acceptance. |
-| Intel graphics | Runtime validation unverified; no family-wide support claim. |
+| Intel graphics | Physical reference: Intel Arc Pro B50 bound to `xe`, with active GNOME Wayland and successful Mutter display-state query at 3440×1440. Not a benchmark, broad GPU/game test, or exact-ISO provenance claim. |
 | NVIDIA graphics | Driver installation, kernel modules, and signing unverified for this image. |
 | Vulkan, controllers, gaming | Selected support components do not establish application/device acceptance. |
 | Wi-Fi and Bluetooth | Device-specific connectivity and reconnect behavior unverified. |
@@ -47,6 +45,5 @@ lsusb
 Review output before sharing. USB/device descriptions and logs can include
 serials and identifying data. Do not post complete unredacted system inventories.
 Proprietary drivers need component-specific review; changing a driver or kernel
-invalidates comparison with an unchanged image. Do not request that someone
-install this preview on their working system. See [requirements](REQUIREMENTS.md)
+invalidates comparison with an unchanged image. Do not pressure anyone to repartition a working system; installation requires verified backups and careful disk selection. See [requirements](REQUIREMENTS.md)
 and [community reporting](COMMUNITY.md).

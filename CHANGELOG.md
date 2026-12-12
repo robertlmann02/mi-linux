@@ -3,6 +3,13 @@
 This file separates documentation/source changes from released image changes.
 It does not assign a new release or retroactively change historical media.
 
+## December 12, 2026 — physical-installation documentation correction
+
+- Corrected blanket live-USB-only and installation-not-recommended guidance: the maintainer reports successful bare-metal installation and daily use, and a physical reference installation was independently observed with a working GNOME Wayland desktop.
+- Scoped the retained login/desktop failure to the tested VM configuration; root cause remains unresolved.
+- Restored installation guidance with backups and careful disk selection. Installer-path replay, exact original ISO provenance, complete cleanup, broad hardware and Secure Boot acceptance are not inferred.
+- See [physical evidence and limits](docs/BARE-METAL-VALIDATION.md). This is a documentation correction, not a new ISO, package promotion, release or change to the November 5 build / December 5 publication dates or checksum.
+
 ## December 11, 2026 — source and documentation update
 
 This entry describes repository changes, not a new operating system release.
@@ -40,16 +47,16 @@ notes. None of these entries means a new public ISO or successful APT rollout.
 
 ## Founder Preview 2026-11-05 v3 — released December 5, 2026
 
-Built November 5, 2026. Historical frozen baseline, **experimental live USB only**.
+Built November 5, 2026. Historical frozen Founder Preview baseline. Earlier live-USB-only guidance is superseded by the December 12 correction above.
 Exact size: 3,011,379,200 bytes. SHA256:
 `1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b`.
 
 Physical USB boot was reported successful. VM installed UEFI boot and account
-audit passed separately; installed desktop handoff froze after successful PAM
+audit passed separately in the tested VM configuration; that VM desktop handoff froze after successful PAM
 authentication. Secure Boot and complete late cleanup acceptance remain unverified.
 **December 11, 2026 audit correction:** the boot-menu Debian-based graphical
 installer includes three MI-modified components; a separate Calamares desktop
-installer is also shipped but unverified. Neither path is recommended. This
+installer is also shipped but unverified. The earlier blanket recommendation is superseded by the December 12 correction; neither installer path has been newly replayed. This
 corrects earlier documentation, not the historical image or release date. See
 [exact-image audit](docs/IMAGE-AUDIT-2026-12-11.md),
 [full release notes](docs/RELEASE-NOTES-2026-11-05-v3.md) and

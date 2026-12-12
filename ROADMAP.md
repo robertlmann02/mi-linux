@@ -1,12 +1,12 @@
 # MI Linux roadmap
 
 This is a direction and acceptance-gate list, not a dated delivery promise.
-The public Founder Preview remains experimental live-USB-only. No new version,
+The public Founder Preview supports evaluation and installation with appropriate backups and hardware checks; a [physical reference installation](docs/BARE-METAL-VALIDATION.md) is observed working. No new version,
 release or tag is announced here.
 
-## First: establish a usable, tested foundation
+## First: extend and retain the tested foundation
 
-- Resolve the installed desktop freeze without confusing successful PAM authentication with desktop acceptance.
+- Investigate the desktop freeze in the tested VM configuration; retain the working physical-reference result separately, without confusing PAM authentication with desktop acceptance.
 - Complete installer finish/cleanup evidence, installed-user safety and media-detached boot/desktop tests.
 - Verify live-session responsiveness and actual application launch/interaction on the exact final image.
 - Retain honest source coverage and close remaining whole-image source/licensing gaps.

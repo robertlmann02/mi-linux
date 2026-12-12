@@ -8,10 +8,10 @@
 
 *A familiar desktop. A modern Linux foundation.*
 
-> **Experimental preview: live-USB evaluation only. Installation is not recommended.**
-> The downloadable Founder Preview is not production-ready or installation-ready.
-> A physical live-USB boot was reported successful, but the installed VM desktop
-> froze after successful authentication. Do not replace your working operating system.
+**Founder Preview:** the maintainer reports successful bare-metal installation and
+use, and an installed physical reference system has been independently inspected.
+A separate tested VM configuration encountered a desktop handoff freeze; that is
+not evidence that physical installations are broken. [Physical and VM results](docs/BARE-METAL-VALIDATION.md).
 
 [Website](https://mi-linux.mannindustries.org/) · [Download & verify](https://mi-linux.mannindustries.org/download.html) · [Releases](https://github.com/robertlmann02/mi-linux/releases) · [Known issues](docs/KNOWN-ISSUES.md) · [Getting started](docs/GETTING-STARTED.md) · [Feedback](https://github.com/robertlmann02/mi-linux/issues) · [Contribute](CONTRIBUTING.md) · [Support development](https://buymeacoffee.com/robertlmann02)
 
@@ -21,7 +21,8 @@ MI Linux is a desktop operating system project built around Debian Testing/Forky
 and GNOME. Its aim is a familiar menu and bottom taskbar, everyday applications,
 clear update choices, and public documentation of what works and what does not.
 It is intended for people exploring Linux, including those moving from Windows
-or macOS. Today, it is a preview for careful evaluation, not a daily-driver recommendation.
+or macOS. Founder Preview is available to try and install, with documented
+physical-system observations and remaining hardware and VM testing limits.
 
 An **ISO** is the downloadable system image. A **live USB** lets you try that image
 without installing it to your computer's internal drive. Writing the USB still
@@ -41,25 +42,35 @@ security, installation, or hardware certification.
 
 ## 3. Screenshots
 
-![Historical MI Linux desktop illustration, cropped to remove an old machine annotation; not the downloadable November 5 v3 image](docs/assets/historical-desktop.png)
+![Installed MI Linux GNOME Wayland desktop on physical reference hardware, captured December 12, 2026](docs/assets/installed-desktop-2026-12.png)
 
-**Older reference image, not a screenshot of the current download.** This cropped
-historical tour image illustrates the intended bottom-taskbar layout. Apps,
-wallpaper, installer, and behavior may differ. [Screenshot provenance](docs/SCREENSHOTS.md).
+**A real installed MI Linux desktop, captured December 12, 2026.** The screenshot
+shows the reference system's existing wallpaper, branding, taskbar and desktop icons;
+no generated interface or replacement artwork was added. It is an existing physical
+installation, not a screenshot of a newly rebuilt ISO. [Capture provenance](docs/SCREENSHOTS.md).
+
+[Watch the real desktop demo — MP4, 2 minutes](docs/assets/installed-desktop-demo-2026-12.mp4).
+The longer recording shows desktop navigation and application windows on that
+physical installation, including Settings, Files, Evolution, Welcome and MI Settings.
+Local account, network/device details and personal usage statistics are masked
+for privacy. Additional user-installed apps are visible; this is not a benchmark
+or a claim that every listed game ships in the ISO.
 
 ## 4. Current status
 
 | Track | What it means |
 |---|---|
-| Download | **Founder Preview 2026-11-05 v3**, built **November 5, 2026**, released **December 5, 2026**. Experimental live USB only. |
-| Recorded results | Physical live boot reported; VM installed UEFI boot and account audit passed separately; installed desktop handoff **failed** after PAM authentication. |
-| Unverified | Secure Boot, broad hardware compatibility, MI Settings/Evolution installed-desktop GUI acceptance, and complete late installer cleanup evidence. |
+| Download | **Founder Preview 2026-11-05 v3**, built **November 5, 2026**, released **December 5, 2026**. Image bytes unchanged by newer documentation. |
+| Physical reference | Maintainer-reported successful installation and use; an installed NVMe-based MI Linux GNOME/Wayland session independently inspected. Exact original installation-media provenance was not recovered. |
+| VM issue | Installed UEFI boot and account audit passed separately; desktop handoff **failed in the tested VM configuration** after PAM authentication. |
+| Coverage limits | Secure Boot, broad hardware compatibility, per-application installed-session acceptance, and complete late installer cleanup evidence remain separate checks. |
 | Current source | Recipe/package work can be newer than the ISO. Wallpaper synchronization is retired in the newer source; that does **not** alter the historical image. |
-| Future | A validated installer, tested update delivery, broader hardware coverage, and accepted replacement media remain release gates. |
+| Further validation | Repeatable installer-path checks, tested update delivery, broader hardware coverage, and accepted replacement media remain release gates. |
 
 The public ISO has **two installer paths**: a boot-menu Debian-based graphical
 installer with documented MI component modifications, and a separate Calamares
-desktop path that is present but unverified. **Neither is recommended.** The
+desktop path. The physical reference inspection did not replay either installer
+or establish its original installer-path provenance. The
 [December 11 exact-image audit](docs/IMAGE-AUDIT-2026-12-11.md) corrects earlier
 claims that Calamares was absent or the engine wholly stock. [Release notes](docs/RELEASE-NOTES-2026-11-05-v3.md)
 retain the detailed passed, failed, and incomplete checks.
@@ -80,7 +91,7 @@ See [architecture](docs/ARCHITECTURE.md) and [MI Settings scope](docs/MI-SETTING
 
 - **Architecture:** 64-bit x86 PCs (`amd64` / `x86_64`). This is not an ARM or Apple Silicon image.
 - **Evaluation guidance:** 8 GB RAM, with 16 GB preferred; a disposable USB of 16 GB or larger.
-- **Planning only:** 128 GB internal storage, with 500 GB preferred, is a future desktop target, not permission to install this preview.
+- **Installation planning:** 128 GB internal storage, with 500 GB preferred; back up important data and confirm the target drive before installing.
 - **Firmware and devices:** compatibility must be tested on your own spare/test hardware. Secure Boot remains unverified.
 
 These are project targets, not measured minimums or a certified hardware list.
@@ -88,7 +99,9 @@ Read [requirements](docs/REQUIREMENTS.md) and [hardware reporting](docs/HARDWARE
 
 ## 7. Download and verification
 
-> **Stop before downloading if you need a reliable installed system. This image is for experimental live-USB evaluation only.**
+Try the live session before installation to check your hardware. Back up important
+data, verify the image, and read the [installation guidance](docs/INSTALL.md) and
+[VM-specific known issue](docs/KNOWN-ISSUES.md).
 
 Use the [download page](https://mi-linux.mannindustries.org/download.html) or the
 [existing prerelease](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105).
@@ -110,11 +123,12 @@ The December publication was not a fresh security rebuild.
 1. Read the [known issues](docs/KNOWN-ISSUES.md).
 2. Download and [verify the image](docs/VERIFY-DOWNLOAD.md).
 3. [Create a bootable USB](docs/CREATE-BOOTABLE-USB.md), checking the target before erasing it.
-4. Choose the **live session**, not installation. Avoid important data and sensitive accounts.
-5. Shut down, remove the USB, and [share a redacted report](docs/COMMUNITY.md).
+4. Try the **live session** to check your display, keyboard, network and other devices.
+5. For installation, follow the [installation guide](docs/INSTALL.md), with a backup and a carefully identified destination drive.
+6. [Share a redacted report](docs/COMMUNITY.md), distinguishing physical hardware from a VM.
 
-Start with the [beginner guide](docs/GETTING-STARTED.md). The historical
-[installation-guide address](docs/INSTALL.md) now explains the live-only boundary.
+Start with the [beginner guide](docs/GETTING-STARTED.md) and
+[physical-system evidence](docs/BARE-METAL-VALIDATION.md).
 
 ## 9. Gaming and hardware
 
@@ -143,8 +157,9 @@ and [update policy](docs/UPDATES.md), including the official Debian security ref
 Founder is the intended default curated channel; Tester is an opt-in development
 channel. A signed repository, source change, package upload, ISO, and tested client
 upgrade are different deliverables. None automatically proves the others.
-Do not switch repositories or force upgrades to try to fix this preview's desktop
-freeze. [Update guidance](docs/UPDATES.md) explains the limits and older updater transition.
+Do not switch repositories or force upgrades to work around the unresolved
+VM-specific desktop freeze. [Update guidance](docs/UPDATES.md) explains the limits
+and older updater transition.
 
 ## 12. Documentation
 
@@ -167,7 +182,7 @@ publishing exploit details or personal logs.
 
 ## 14. Roadmap
 
-Priority is evidence before expansion: resolve installed-desktop failure, complete
+Priority is evidence before expansion: investigate the VM-specific desktop failure, complete
 installer/cleanup and update-path validation, verify source/licensing coverage,
 then broaden hardware and application tests. Quarterly candidates are a planning
 cadence, not a release guarantee. [Roadmap](ROADMAP.md) lists gates without invented dates.

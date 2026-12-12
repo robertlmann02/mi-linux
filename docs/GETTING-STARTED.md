@@ -1,6 +1,6 @@
 # Getting started with MI Linux
 
-**Experimental live-USB evaluation only. Do not install this preview on a working system.**
+**Welcome to Founder Preview.** Start with live evaluation, or follow the [installation guide](INSTALL.md) after verifying backups and the destination disk. A [physical reference installation](BARE-METAL-VALIDATION.md) is observed working; this is not universal hardware certification.
 You will learn how to identify the image, prepare a USB, and return to your existing OS.
 A successful desktop on one PC is not proof of compatibility on yours.
 
@@ -29,7 +29,10 @@ If a desktop appears, try the menu, a local app, keyboard/mouse and audio. Avoid
 sensitive accounts and valuable files. If it freezes, do not assume a bad password
 or repeat installation attempts. Follow [troubleshooting](TROUBLESHOOTING.md).
 
-## Finish and report
+## Install, or finish and report
+
+If you want to install after evaluation, follow [installation guidance](INSTALL.md). Keep independent backups and review every disk-change confirmation. The retained desktop failure is specific to the tested VM configuration; its root cause is unresolved.
+
 
 Shut down and remove the USB before restarting your normal OS. Do not rely on
 live-session changes being saved. Report what you actually observed, including

@@ -2,9 +2,7 @@
 
 ## Is MI Linux ready to replace my current operating system?
 
-No. Founder Preview 2026-11-05 v3 is experimental live-USB evaluation media.
-Installed desktop handoff froze in VM testing after authentication. Installation
-is not recommended, even though installed UEFI boot and account audits passed separately.
+Founder Preview can be installed and evaluated with verified backups and careful disk selection. The maintainer reports successful bare-metal installation and daily use, and a working physical reference desktop was independently observed. This is not a universal compatibility or production-security guarantee. The unresolved desktop handoff failure occurred in the tested VM configuration. See [installation guidance](INSTALL.md) and [physical evidence](BARE-METAL-VALIDATION.md).
 
 ## Is this Debian Stable?
 
@@ -22,7 +20,7 @@ it does not rewrite an existing ISO. Historical source coverage is documented
 Two paths are shipped: the boot-menu Debian-based graphical installer has
 documented MI component modifications; Calamares 3.4.2-1 with settings 14.0.2-1
 is separately installed and exposed by the `Install MI Linux` desktop launcher.
-That desktop path is unverified; neither path is recommended. The
+That desktop path remains unverified; the physical reference observation does not establish which installer was used or validate both paths. The
 [December 11 audit](IMAGE-AUDIT-2026-12-11.md) corrects earlier claims that the
 image was wholly stock or did not contain Calamares. Historical design notes
 and screenshots are not acceptance evidence.

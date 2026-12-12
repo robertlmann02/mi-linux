@@ -1,6 +1,6 @@
 # How to verify a download
 
-**This preview is experimental live-USB media, not installation-ready.** Verify
+**Founder Preview supports live evaluation and installation with appropriate backups.** Verify
 before writing a USB. Download only through the
 [project download page](https://mi-linux.mannindustries.org/download.html) or the
 [existing prerelease](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105).

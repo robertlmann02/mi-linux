@@ -1,8 +1,6 @@
 # How to create a bootable MI Linux USB
 
-> **Experimental live-USB evaluation only. Installation is not recommended.**
-> The installed VM desktop froze after successful authentication. This media is
-> not a replacement for a working OS.
+> **Founder Preview:** try the live session or follow [installation guidance](INSTALL.md) with verified backups. A working physical installation is documented; the unresolved desktop freeze occurred in the tested VM configuration.
 
 ## Before you begin
 
@@ -66,7 +64,7 @@ helper rejection or run this placeholder command unchanged.
 ## Boot and finish
 
 Use the test PC's one-time boot menu to select the USB. Choose the **live session**,
-not graphical installation. Secure Boot remains unverified; do not blindly change
+for initial hardware evaluation. To install, follow [installation guidance](INSTALL.md). Secure Boot remains unverified; do not blindly change
 firmware protections. Avoid sensitive data/accounts. When finished, shut down,
 remove the USB, and return to the normal OS. Do not rely on live changes persisting.
 

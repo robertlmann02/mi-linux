@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MI Linux live-USB guide | Installation not recommended</title>
-<meta name="description" content="Experimental November 5 v3: live evaluation only. Boot-menu Debian-based installer has MI modifications; separate Calamares desktop path is unverified. Neither is recommended.">
+<title>Install or try MI Linux | Founder Preview</title>
+<meta name="description" content="Try or install MI Linux Founder Preview. Back up your files, verify the USB and destination disk, and understand installer paths and hardware limits.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mi-linux.mannindustries.org/install.html">
 <meta property="og:site_name" content="MI Linux · Mann Industries">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MI Linux live-USB guide | Installation not recommended">
-<meta property="og:description" content="Experimental November 5 v3: live evaluation only. Boot-menu Debian-based installer has MI modifications; separate Calamares desktop path is unverified. Neither is recommended.">
+<meta property="og:title" content="Install or try MI Linux | Founder Preview">
+<meta property="og:description" content="Try or install MI Linux Founder Preview. Back up your files, verify the USB and destination disk, and understand installer paths and hardware limits.">
 <meta property="og:url" content="https://mi-linux.mannindustries.org/install.html">
 <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MI Linux live-USB guide | Installation not recommended">
-<meta name="twitter:description" content="Experimental November 5 v3: live evaluation only. Boot-menu Debian-based installer has MI modifications; separate Calamares desktop path is unverified. Neither is recommended.">
+<meta name="twitter:title" content="Install or try MI Linux | Founder Preview">
+<meta name="twitter:description" content="Try or install MI Linux Founder Preview. Back up your files, verify the USB and destination disk, and understand installer paths and hardware limits.">
 <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
@@ -30,27 +30,27 @@
 <a href="index.html">Overview</a>
 <a href="download.html">Download</a>
 <a href="tour.html">Tour</a>
-<a href="install.html" aria-current="page">USB guide</a>
+<a href="install.html" aria-current="page">Install / USB</a>
 <a href="known-issues.html">Known issues</a>
 </nav>
 </header>
 <main id="main" tabindex="-1">
 <section class="page-intro">
-<p class="eyebrow">Live-USB guide</p>
-<h1>Try the preview without replacing your system.</h1>
-<p class="lede">This guide is for experimental evaluation, not a recommended installation path.</p>
+<p class="eyebrow">Install / USB guide</p>
+<h1>Try or install MI Linux Founder Preview.</h1>
+<p class="lede">Start with a live session, or install after verifying your backups and destination disk. A physical reference installation is observed working.</p>
 </section>
 <section class="panel">
 <aside class="release-notice" aria-label="Experimental release warning">
-<strong>Experimental · live-USB evaluation only</strong>
-<p>Installation is not recommended. The November 5 v3 image has an unresolved GNOME login-to-desktop handoff failure, even after successful authentication. A usable desktop is not guaranteed. <a href="known-issues.html">Read known issues before continuing.</a>
+<strong>Founder Preview · evaluation and installation</strong>
+<p>A physical reference installation is observed working, and the maintainer reports successful installation and daily use. The retained GNOME handoff failure occurred in the tested VM configuration; its root cause is unresolved. Back up your files and check your hardware before installing. See <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/BARE-METAL-VALIDATION.md">physical installation evidence and limits</a> and <a href="known-issues.html">known issues</a>.
 </p>
 </aside>
 <h2>Before writing a USB</h2>
 <ul class="prose-list">
 <li>Back up important files and use a spare USB drive. Writing an image erases the selected drive.</li>
 <li>Disconnect other removable drives and identify the intended USB carefully. Do not select an internal system disk.</li>
-<li>Use a spare computer or isolated test environment. Do not rely on this image for daily work.</li>
+<li>Prefer a spare disk for initial installation. The maintainer reports daily use; decide suitability for your own workload and keep recovery media and backups.</li>
 <li>Hardware compatibility and Secure Boot support are not universally verified.</li>
 </ul>
 <h2 class="subheading">Evaluation steps</h2>
@@ -63,10 +63,10 @@
 <li>Use your computer's one-time boot menu to select the USB. Choose the live evaluation option rather than an installation option.</li>
 <li>If the session stalls at login or the desktop handoff, stop the evaluation. Do not interpret successful authentication as a working desktop.</li>
 </ol>
-<h2 class="subheading">Why there are no installation steps here</h2>
-<p>The November 5 v3 image includes a boot-menu Debian-based graphical installer with documented MI component modifications. Calamares is also shipped through a separate <strong>Install MI Linux</strong> desktop launcher; that path is present but unverified. Neither path is recommended. See the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">December 11 exact-image audit correction</a>. Installed-system desktop usability has not cleared the release acceptance gate, and a GNOME login-to-desktop handoff failure is known. <strong>Installation is not recommended.</strong>
+<h2 class="subheading">Installing the preview</h2>
+<p>The November 5 v3 image includes a boot-menu Debian-based graphical installer with documented MI component modifications. Calamares is also shipped through a separate <strong>Install MI Linux</strong> desktop launcher; that path is present but unverified. The physical reference observation does not validate both installer paths. See the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">December 11 exact-image audit correction</a>. A physical reference installation is observed working; the retained desktop failure occurred in the tested VM configuration. The exact original ISO and installer path for the reference system are not established, and this overview is not a new installer replay.
 </p>
-<p>Do not repartition your everyday computer to work around the session failure. No password workaround or later source fix is represented here as an image repair.</p>
+<p>Before installation, verify independent backups and recovery media. Choose the boot-menu graphical installer if proceeding; identify the destination by model and capacity, review partitioning and formatting changes, and confirm only when you understand what will be erased. Complete the installer, remove the USB when prompted, and verify that the installed system reaches a responsive desktop. Stop if the target or proposed disk changes are unclear. Do not repartition another disk to work around the VM failure, and do not treat newer source as a repair included in the unchanged ISO.</p>
 <div class="link-row">
 <a href="known-issues.html">Known issues</a>
 <a href="release-notes.html">Exact image record</a>
@@ -87,7 +87,7 @@
 <a href="https://buymeacoffee.com/robertlmann02">Support development</a>
 <a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
 </div>
-<p class="small">Founder Preview is experimental, not a production or installation-ready release.</p>
+<p class="small">Founder Preview: back up before installation; hardware compatibility and security coverage have limits.</p>
 </footer>
 </body>
 </html>

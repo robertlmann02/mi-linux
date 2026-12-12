@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MI Linux visual references | Illustrations and older captures</title>
-<meta name="description" content="Historical MI Linux illustrations and older boot/login captures. Desktop and taskbar provenance is unverified; these are not current-image acceptance evidence.">
+<title>MI Linux desktop tour | Real installed desktop</title>
+<meta name="description" content="See a real installed MI Linux desktop captured on physical reference hardware, with the original branding and taskbar. Older boot and login images are labeled separately.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mi-linux.mannindustries.org/tour.html">
 <meta property="og:site_name" content="MI Linux · Mann Industries">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MI Linux visual references | Illustrations and older captures">
-<meta property="og:description" content="Historical MI Linux illustrations and older boot/login captures. Desktop and taskbar provenance is unverified; these are not current-image acceptance evidence.">
+<meta property="og:title" content="MI Linux desktop tour | Real installed desktop">
+<meta property="og:description" content="See a real installed MI Linux desktop captured on physical reference hardware, with the original branding and taskbar. Older boot and login images are labeled separately.">
 <meta property="og:url" content="https://mi-linux.mannindustries.org/tour.html">
 <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MI Linux visual references | Illustrations and older captures">
-<meta name="twitter:description" content="Historical MI Linux illustrations and older boot/login captures. Desktop and taskbar provenance is unverified; these are not current-image acceptance evidence.">
+<meta name="twitter:title" content="MI Linux desktop tour | Real installed desktop">
+<meta name="twitter:description" content="See a real installed MI Linux desktop captured on physical reference hardware, with the original branding and taskbar. Older boot and login images are labeled separately.">
 <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
@@ -30,48 +30,56 @@
 <a href="index.html">Overview</a>
 <a href="download.html">Download</a>
 <a href="tour.html" aria-current="page">Tour</a>
-<a href="install.html">USB guide</a>
+<a href="install.html">Install / USB</a>
 <a href="known-issues.html">Known issues</a>
 </nav>
 </header>
 <main id="main" tabindex="-1">
 <section class="page-intro">
-<p class="eyebrow">Historical visual tour</p>
+<p class="eyebrow">The installed desktop</p>
 <h1>A look at the MI Linux desktop.</h1>
-<p class="lede">The desktop and taskbar images are historical illustrations/reference images with unverified provenance, not verified OS screenshots. The boot and login captures are from older builds. None demonstrates acceptance of the November 5 v3 download.</p>
+<p class="lede">A real MI Linux GNOME Wayland desktop, captured on physical reference hardware on December 12, 2026. See the familiar bottom taskbar and the system's existing Mann Industries artwork, without a generated interface or replacement branding.</p>
 </section>
 <section class="panel">
 <aside class="release-notice" aria-label="Experimental release warning">
-<strong>Experimental · live-USB evaluation only</strong>
-<p>Installation is not recommended. The November 5 v3 image has an unresolved GNOME login-to-desktop handoff failure, even after successful authentication. A usable desktop is not guaranteed. <a href="known-issues.html">Read known issues before continuing.</a>
+<strong>Founder Preview · evaluation and installation</strong>
+<p>A physical reference installation is observed working, and the maintainer reports successful installation and daily use. The retained GNOME handoff failure occurred in the tested VM configuration; its root cause is unresolved. Back up your files and check your hardware before installing. See <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/BARE-METAL-VALIDATION.md">physical installation evidence and limits</a> and <a href="known-issues.html">known issues</a>.
 </p>
 </aside>
-<p>All visuals below are historical. The desktop illustration has been cropped to remove an old upper annotation while retaining the central artwork and taskbar. Its source and composition are not verified as an OS capture. App choices, layout, boot screens and login behavior can differ from the downloadable image. No visual here demonstrates a fixed session handoff or a successful installation.</p>
+<p>The first two images are an actual installed-session capture and a taskbar detail from that same capture. Older boot and login images are individually labeled. The physical system is an existing reference installation; its exact original ISO and installation path were not recovered. See <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/SCREENSHOTS.md">capture provenance</a>. The separate tested VM freeze remains unresolved.</p>
 <a class="button secondary" href="download.html">Review experimental download details</a>
+</section>
+<section class="panel" aria-labelledby="desktop-demo-heading">
+<h2 id="desktop-demo-heading">See the installed desktop in use.</h2>
+<video controls preload="metadata" poster="assets/tour/installed-desktop-2026-12.png" width="1920" height="804" style="display:block;width:100%;height:auto">
+<source src="assets/tour/installed-desktop-demo-2026-12.mp4" type="video/mp4">
+<a href="assets/tour/installed-desktop-demo-2026-12.mp4">Download the desktop demo</a>
+</video>
+<p>A two-minute recording of real desktop navigation and application windows on the physical reference installation, captured December 12, 2026. It includes Settings, Files, Evolution's first-run wizard, Welcome and MI Settings. The full duration is retained, with clearly labeled privacy masks over local account/device details and personal usage statistics. Resized for the web; no audio or simulated application UI. Additional user-installed applications are visible, not a guarantee of ISO contents, security status or game performance.</p>
 </section>
 <section class="features">
 <div class="section-heading">
-<p class="eyebrow">Illustrations &amp; older captures</p>
+<p class="eyebrow">Real desktop &amp; historical boot captures</p>
 <h2>Familiar layout. Original artwork.</h2>
 </div>
 <div class="tour-grid two">
 <figure class="tour-shot">
-<img src="assets/tour/historical-desktop-reference.png" alt="Historical MI Linux desktop illustration; not a verified OS screenshot" loading="lazy">
+<img src="assets/tour/installed-desktop-2026-12.png" alt="Installed MI Linux GNOME Wayland desktop on physical reference hardware, captured December 12, 2026" loading="lazy" width="1920" height="804">
 <figcaption>
-<strong>Desktop layout · historical illustration</strong>
-<br>Reference illustration with a bottom taskbar and Mann Industries artwork. Provenance unverified; not a verified OS screenshot.</figcaption>
+<strong>Installed desktop · December 12, 2026</strong>
+<br>Actual physical reference installation with its MI Linux branding, bottom taskbar and desktop icons. Resized from the native 3440 × 1440 capture; exact originating ISO unconfirmed.</figcaption>
 </figure>
 <figure class="tour-shot taskbar-detail">
-<img src="assets/tour/historical-taskbar.png" alt="Historical MI Linux taskbar reference illustration" loading="lazy">
+<img src="assets/tour/installed-taskbar-2026-12.png" alt="MI Linux menu and taskbar cropped from the December 12 installed desktop capture" loading="lazy" width="1200" height="56">
 <figcaption>
-<strong>Taskbar detail · reference illustration</strong>
-<br>Historical layout reference showing a launcher, app icons, clock and tray. Provenance unverified; not proof of installed applications or runtime behavior.</figcaption>
+<strong>Taskbar detail · same installed-session capture</strong>
+<br>Native-pixel detail of the MI Linux menu and app launchers. A crop of the desktop image above, not a separate capture or an application-performance test.</figcaption>
 </figure>
 <figure class="tour-shot">
 <img src="assets/tour/boot-menu.jpg" alt="Historical MI Linux boot menu" loading="lazy">
 <figcaption>
 <strong>Boot menu · historical capture</strong>
-<br>Earlier-build boot menu, not evidence of the current image's installer behavior. The exact public image has a boot-menu Debian-based graphical installer with MI component modifications and a separate Calamares desktop path present but unverified. Neither is recommended.</figcaption>
+<br>Earlier-build boot menu, not evidence of the current image's installer behavior. The exact public image has a boot-menu Debian-based graphical installer with MI component modifications and a separate Calamares desktop path present but unverified. The physical reference observation does not validate both installer paths.</figcaption>
 </figure>
 <figure class="tour-shot">
 <img src="assets/tour/boot-splash.jpg" alt="Historical MI Linux startup artwork" loading="lazy">
@@ -113,7 +121,7 @@
 <a href="https://buymeacoffee.com/robertlmann02">Support development</a>
 <a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
 </div>
-<p class="small">Founder Preview is experimental, not a production or installation-ready release.</p>
+<p class="small">Founder Preview: back up before installation; hardware compatibility and security coverage have limits.</p>
 </footer>
 </body>
 </html>

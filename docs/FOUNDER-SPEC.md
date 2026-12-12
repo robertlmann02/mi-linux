@@ -1,7 +1,7 @@
 # MI Linux Founder design specification
 
 This is a product-direction reference, not a feature acceptance report.
-The public Founder Preview 2026-11-05 v3 remains experimental live-USB media.
+The public Founder Preview 2026-11-05 v3 remains a preview for live evaluation and installation with appropriate backups.
 Read [release notes](RELEASE-NOTES-2026-11-05-v3.md) for what was actually observed.
 
 ## Identity
@@ -46,5 +46,5 @@ and outcome checks; package presence is not protection.
 Publish exact image identities, verification assets, source-coverage limits,
 known issues and public-safe screenshots. The exact public image ships both a boot-menu Debian-based graphical installer
 with MI component modifications and a separate Calamares desktop path present
-but unverified; neither is recommended. See [December 11 audit](IMAGE-AUDIT-2026-12-11.md). Preserve licenses
+but unverified. A [working physical reference installation](BARE-METAL-VALIDATION.md) does not validate both installer paths. See [December 11 audit](IMAGE-AUDIT-2026-12-11.md). Preserve licenses
 and branding rights. See [release gates](RELEASE-CHECKLIST.md) and [roadmap](../ROADMAP.md).

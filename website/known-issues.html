@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MI Linux known issues | Founder Preview</title>
-<meta name="description" content="Known GNOME login-to-desktop handoff failure in MI Linux November 5 v3. Experimental live-USB evaluation only; installation is not recommended.">
+<meta name="description" content="MI Linux known issues: a working physical reference installation, an unresolved VM-specific GNOME handoff failure, installer limits and hardware coverage.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mi-linux.mannindustries.org/known-issues.html">
 <meta property="og:site_name" content="MI Linux · Mann Industries">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MI Linux known issues | Founder Preview">
-<meta property="og:description" content="Known GNOME login-to-desktop handoff failure in MI Linux November 5 v3. Experimental live-USB evaluation only; installation is not recommended.">
+<meta property="og:description" content="MI Linux known issues: a working physical reference installation, an unresolved VM-specific GNOME handoff failure, installer limits and hardware coverage.">
 <meta property="og:url" content="https://mi-linux.mannindustries.org/known-issues.html">
 <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MI Linux known issues | Founder Preview">
-<meta name="twitter:description" content="Known GNOME login-to-desktop handoff failure in MI Linux November 5 v3. Experimental live-USB evaluation only; installation is not recommended.">
+<meta name="twitter:description" content="MI Linux known issues: a working physical reference installation, an unresolved VM-specific GNOME handoff failure, installer limits and hardware coverage.">
 <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
@@ -30,7 +30,7 @@
 <a href="index.html">Overview</a>
 <a href="download.html">Download</a>
 <a href="tour.html">Tour</a>
-<a href="install.html">USB guide</a>
+<a href="install.html">Install / USB</a>
 <a href="known-issues.html" aria-current="page">Known issues</a>
 </nav>
 </header>
@@ -42,14 +42,14 @@
 </section>
 <section class="panel">
 <aside class="release-notice" aria-label="Experimental release warning">
-<strong>Experimental · live-USB evaluation only</strong>
-<p>Installation is not recommended. The November 5 v3 image has an unresolved GNOME login-to-desktop handoff failure, even after successful authentication. A usable desktop is not guaranteed. <a href="known-issues.html">Read known issues before continuing.</a>
+<strong>Founder Preview · evaluation and installation</strong>
+<p>A physical reference installation is observed working, and the maintainer reports successful installation and daily use. The retained GNOME handoff failure occurred in the tested VM configuration; its root cause is unresolved. Back up your files and check your hardware before installing. See <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/BARE-METAL-VALIDATION.md">physical installation evidence and limits</a> and <a href="known-issues.html">known issues</a>.
 </p>
 </aside>
-<h2>GNOME session handoff fails</h2>
-<p>Authentication can succeed while the transition from login to a usable GNOME desktop still fails. A successful PAM authentication result is not a desktop acceptance pass. The failure remains unresolved for this image.</p>
-<h2 class="subheading">Installation is not recommended</h2>
-<p>The boot-menu Debian-based graphical installer includes documented MI component modifications. A separate Calamares desktop path is present but unverified; neither path is recommended. Installer presence does not establish a usable installed desktop. The <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">December 11 exact-image audit</a> corrects earlier installer descriptions and records the shipped desktop-icon helper syntax error. Do not replace an existing operating system or rely on this release for daily or production use.</p>
+<h2>GNOME handoff failure in the tested VM configuration</h2>
+<p>In the tested VM configuration, PAM authentication succeeded and GNOME Shell started, but the handoff visually froze. Root cause remains unresolved. A separate physical reference installation is observed working; the VM failure must not be generalized to all bare-metal installations.</p>
+<h2 class="subheading">Installer evidence and installation precautions</h2>
+<p>The boot-menu Debian-based graphical installer includes documented MI component modifications. A separate Calamares desktop path is present but unverified; the physical reference observation does not validate both installer paths. Installer presence does not establish a usable installed desktop. The <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">December 11 exact-image audit</a> corrects earlier installer descriptions and records the shipped desktop-icon helper syntax error. Follow the <a href="install.html">installation guide</a>, verify independent backups, and review the destination disk before making changes. The maintainer reports daily use; this does not certify all hardware or production-security coverage.</p>
 <h2 class="subheading">Historical baseline</h2>
 <p>The image was built November 5, 2026 and released December 5, 2026. It is not a fresh security-updated build. Later source changes do not alter the bytes of this download.</p>
 <h2 class="subheading">Compatibility is not a blanket promise</h2>
@@ -75,7 +75,7 @@
 <a href="https://buymeacoffee.com/robertlmann02">Support development</a>
 <a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
 </div>
-<p class="small">Founder Preview is experimental, not a production or installation-ready release.</p>
+<p class="small">Founder Preview: back up before installation; hardware compatibility and security coverage have limits.</p>
 </footer>
 </body>
 </html>

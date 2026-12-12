@@ -30,7 +30,7 @@ December 5. An ISO replacement, package publication and a source merge are separ
 Back up personal files independently before changes. Review the selected suite,
 trusted key, package transaction and holds. Do not paste arbitrary source lists,
 force dpkg dependencies, use unrestricted full-upgrade, or switch to an unreviewed Debian Testing source
-to work around this preview's desktop failure.
+to work around the unresolved desktop failure in the tested VM configuration.
 
 The newer Update Manager source uses `--with-new-pkgs --no-remove upgrade` for
 user-requested updates. An older running manager can require a first pass to

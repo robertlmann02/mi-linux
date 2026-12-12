@@ -1,6 +1,6 @@
 # Known issues — Founder Preview 2026-11-05 v3
 
-> **Experimental live USB evaluation only. Not production-ready or installation-ready. The maintainer reports a successful physical live-USB boot; installation was NOT tested by the maintainer. VM installed-system login/desktop handoff freezes despite successful PAM authentication.**
+**December 12, 2026 correction:** the maintainer reports successful bare-metal installation and daily use. A physical reference installation was independently observed running MI Linux from an NVMe ext4 root, with an active GNOME Wayland desktop and a successful Mutter display-state query. The retained login/desktop failure occurred in the tested VM configuration; its root cause remains unresolved. This is not evidence of a general bare-metal failure. See [physical installation evidence and limits](BARE-METAL-VALIDATION.md).
 
 Built November 5, 2026; released December 5, 2026. Exact ISO SHA256: `1545c0b7c03884c025f06903c7a7729fbf0beeb5348970b81ac64e834703bc6b`.
 
@@ -8,21 +8,21 @@ Built November 5, 2026; released December 5, 2026. Exact ISO SHA256: `1545c0b7c0
 
 Maintainer-reported successful boot. Full ISO-length USB read-back matches the published SHA256. This is not an installation pass.
 
-## Installed UEFI boot
+## VM installed UEFI boot
 
 Passed separately: media-detached VM boot reached GDM through the installed EFI loader.
 
-## Installed account audit
+## VM installed account audit
 
 Passed separately: stock-created UID/GID 1000 account, sudo membership, locked root, no retained live account or enabled GDM autologin. This does not establish a usable desktop.
 
-## Installed login / desktop
+## VM installed login / desktop
 
-FAILED acceptance: GDM handoff visually froze. Retained logs prove PAM authenticated and GNOME Shell started; this is not a wrong-password diagnosis. Root cause remains unresolved.
+FAILED acceptance in the tested VM configuration: GDM handoff visually froze. Retained logs prove PAM authenticated and GNOME Shell started; this is not a wrong-password diagnosis. Root cause remains unresolved.
 
 ## MI Settings / Evolution GUI
 
-Unverified in the actual installed user desktop; no successful launch/interaction acceptance is claimed.
+December 12 physical-reference recording: MI Settings renders and its pages are navigated; Evolution's first-run wizard, Welcome, Files and GNOME Settings are also visibly rendered. These are positive physical-session observations, separate from the failed VM session. Complete settings-change workflows, a configured mail account and application performance were not tested by this recording. See [recording and provenance](SCREENSHOTS.md).
 
 ## Late installer cleanup audit
 
@@ -30,7 +30,7 @@ Incomplete: final apt-get clean and apt-cache gencaches boundaries were not reta
 
 ## Secure Boot / hardware coverage
 
-Secure Boot unverified. One physical USB boot is not broad firmware, GPU, Wi-Fi, suspend, BIOS-installed boot or hardware compatibility certification.
+Secure Boot unverified. A working physical reference installation and a physical USB boot are not broad firmware, GPU, Wi-Fi, suspend, BIOS-installed boot or hardware compatibility certification.
 
 ## Package baseline / security
 
@@ -49,7 +49,7 @@ The boot-menu Debian-based GTK installer includes `base-installer
 1:0.198+mi20261105.4` source-policy derivatives. Debian visual branding can remain,
 but it does not mean an unmodified engine. A separate Calamares `3.4.2-1` /
 settings `14.0.2-1` desktop path is also shipped through **Install MI Linux**;
-that path is present but unverified. **Neither path is recommended.** This is a
+that path is present but unverified. The December 12 physical-installation correction does not establish which installer created the reference installation or validate both paths. This is a
 documentation correction, not a historical image change. See [exact-image audit](IMAGE-AUDIT-2026-12-11.md).
 
 The shipped `add-calamares-desktop-icon` helper has a confirmed shell syntax
@@ -69,6 +69,6 @@ Audited historical recipe and modified-installer source exports are published on
 - [Modified installer sources](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/mi-linux-2026-11-05-v3-installer-source.tar.gz)
 - [SHA256 manifest](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/SOURCE-ASSET-SHA256SUMS) and [manifest signature](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/SOURCE-ASSET-SHA256SUMS.asc)
 
-These provide the audited historical recipe export and the three modified installer derivatives without replacing the current default recipe. **Whole-ISO source closure and standalone reproducibility remain incomplete.** Native source references are supplied, but full native/vendor source retrieval, historical assembly inputs and remaining license-scope checks are not claimed complete. See [exact coverage and remaining gaps](CORRESPONDING-SOURCE-2026-11-05-v3.md). Source publication does not change the failed/unverified runtime acceptance checks.
+These provide the audited historical recipe export and the three modified installer derivatives without replacing the current default recipe. **Whole-ISO source closure and standalone reproducibility remain incomplete.** Native source references are supplied, but full native/vendor source retrieval, historical assembly inputs and remaining license-scope checks are not claimed complete. See [exact coverage and remaining gaps](CORRESPONDING-SOURCE-2026-11-05-v3.md). Source publication does not repair the VM-specific failure or fill the remaining unverified checks; the separate physical-installation observation is recorded above.
 
-See [release notes](RELEASE-NOTES-2026-11-05-v3.md) and [live USB guidance](INSTALL.md).
+See [release notes](RELEASE-NOTES-2026-11-05-v3.md) and [installation and live USB guidance](INSTALL.md).

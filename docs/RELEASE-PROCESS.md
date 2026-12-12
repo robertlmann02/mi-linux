@@ -1,7 +1,7 @@
 # Release process and acceptance evidence
 
 No new release, version or tag is created by this documentation. The existing
-public image remains Founder Preview 2026-11-05 v3, experimental live USB only.
+public image remains Founder Preview 2026-11-05 v3. A [working physical installation](BARE-METAL-VALIDATION.md) is documented separately from the VM-specific failure and does not automatically satisfy every release gate.
 
 ## Candidate record
 

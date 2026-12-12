@@ -1,8 +1,7 @@
 # Exact-image static audit — December 11, 2026
 
 **Static inspection, not runtime acceptance, a vulnerability assessment, or release approval.**
-The existing preview remains **experimental live-USB evaluation only**. Neither
-installer path is recommended. No new image, version, tag or public artifact was
+At the time of this December 11 audit, documentation advised live-USB evaluation only and recommended neither installer path. **That blanket guidance is superseded by the December 12 correction below** and the [current installation guide](INSTALL.md). No new image, version, tag or public artifact was
 created or changed by this audit.
 
 ## Artifact and dated correction
@@ -39,9 +38,9 @@ The correction changes documentation, not historical image bytes or release hist
    `calamares-install-debian`. Presence does not prove launcher execution,
    completed installation, account cleanup or a usable installed desktop.
 
-**Neither is recommended.** Earlier VM installed-boot/account/PAM observations
+**December 12 correction:** the earlier blanket recommendation is superseded; physical installation is observed working without establishing its installer path. Earlier VM installed-boot/account/PAM observations
 are scoped historical results, not acceptance of both installer paths. The
-installed desktop handoff failure remains unresolved; static inspection did not
+desktop handoff failure in the tested VM configuration remains unresolved; static inspection did not
 repeat installation or prove Secure Boot.
 
 The live filesystem kernel is `6.19.8+deb14-amd64`, distinct from the installer
@@ -210,3 +209,10 @@ No boot, VM, installation, extracted-executable execution, package transaction,
 signing or public artifact modification was performed. See [known issues](KNOWN-ISSUES.md),
 [release evidence process](RELEASE-PROCESS.md), [Privacy](../PRIVACY.md) and
 [Security](../SECURITY.md) for their separate scopes.
+
+
+## December 12, 2026 — physical-installation documentation correction
+
+**December 12, 2026 correction:** the maintainer reports successful bare-metal installation and daily use. A physical reference installation was independently observed running MI Linux from an NVMe ext4 root, with an active GNOME Wayland desktop and a successful Mutter display-state query. The retained login/desktop failure occurred in the tested VM configuration; its root cause remains unresolved. This is not evidence of a general bare-metal failure. See [physical installation evidence and limits](BARE-METAL-VALIDATION.md).
+
+This later observation does not replay either installer path, establish the reference system’s exact original ISO, complete late cleanup/account checks, or change this exact-image audit’s bytes, source-coverage findings and technical VM evidence. Earlier blanket installation warnings are superseded by the [current installation guide](INSTALL.md); Secure Boot and broad hardware compatibility remain unverified.

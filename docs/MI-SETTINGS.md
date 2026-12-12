@@ -6,7 +6,7 @@ steps below describe the initial 0.1.0-17 integration. Newer default-settings
 [retirement](WALLPAPER-SYNC-RETIREMENT.md). Do not treat these initial version
 numbers as a current public repository inventory. The downloadable image's boot-menu Debian-based graphical installer includes
 MI component modifications; a separate Calamares desktop path is also present
-but unverified. Neither is recommended. See [exact-image audit](IMAGE-AUDIT-2026-12-11.md)
+but unverified. A [working physical reference installation](BARE-METAL-VALIDATION.md) does not establish its exact original installer path. See [exact-image audit](IMAGE-AUDIT-2026-12-11.md)
 and separate [known issues](KNOWN-ISSUES.md).
 
 This source integration targets the next ISO build and existing-system package

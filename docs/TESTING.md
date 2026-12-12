@@ -32,7 +32,7 @@ login/handoff; update-source/trust preservation; and hardware/Secure Boot result
 Tie every result to the final bytes. Rebuilding invalidates earlier image acceptance.
 
 For the public November 5 v3 image, installed UEFI boot/account audit passed
-separately but the installed desktop froze after PAM authentication. This is not
+separately in the tested VM configuration, but that VM desktop froze after PAM authentication. A [physical reference installation](BARE-METAL-VALIDATION.md) was independently observed working on December 12, 2026; its exact original ISO and installer path are not established. This is not
 a password-failure diagnosis. Secure Boot and complete late cleanup evidence remain
 unverified. [Known issues](KNOWN-ISSUES.md) retain the full distinction.
 

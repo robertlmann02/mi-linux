@@ -1,6 +1,6 @@
 # Documentation
 
-Start with the live-USB guides. The historical preview is not recommended for installation.
+Start with the live-USB and installation guides. A working physical reference installation is documented separately from the unresolved VM-specific failure.
 
 ## Try and understand
 
@@ -8,7 +8,7 @@ Start with the live-USB guides. The historical preview is not recommended for in
 - [Requirements](REQUIREMENTS.md): targets versus verified compatibility.
 - [Verify a download](VERIFY-DOWNLOAD.md): Windows, macOS, Linux and signatures.
 - [Create a bootable USB](CREATE-BOOTABLE-USB.md): erases the selected USB.
-- [Live-only installation-guide alias](INSTALL.md): why installation is not recommended.
+- [Installation and live-USB guide](INSTALL.md): backups, disk selection and installer evidence.
 - [FAQ](FAQ.md) and [Troubleshooting](TROUBLESHOOTING.md).
 - [Screenshots and provenance](SCREENSHOTS.md).
 
@@ -38,6 +38,7 @@ Start with the live-USB guides. The historical preview is not recommended for in
 - [December 11 exact-image audit and installer correction](IMAGE-AUDIT-2026-12-11.md).
 - [November 5 v3 release notes](RELEASE-NOTES-2026-11-05-v3.md).
 - [Known issues](KNOWN-ISSUES.md).
+- [Physical reference installation evidence](BARE-METAL-VALIDATION.md).
 - [Corresponding-source coverage and remaining gaps](CORRESPONDING-SOURCE-2026-11-05-v3.md).
 
 Current source is not a complete recipe for reproducing the historical image.

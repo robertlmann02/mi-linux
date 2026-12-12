@@ -12,8 +12,7 @@ separate privacy terms. Enabling a cloud account or installing optional software
 can change what is transmitted. Do not interpret “no MI Linux telemetry” as
 “no network traffic” or a universal upstream no-telemetry guarantee.
 
-The public preview is not recommended for sensitive data, daily work, or
-installation. Its historical baseline and desktop limitations are documented in
+The public preview is not recommended for sensitive production data. The maintainer reports successful physical installation and daily use; this does not establish a comprehensive privacy or security audit. Its historical baseline and VM-specific desktop limitations are documented in
 [known issues](docs/KNOWN-ISSUES.md).
 
 ## Website, downloads and donations

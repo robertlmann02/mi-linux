@@ -57,7 +57,7 @@ guide does not claim a successful image build from those commands.
 
 The published historical image contains a boot-menu Debian-based graphical
 installer with MI component modifications and a separate, unverified Calamares
-desktop path; neither is recommended. See [exact-image audit](IMAGE-AUDIT-2026-12-11.md).
+desktop path. See [exact-image audit](IMAGE-AUDIT-2026-12-11.md) and the separate [working physical reference installation](BARE-METAL-VALIDATION.md). The current source default does not restrict installation of that historical ISO.
 Newer source profile isolation/legacy-Calamares separation is future candidate
 work, not a retroactive change to that image. Do not claim image metadata is fully known without an
 actual discovery receipt for the exact candidate.
