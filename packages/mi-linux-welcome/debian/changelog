@@ -1,3 +1,10 @@
+mi-linux-welcome (0.1.0-9) forky-founder; urgency=medium
+
+  * Record the owner-approved GPLv3 scope for original MI-owned components.
+  * Preserve upstream licenses and reserved Mann Industries artwork rights.
+
+ -- Mann Industries <mi-linux-maintainers@mannindustries.org>  Sat, 12 Dec 2026 05:30:00 -0500
+
 mi-linux-welcome (0.1.0-8) forky-founder; urgency=medium
 
   * Route reviewed application selections through Update Manager without elevated shells.

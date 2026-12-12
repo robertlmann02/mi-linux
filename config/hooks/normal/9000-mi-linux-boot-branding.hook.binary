@@ -13,23 +13,29 @@ for candidate in binary ../binary ../../binary ../../../binary; do
 done
 
 ASSET_DIR=""
-for candidate in assets ../assets ../../assets ../../../assets; do
-    if [ -d "$candidate" ]; then
+for prefix in . .. ../.. ../../..; do
+    candidate="$prefix/packages/mi-linux-branding/assets"
+    if [ -f "$candidate/mi-linux-boot-splash.png" ]; then
         ASSET_DIR="$candidate"
         break
     fi
 done
 
-if [ -z "$BINARY_DIR" ]; then
-    echo "MI Linux boot branding: binary tree not present yet; skipping without failing."
-    exit 0
-fi
+[ -n "$BINARY_DIR" ] || { echo "MI Linux boot branding: binary tree missing" >&2; exit 1; }
+[ -n "$ASSET_DIR" ] || { echo "MI Linux boot branding: approved source missing" >&2; exit 1; }
+BOOT_ART="$ASSET_DIR/mi-linux-boot-splash.png"
+printf '%s  %s\n' '1a8dcdc53aed6e23beb846778d864b0194059da3f9a7a409b319e987e99dc1c6' "$BOOT_ART" | sha256sum -c -
+# Both boot menus use a 640x480 canvas. Fit, never crop or distort the original.
+# Preserve the full-resolution original independently of this derived menu image.
+command -v convert >/dev/null 2>&1 || { echo "ImageMagick convert required" >&2; exit 1; }
+MENU_ART=$(mktemp --suffix=.png)
+trap 'rm -f "$MENU_ART"' EXIT HUP INT TERM
+convert "$BOOT_ART" -resize 640x480 -background '#031224' -gravity center -extent 640x480 -strip "PNG24:$MENU_ART"
+[ "$(identify -format '%wx%h' "$MENU_ART")" = 640x480 ]
 
 if [ -d "$BINARY_DIR/boot/grub" ]; then
-    if [ -n "$ASSET_DIR" ] && [ -f "$ASSET_DIR/mi-linux-boot-splash.png" ]; then
-        mkdir -p "$BINARY_DIR/boot/grub"
-        cp "$ASSET_DIR/mi-linux-boot-splash.png" "$BINARY_DIR/boot/grub/splash.png"
-    fi
+    cp "$BOOT_ART" "$BINARY_DIR/boot/grub/mi-linux-boot-original.png"
+    cp "$MENU_ART" "$BINARY_DIR/boot/grub/splash.png"
     if [ -f "$BINARY_DIR/boot/grub/grub.cfg" ]; then
         sed -i \
           -e 's/menuentry "Live system (amd64)"/menuentry "Try or Install MI Linux"/' \
@@ -50,7 +56,7 @@ if [ -d "$BINARY_DIR/boot/grub" ]; then
                 echo 'insmod all_video'
                 echo 'insmod gfxterm'
                 echo 'loadfont /boot/grub/unicode.pf2'
-                echo 'set gfxmode=auto'
+                echo 'set gfxmode=640x480'
                 echo 'terminal_output gfxterm'
                 echo 'background_image /boot/grub/splash.png'
                 echo 'set menu_color_normal=white/black'
@@ -60,6 +66,7 @@ if [ -d "$BINARY_DIR/boot/grub" ]; then
             } > "$tmp"
             mv "$tmp" "$BINARY_DIR/boot/grub/grub.cfg"
         else
+            sed -i 's/^set gfxmode=.*/set gfxmode=640x480/' "$BINARY_DIR/boot/grub/grub.cfg"
             if grep -q '^set timeout=' "$BINARY_DIR/boot/grub/grub.cfg"; then
                 sed -i 's/^set timeout=.*/set timeout=5/' "$BINARY_DIR/boot/grub/grub.cfg"
             else
@@ -70,13 +77,8 @@ if [ -d "$BINARY_DIR/boot/grub" ]; then
 fi
 
 if [ -d "$BINARY_DIR/isolinux" ]; then
-    if [ -n "$ASSET_DIR" ] && [ -f "$ASSET_DIR/mi-linux-boot-splash-640x480.png" ]; then
-        # Syslinux/ISOLINUX draws its Debian title from this background image,
-        # so replace it directly; text substitutions alone are not enough.
-        cp "$ASSET_DIR/mi-linux-boot-splash-640x480.png" "$BINARY_DIR/isolinux/splash.png"
-    elif [ -n "$ASSET_DIR" ] && [ -f "$ASSET_DIR/mi-linux-boot-splash.png" ]; then
-        cp "$ASSET_DIR/mi-linux-boot-splash.png" "$BINARY_DIR/isolinux/splash.png"
-    fi
+    cp "$BOOT_ART" "$BINARY_DIR/isolinux/mi-linux-boot-original.png"
+    cp "$MENU_ART" "$BINARY_DIR/isolinux/splash.png"
     if [ -f "$BINARY_DIR/isolinux/menu.cfg" ]; then
         sed -i \
           -e 's/menu title Boot menu/menu title MI Linux Founder Preview/' \

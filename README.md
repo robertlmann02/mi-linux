@@ -197,7 +197,10 @@ Documentation fixes and careful test reports help too. [Support options](docs/SU
 
 ## 16. Licenses and branding
 
-- Build scripts: [GPLv3](LICENSES/BUILD-SCRIPTS-GPL-3.0.txt).
+- Original MI-owned code, configuration, packaging and project-owned public-key
+  material: [GPL version 3 only](LICENSES/MI-OWNED-COMPONENTS-GPL-3.0.txt),
+  authorized by the project owner on December 12, 2026. MI Settings retains GPL-3+.
+- Build scripts retain [GPLv3](LICENSES/BUILD-SCRIPTS-GPL-3.0.txt).
 - Documentation: [CC BY-SA 4.0](LICENSES/DOCUMENTATION-CC-BY-SA-4.0.txt).
 - MI Linux/Mann Industries names, logos, wallpapers, boot art, and visual identity:
   **All Rights Reserved / Mann Industries-owned**, under [Branding Rights](BRANDING-RIGHTS.md).

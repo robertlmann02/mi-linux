@@ -87,7 +87,7 @@ class SourceIntegrationTests(unittest.TestCase):
         self.assertNotIn('dist-upgrade', tokens)
         self.assertIn('DPkg::Lock::Timeout=180', tokens)
         self.assertTrue((ROOT / 'packages/mi-linux-update-manager/debian/changelog').read_text().startswith(
-            'mi-linux-update-manager (0.1.0-6)'))
+            'mi-linux-update-manager (0.1.0-7)'))
 
 
 class BuildHelperTests(unittest.TestCase):

@@ -2,14 +2,6 @@
 <!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
 <wallpapers>
   <wallpaper deleted="false">
-    <name>Hyundai-Ioniq-6-N-3440X1440</name>
-    <filename>/usr/share/backgrounds/mannindustries/hyundai-ioniq-6-n-3440x1440.jpg</filename>
-    <options>zoom</options>
-    <shade_type>solid</shade_type>
-    <pcolor>#0b0f14</pcolor>
-    <scolor>#0b0f14</scolor>
-  </wallpaper>
-  <wallpaper deleted="false">
     <name>Mi Linux 01 Neon Velocity 3840X2160</name>
     <filename>/usr/share/backgrounds/mannindustries/mi_linux_01_neon_velocity_3840x2160.jpg</filename>
     <options>zoom</options>

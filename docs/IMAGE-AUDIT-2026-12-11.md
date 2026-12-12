@@ -143,8 +143,9 @@ not signed provenance, proof of corruption, or coverage of all unowned files/con
   source correction is separate; no repair to the public image is claimed.
 - **Installed notice gap:** eight MI packages lack an installed
   `/usr/share/doc/PACKAGE/copyright` file. This is a notice gap, not a legal ruling.
-  Newer source inventories and their eight unresolved permission markers do not
-  retroactively repair the image or resolve all rights. See [licenses and remaining
+  The December 12, 2026 owner grant resolves the current MI-owned source
+  permission markers, and the Hyundai photograph is excluded from next-candidate
+  inputs. Neither change retroactively repairs this image or resolves all rights. See [licenses and remaining
   permissions](LICENSES-AND-BRANDING.md).
 - **Residual build state:** generic download history and nonempty package/build
   logs remain. No exact private workspace identifier was found within the bounded

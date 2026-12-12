@@ -1,55 +1,48 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: mi-linux-wallpapers
 Source: https://github.com/robertlmann02/mi-linux
-X-MI-Linux-Release-Blocker: permission-not-specified
-Comment: This package-specific inventory preserves the reviewed declarations;
- it does not apply the project's build-script GPL declaration to all runtime
- files. The existing mi-desktop-settings GPL-3+ notice is a separate grant and
- is not used to relicense this package. Documentation's CC BY-SA 4.0 notice
- and historical upstream installer licenses likewise do not relicense it.
+X-MI-Linux-Release-Blocker: none-in-current-component-scope
+Comment: On 2026-12-12 the project owner authorized GNU GPL version 3
+ (not any later version) for original MI-owned code, configuration, packaging
+ and project-owned public-key material. This inventory records that grant;
+ it does not relicense third-party software, vendor artwork or historical
+ source archives. Documentation retains CC BY-SA 4.0; MI Settings retains
+ its existing GPL-3+ grant. Reserved branding remains separately licensed.
+ Historical-image, native/vendor and whole-ISO source coverage are independent.
+ The third-party Hyundai photograph was excluded from current release inputs
+ by owner decision on 2026-12-12; no upstream permission is inferred for it.
 
 Files: *
-Copyright: Copyright holders are not established for all files in this package.
-License: LicenseRef-PermissionNotSpecified
-Comment: Packaging metadata and any runtime/configuration files not covered by
- a more specific stanza require an authoritative permission determination.
+Copyright: 2026 Mann Industries
+License: GPL-3
+Comment: Original MI-owned runtime, configuration and packaging only.
+ Dependencies and separately obtained upstream packages retain their licenses.
+
+Files: debian/rules
+Copyright: 2026 Mann Industries
+License: GPL-3
+Comment: Retains the existing GPL version 3 build-script declaration.
+
+License: GPL-3
+ This program is free software: you can redistribute it and/or modify it
+ under the terms of the GNU General Public License as published by the
+ Free Software Foundation, version 3 only.
+ .
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ General Public License for more details.
+ .
+ On Debian systems the complete license is in
+ /usr/share/common-licenses/GPL-3. The full text is also provided in the
+ source tree as LICENSES/MI-OWNED-COMPONENTS-GPL-3.0.txt.
 
 Files: assets/mannindustries/mi_linux_*.jpg
 Copyright: Mann Industries, as declared in BRANDING-RIGHTS.md
 License: LicenseRef-MannIndustries-AllRightsReserved
-Comment: Records the existing project declaration, not a new artwork grant.
-
-Files: assets/mannindustries/hyundai-ioniq-6-n-3440x1440.jpg
-Copyright: Third-party rights holder not established from reviewed notices.
-License: LicenseRef-PermissionNotSpecified
-Comment: No authoritative upstream redistribution permission or attribution
- notice was found for this photograph. Editing metadata is not a license grant.
- The blanket project wallpaper reservation cannot establish third-party rights.
-
-Files: debian/rules
-Copyright: Copyright holders are not individually identified in the retained
- build-script declaration.
-License: GPL-3
-Comment: LICENSES/BUILD-SCRIPTS-GPL-3.0.txt declares GPLv3 for MI Linux build
- scripts. This stanza records that declaration for this build rules file only;
- it does not extend the declaration to application code, key data or artwork.
-
-License: GPL-3
- The retained project declaration specifies GNU GPL version 3 for MI Linux
- build scripts. No later-version option is inferred from that declaration.
- .
- On Debian systems, the complete GNU GPL version 3 is available in
- /usr/share/common-licenses/GPL-3. A full GPL-3 text is also retained in the
- source-snapshots/2026-11-05-v3/installer-v3/LICENSES/GPL-3.txt source file.
-
-License: LicenseRef-PermissionNotSpecified
- No authoritative permission grant for these files was established from the
- reviewed project declarations. This identifier records an unresolved audit
- status; it is not a license or permission to redistribute.
- .
- A new distribution of the affected package remains blocked pending an
- authoritative owner/upstream license determination. This notice does not
- assert that a historical release was licensed, unlicensed, or validated.
+Comment: Project-owned artwork remains reserved, not GPL artwork. The owner
+ authorized its inclusion in official MI Linux distribution on 2026-12-12;
+ this is not permission for unofficial branding use or artwork relicensing.
 
 License: LicenseRef-MannIndustries-AllRightsReserved
  BRANDING-RIGHTS.md identifies MI Linux / Mann Industries names, logos, boot,

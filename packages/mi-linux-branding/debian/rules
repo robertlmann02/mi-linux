@@ -1,3 +1,7 @@
 #!/usr/bin/make -f
 %:
 	dh $@
+
+# Approved artwork is hash-pinned; do not rewrite PNG metadata.
+override_dh_strip_nondeterminism:
+	dh_strip_nondeterminism -Xmi-linux-boot-splash.png -Xmi-linux-shutdown-splash.png

@@ -9,3 +9,8 @@ assets/hicolor/48x48/apps/mannindustries-menu-emblem.png usr/share/icons/hicolor
 assets/hicolor/64x64/apps/mannindustries-menu-emblem.png usr/share/icons/hicolor/64x64/apps/
 assets/hicolor/128x128/apps/mannindustries-menu-emblem.png usr/share/icons/hicolor/128x128/apps/
 assets/hicolor/256x256/apps/mannindustries-menu-emblem.png usr/share/icons/hicolor/256x256/apps/
+assets/mi-linux-shutdown-splash.png usr/share/mi-linux/branding/
+assets/mi-linux-boot-splash.png usr/share/plymouth/themes/mi-linux/
+assets/mi-linux-shutdown-splash.png usr/share/plymouth/themes/mi-linux/
+assets/plymouth/mi-linux.plymouth usr/share/plymouth/themes/mi-linux/
+assets/plymouth/mi-linux.script usr/share/plymouth/themes/mi-linux/

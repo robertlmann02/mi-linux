@@ -1,12 +1,19 @@
 #!/bin/sh
 set -e
-if command -v update-alternatives >/dev/null 2>&1 && [ -f /usr/share/plymouth/themes/mi-linux/mi-linux.plymouth ]; then
-    update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/mi-linux/mi-linux.plymouth 200 || true
-    update-alternatives --set default.plymouth /usr/share/plymouth/themes/mi-linux/mi-linux.plymouth || true
+# The branding package owns the entire theme, including offline ISO refreshes.
+THEME=/usr/share/plymouth/themes/mi-linux
+for member in mi-linux.plymouth mi-linux.script mi-linux-boot-splash.png mi-linux-shutdown-splash.png; do
+    [ -s "$THEME/$member" ] || { echo "Missing Plymouth theme member: $member" >&2; exit 1; }
+done
+printf '%s  %s\n' \
+    '1a8dcdc53aed6e23beb846778d864b0194059da3f9a7a409b319e987e99dc1c6' "$THEME/mi-linux-boot-splash.png" \
+    '3fb16709a0a94738f01fa32dce0f6fcd2cbbe6f399c8ccd133a069caed340659' "$THEME/mi-linux-shutdown-splash.png" | sha256sum -c -
+if command -v update-alternatives >/dev/null 2>&1; then
+    update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth "$THEME/mi-linux.plymouth" 200
+    update-alternatives --set default.plymouth "$THEME/mi-linux.plymouth"
 fi
-if command -v plymouth-set-default-theme >/dev/null 2>&1; then
-    plymouth-set-default-theme mi-linux || true
-fi
+plymouth-set-default-theme mi-linux
+[ "$(plymouth-set-default-theme)" = mi-linux ]
 if [ -f /usr/share/backgrounds/mi-linux/mi-linux-wallpaper.png ]; then
     mkdir -p /usr/share/images/desktop-base
     cp /usr/share/backgrounds/mi-linux/mi-linux-wallpaper.png /usr/share/images/desktop-base/mi-linux-desktop-background.png
