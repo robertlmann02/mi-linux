@@ -10,6 +10,15 @@ release or tag is announced here.
 
 ## First: extend and retain the tested foundation
 
+### Completed in Founder Preview 2026-12-12
+
+- **Status: Resolved — [#1 wallpaper synchronization retirement](https://github.com/robertlmann02/mi-linux/issues/1):** recurring synchronization and dedicated activation/privileges removed; the one-shot retirement migration and static appearance remain.
+- **Status: Resolved — [#2 approved boot/shutdown artwork](https://github.com/robertlmann02/mi-linux/issues/2):** original artwork delivered with adaptive Plymouth and proportional GRUB presentation.
+
+See the [technical resolution and validation record](docs/RESOLVED-ISSUES.md). These completed items are not outstanding roadmap work. Historical requests remain available in GitHub; future compatibility checks do not reopen the resolved implementation corrections.
+
+### Remaining validation and improvements
+
 - Revalidate the historical November VM desktop transition on the exact December 12 image; retain pass/fail evidence without assuming the historical failure is active or resolved. Keep physical-reference results and PAM authentication separate from desktop acceptance.
 - Complete installer finish/cleanup evidence, installed-user safety and media-detached boot/desktop tests.
 - Verify live-session responsiveness and actual application launch/interaction on the exact final image.

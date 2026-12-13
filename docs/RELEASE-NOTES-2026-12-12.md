@@ -42,6 +42,15 @@ notices and photograph exclusion remain intact.
 
 ## Verification and acceptance scope
 
+### Completed GitHub issues
+
+**Status: Resolved** — [#1 wallpaper synchronization retirement](https://github.com/robertlmann02/mi-linux/issues/1) and [#2 approved boot/shutdown artwork](https://github.com/robertlmann02/mi-linux/issues/2). These issues have been addressed through improvements to the MI Linux Founder Preview **2026-12-12**. The correction is documented in these release notes and the [technical resolution record](RESOLVED-ISSUES.md).
+
+- **#1:** the former background desktop-to-login wallpaper synchronization used recurring user units, helpers and dedicated privilege grants. Retirement began with defaults `0.1.0-20`; the published image contains `mi-linux-default-settings 0.1.0-23`. Exact-image inspection confirms recurring synchronization is absent, including unowned overlay activation; the one-shot migration helper and static login/lock configuration are intentionally retained. GNOME wallpaper selection and existing artwork are preserved. This does not establish a cause for the separate historical VM freeze.
+- **#2:** fixed-size/pre-letterboxed boot-menu presentation and repeated Plymouth scaling were replaced with native/proportional GRUB presentation and geometry-cached adaptive Plymouth fitting. `mi-linux-branding 0.1.0-9` includes the original distinct boot/shutdown PNGs in the root and both live initrds. Native synthetic-backend rendering passed the 12 refreshed boot/shutdown cases across six geometries; the maintainer also reports successful USB testing. Synthetic rendering is not broad physical-display or firmware certification; legacy ISOLINUX is unchanged.
+
+The full-image checksum and USB read-backs identify the correction-bearing build. The historical November VM desktop transition remains **Pending validation**, not closed or declared fixed by either resolution.
+
 Build verification compared the complete final extracted filesystem with the
 staged tree, checked package/dependency state, all 688 inherited media checksum
 entries, boot catalogs, hybrid partition metadata, and updated initrd contents.

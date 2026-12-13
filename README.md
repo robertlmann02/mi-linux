@@ -85,6 +85,8 @@ The current release remains intended for evaluation and early adoption.
 
 **Current release notice — December 13, 2026:** the maintainer reports the earlier system and desktop issues resolved. Revalidation of the historical November-image VM desktop transition against the December 12 image remains pending, not a confirmed current failure or verified resolution. See the [release status and evidence limits](docs/KNOWN-ISSUES.md).
 
+**Status: Resolved** — [wallpaper synchronization retirement (#1)](https://github.com/robertlmann02/mi-linux/issues/1) and [approved boot/shutdown artwork (#2)](https://github.com/robertlmann02/mi-linux/issues/2) are addressed in Founder Preview **2026-12-12**. Read the [technical resolution record](docs/RESOLVED-ISSUES.md) for causes, corrections, component versions and validation results. These are completed corrections, not current limitations; the separate historical VM desktop transition remains pending validation.
+
 Broader hardware compatibility, Secure Boot, installer validation, and update delivery require additional testing.
 
 The downloadable image includes a Debian-based graphical installer and a separate Calamares installation option. Both installation paths remain subject to further validation.

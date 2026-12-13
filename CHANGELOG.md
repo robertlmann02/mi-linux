@@ -5,6 +5,9 @@ It does not assign a new release or retroactively change historical media.
 
 ## December 13, 2026 — release-status documentation correction
 
+- **Status: Resolved — GitHub #1 and #2:** reconciled wallpaper synchronization retirement and approved boot/shutdown artwork with the published Founder Preview 2026-12-12. Added the [technical resolution record](docs/RESOLVED-ISSUES.md), exact component versions, causes and scoped validation; superseded stale next-ISO action wording while retaining the historical requests.
+- Aligned README, known-issues documentation, roadmap, migration note, release notes and official website with these completed corrections. The historical VM desktop transition remains **Pending validation**; neither closure asserts its cause or repair. Documentation and tracker correction only: no ISO replacement, package deployment or new release.
+
 - Recorded the maintainer's report that earlier system/desktop issues are resolved, separately from exact-image implementation evidence. No confirmed latest-image system/desktop issue is established by the reviewed evidence.
 - Reclassified the historical November VM desktop transition as **Pending validation** on the December 12 download: no retest, current failure or verified resolution is claimed. Historical entries below remain factual snapshots, not current status labels.
 - Added **Resolved / Pending validation / Known active issue / Planned improvement** status definitions and exact component/evidence limits in [release status](docs/KNOWN-ISSUES.md). Launcher delivery, opaque defaults, adaptive Plymouth/GRUB artwork and included MI Settings presentation are demonstrated in the exact payload; broad runtime acceptance is not inferred.

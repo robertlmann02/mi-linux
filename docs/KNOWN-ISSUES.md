@@ -17,8 +17,11 @@ The December 13 read-only audit streamed the complete stable public download and
 
 ## Current status and evidence limits
 
+The two previously open GitHub action items are **Status: Resolved** in Founder Preview **2026-12-12**: [#1 wallpaper synchronization retirement](https://github.com/robertlmann02/mi-linux/issues/1) and [#2 approved boot/shutdown artwork](https://github.com/robertlmann02/mi-linux/issues/2). Their causes, technical corrections and scoped validation are preserved in the [resolution record](RESOLVED-ISSUES.md). Neither is a current limitation. The separate historical VM desktop transition remains **Pending validation**.
+
 | Status | Area / exact component | Evidence and limits |
 | --- | --- | --- |
+| Resolved | Wallpaper synchronization retirement — issue #1, `mi-linux-default-settings 0.1.0-23` | December 12 SquashFS has no recurring wallpaper-sync units, helpers, activation or dedicated privilege grants. The one-shot retirement helper and static login/lock keyfile are intentionally retained. See [technical resolution](RESOLVED-ISSUES.md#issue-1-wallpaper-synchronization-retirement). |
 | Resolved | Install MI Linux desktop launcher — `mi-linux-default-settings 0.1.0-23` | Exact December 12 payload includes executable skeleton launcher, enabled session delivery, syntactically valid helper (`sh -n` passed), and bounded trust retries. This repairs launcher delivery, not proof of a completed Calamares installation. |
 | Resolved | Opaque desktop defaults — `mi-linux-default-settings 0.1.0-23` | Image GTK3/4 surfaces, panel/taskbar previews and ArcMenu defaults are opaque; dynamic opacity/gradients and default Blur My Shell are disabled. Payload and compiled-policy receipts support the defaults, not visual certification of every app or hardware combination. |
 | Resolved | Boot/shutdown presentation — `mi-linux-branding 0.1.0-9` | Exact original artwork, adaptive cached Plymouth fit and native/proportional GRUB padding are included. Root/live initrd identities and render receipts are recorded; synthetic renders do not certify physical firmware/displays. Legacy ISOLINUX is unchanged. |
