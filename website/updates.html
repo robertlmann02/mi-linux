@@ -45,11 +45,11 @@
 <p>Founder Preview 2026-12-12 was built and released December 12, 2026 as an offline refresh of the historical November 5 base. The desktop launcher, opacity and adaptive-artwork fixes are included; later source-only changes do not update its bytes. This publication does not roll packages out through APT.</p>
 <h2 class="subheading">MI Linux package channels</h2>
 <p>The MI Linux APT endpoint is <a class="text-link" href="https://apt.mannindustries.org">apt.mannindustries.org</a>. The Founder channel is <code>forky-founder</code>; <code>forky-tester</code> is a separate early-testing channel. Repository signatures authenticate package metadata, not desktop reliability.</p>
-<p>The repository serves MI Linux packages, not a complete replacement for Debian's archives. Do not change suites or add moving Debian repositories to try to repair this experimental image.</p>
+<p>The repository serves MI Linux packages, not a complete replacement for Debian's archives. Keep the documented package sources; changing suites or adding moving Debian repositories can introduce an untested package mix.</p>
 <h2 class="subheading">Security and the update cadence</h2>
 <p>Debian Testing does not have the same security support as Debian Stable. A delayed snapshot can retain known vulnerabilities. Security fixes should receive expedited review, separately from the roughly six-month feature cadence; tested end-to-end delivery remains a separate requirement. Review your configured sources and release notes, and do not use the preview for sensitive or production work.</p>
 <h2 class="subheading">Current recommendation</h2>
-<p>Keep independent backups and follow the installation guide. Do not switch suites or force upgrades to work around the unresolved VM-specific desktop freeze. A source correction or package upload does not establish a repaired ISO or tested client upgrade.</p>
+<p>Keep independent backups, follow the installation guide and review release notes before changing your system. The current ISO includes the documented desktop and boot fixes; a later source correction or package upload does not change those image bytes or establish a tested client upgrade.</p>
 <div class="link-row">
 <a href="release-notes.html">Release record</a>
 <a href="known-issues.html">Known issues</a>

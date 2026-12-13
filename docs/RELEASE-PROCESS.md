@@ -1,7 +1,7 @@
 # Release process and acceptance evidence
 
 No new release, version or tag is created by this documentation. The existing
-public image is Founder Preview 2026-12-12, an offline refresh of the historical November base. A [working physical installation](BARE-METAL-VALIDATION.md) is documented separately from the VM-specific failure and does not automatically satisfy every release gate.
+public image is Founder Preview 2026-12-12, an offline refresh of the historical November base. A [working physical installation](BARE-METAL-VALIDATION.md) is documented separately from the historical November VM transition; that transition is [pending validation on the current image](KNOWN-ISSUES.md), not a confirmed current failure. Neither observation automatically satisfies every release gate.
 
 ## Candidate record
 

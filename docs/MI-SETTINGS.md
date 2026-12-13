@@ -1,4 +1,14 @@
-# MI Settings: initial integration
+# MI Settings: included controls and integration reference
+
+## Current download — December 13, 2026 status
+
+The December 12 Founder Preview includes **`mi-desktop-settings 0.1.0-2`**, alongside `mi-linux-default-settings 0.1.0-23` and `mi-linux-update-manager 0.1.0-7`. Independent read-only inspection of the exact public download found the app/core modules byte-identical to repository code, including improved summaries, a closed Technical details expander and noneditable raw diagnostics. MI Settings is included, not merely a future source integration.
+
+This establishes payload delivery, not exact-image GUI workflow acceptance. The physical-reference recording shows 0.1.0-1 and cannot serve as a GUI pass for downloadable 0.1.0-2. The maintainer reports earlier system/desktop issues resolved; no unenumerated runtime fixes are inferred. The supported controls and unimplemented actions below remain applicable. See [release status and evidence limits](KNOWN-ISSUES.md).
+
+The following versioned integration and two-pass upgrade notes are historical design guidance, not the current image inventory or proof that the signed APT suite has delivered these packages. Validate actual suite contents and disposable-client transactions before offering an existing-system upgrade.
+
+## Historical initial integration
 
 **Source/integration reference, not historical ISO GUI acceptance.** Versioned
 steps below describe the initial 0.1.0-17 integration. Newer default-settings
@@ -9,8 +19,7 @@ MI component modifications; a separate Calamares desktop path is also present
 but unverified. A [working physical reference installation](BARE-METAL-VALIDATION.md) does not establish its exact original installer path. See [exact-image audit](IMAGE-AUDIT-2026-12-11.md)
 and separate [known issues](KNOWN-ISSUES.md).
 
-This source integration targets the next ISO build and existing-system package
-update. It is not a claim that either artifact has already been published.
+At initial integration, this work targeted a future ISO and existing-system package update. ISO inclusion is now established above; signed existing-system update delivery remains a separate validation gate.
 
 ## What is included
 

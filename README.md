@@ -83,7 +83,7 @@ The original installation media and installer path used for the reference system
 
 The current release remains intended for evaluation and early adoption.
 
-A tested virtual machine configuration using the historical November image encountered a desktop session transition issue following successful authentication. This issue remains under investigation and is distinct from the successful physical hardware experience.
+**Current release notice — December 13, 2026:** the maintainer reports the earlier system and desktop issues resolved. Revalidation of the historical November-image VM desktop transition against the December 12 image remains pending, not a confirmed current failure or verified resolution. See the [release status and evidence limits](docs/KNOWN-ISSUES.md).
 
 Broader hardware compatibility, Secure Boot, installer validation, and update delivery require additional testing.
 
@@ -440,7 +440,7 @@ Our development priorities include:
 ### Installation and Reliability
 
 - Improve installer consistency and recovery options.
-- Resolve outstanding virtual machine compatibility issues.
+- Complete hash-bound compatibility and desktop-transition revalidation.
 - Expand physical hardware validation.
 - Strengthen release acceptance and system reliability.
 

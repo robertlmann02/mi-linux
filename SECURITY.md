@@ -2,10 +2,13 @@
 
 ## Preview scope
 
-The downloadable Founder Preview 2026-11-05 v3 is experimental live-USB media,
-not a production-supported system. It was built November 5, 2026 and published
-December 5, 2026 with a historical frozen package baseline. Publication does not
-make that baseline current. No security support lifetime or response-time SLA is promised.
+The downloadable Founder Preview 2026-12-12 is experimental evaluation media,
+not a production-supported system. Built and published December 12, 2026, it is
+an offline refresh of the historical November 5 package baseline, not a fresh
+security rebuild. The earlier November 5 image was published December 5, 2026;
+its historical record is preserved. Publication and desktop corrections do not
+make the retained baseline current. See the [current release record](docs/RELEASE-NOTES-2026-12-12.md).
+No security support lifetime or response-time SLA is promised.
 
 ## Reporting a vulnerability
 

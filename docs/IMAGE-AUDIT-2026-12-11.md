@@ -1,5 +1,7 @@
 # Exact-image static audit — December 11, 2026
 
+**December 13, 2026 current-status cross-reference:** this audit preserves historical November-image facts. The maintainer reports earlier system/desktop issues resolved. The historical VM desktop transition has not been retested on the December 12 image and remains Pending validation, neither a confirmed current failure nor a verified resolution. See [current release status](KNOWN-ISSUES.md) and [December release notes](RELEASE-NOTES-2026-12-12.md) for scoped corrections and limitations; the audit below remains unchanged.
+
 **Static inspection, not runtime acceptance, a vulnerability assessment, or release approval.**
 At the time of this December 11 audit, documentation advised live-USB evaluation only and recommended neither installer path. **That blanket guidance is superseded by the December 12 correction below** and the [current installation guide](INSTALL.md). No new image, version, tag or public artifact was
 created or changed by this audit.

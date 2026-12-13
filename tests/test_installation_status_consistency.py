@@ -28,12 +28,34 @@ class InstallationStatusConsistencyTests(unittest.TestCase):
         landing = (ROOT / "README.md").read_text()
         self.assertNotRegex(landing, re.compile(r"maintainer\s+(?:has\s+)?(?:not|never)\s+(?:tested|installed)", re.I))
 
-    def test_vm_failure_stays_separate(self):
+    def test_historical_vm_result_is_pending_current_image_validation(self):
         release = self.section(4)
-        self.assertIn("tested virtual machine configuration", release)
-        self.assertIn("distinct from the successful physical hardware experience", release)
+        self.assertIn("historical November-image VM desktop transition", release)
+        self.assertIn("December 12 image remains pending", release)
+        self.assertIn("not a confirmed current failure or verified resolution", release)
+        self.assertIn("docs/KNOWN-ISSUES.md", release)
         self.assertIn("original installation media and installer path", release)
         self.assertIn("could not be conclusively established", release)
+
+    def test_four_statuses_and_exact_corrected_components_are_documented(self):
+        issues = (ROOT / "docs/KNOWN-ISSUES.md").read_text()
+        for status in ("Resolved", "Pending validation", "Known active issue", "Planned improvement"):
+            with self.subTest(status=status):
+                self.assertIn(f"| {status} |", issues)
+        for component in ("mi-linux-default-settings 0.1.0-23", "mi-linux-branding 0.1.0-9", "mi-desktop-settings 0.1.0-2"):
+            with self.subTest(component=component):
+                self.assertIn(component, issues)
+        self.assertIn("be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09", issues)
+        self.assertIn("No December 12 retest", issues)
+        self.assertIn("Historical November-image record", issues)
+
+    def test_vm_notice_does_not_dominate_product_homepage(self):
+        homepage = (ROOT / "website/index.html").read_text()
+        self.assertNotRegex(homepage, r"(?i)VM|virtual machine|handoff.{0,20}(?:freeze|failure)")
+        self.assertIn('href="release-notes.html"', homepage)
+        release = (ROOT / "website/release-notes.html").read_text()
+        self.assertIn("Pending validation:", release)
+        self.assertIn('href="known-issues.html#pending-validation"', release)
 
     def test_complete_numbered_readme_and_footer(self):
         text = (ROOT / "README.md").read_text()

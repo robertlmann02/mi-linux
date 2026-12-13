@@ -5,13 +5,13 @@ The target architecture is amd64; Secure Boot is unverified.
 
 ## Compatibility evidence matrix
 
-This matrix separates historical November-image observations and the later physical-reference observation; neither certifies a hardware family. Package selection and source changes are not hardware tests.
+This matrix separates historical November-image observations and the later physical-reference observation; neither certifies a hardware family. The maintainer reports earlier system/desktop issues resolved; independent coverage remains scoped below. Missing hardware evidence is not a confirmed current defect. Package selection and source changes are not hardware tests.
 See the [release record](RELEASE-NOTES-2026-12-12.md) for exact image identity.
 
 | Area | Evidence and limits |
 |---|---|
 | Physical live USB | One successful boot reported by the maintainer; no published device-specific compatibility certification. |
-| VM UEFI installed boot | Recorded as passed separately from desktop acceptance; that VM desktop failed after authentication; not a general bare-metal failure. |
+| VM UEFI installed boot / desktop | November-image UEFI boot passed separately; its desktop transition froze after authentication. December 12 revalidation is pending, not a confirmed current failure or verified resolution. See [release status](KNOWN-ISSUES.md). |
 | AMD graphics | Runtime validation unverified; Mesa package presence is not GPU acceptance. |
 | Intel graphics | Physical reference: Intel Arc Pro B50 bound to `xe`, with active GNOME Wayland and successful Mutter display-state query at 3440×1440. Not a benchmark, broad GPU/game test, or exact-ISO provenance claim. |
 | NVIDIA graphics | Driver installation, kernel modules, and signing unverified for this image. |

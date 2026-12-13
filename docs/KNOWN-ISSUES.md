@@ -1,77 +1,69 @@
-# Known issues — Founder Preview 2026-12-12
+# Release status and known issues — Founder Preview 2026-12-12
 
-**December 12, 2026 correction:** the maintainer reports successful bare-metal installation and daily use. A physical reference installation was independently observed running MI Linux from an NVMe ext4 root, with an active GNOME Wayland desktop and a successful Mutter display-state query. The retained login/desktop failure occurred in the tested VM configuration; its root cause remains unresolved. This is not evidence of a general bare-metal failure. See [physical installation evidence and limits](BARE-METAL-VALIDATION.md).
+**Current status — December 13, 2026:** the maintainer reports the earlier system and desktop issues resolved. Revalidation of the historical VM desktop-transition issue against the December 12 image remains pending. It has not been retested and is neither a confirmed current-image failure nor a verified resolution. No confirmed **Known active issue** in the latest image's system or desktop is established by the reviewed evidence; this is not a claim of defect-free operation.
 
-Built and released December 12, 2026. Exact size: 3,055,550,464 bytes. SHA256: `be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09`. This is an offline refresh of the historical November 5 base, not a fresh security rebuild.
+## Exact downloadable build
 
-The maintainer tested this exact USB image and approved publication after full-length checksum read-back. No new installed-system acceptance is reported. The VM boot, account, desktop, late-cleanup, ACL and optional-installer records below describe the historical November image; they are not new tests of the December successor.
+Built and released December 12, 2026. Filename: `mi-linux-forky-founder-amd64.iso`. Exact size: **3,055,550,464 bytes**. SHA256: `be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09`.
 
-## Physical live USB
+The December 13 read-only audit streamed the complete stable public download and independently matched its size and SHA256, then inspected the image payload without booting or installing it. The maintainer tested this exact USB image and approved publication; two complete ISO-length USB read-backs also bind the publication receipts to this hash. These are not new installed-system acceptance tests. This offline refresh retains the historical November 5 base; it is not a fresh Debian/security rebuild.
 
-Maintainer-reported successful boot. Full ISO-length USB read-back matches the published SHA256. This is not an installation pass.
+## Status definitions
 
-## VM installed UEFI boot
+- **Resolved:** a correction is included in the exact build, or a resolution is explicitly attributed to the maintainer. Static implementation evidence does not imply a runtime acceptance pass.
+- **Pending validation:** a historical result or coverage area requires a new, hash-bound test; it is not automatically an active defect.
+- **Known active issue:** a confirmed issue affecting the latest image. None is currently established for system/desktop behavior in the reviewed evidence.
+- **Planned improvement:** functionality or infrastructure not yet delivered or fully validated.
 
-Passed separately: media-detached VM boot reached GDM through the installed EFI loader.
+## Current status and evidence limits
 
-## VM installed account audit
+| Status | Area / exact component | Evidence and limits |
+| --- | --- | --- |
+| Resolved | Install MI Linux desktop launcher — `mi-linux-default-settings 0.1.0-23` | Exact December 12 payload includes executable skeleton launcher, enabled session delivery, syntactically valid helper (`sh -n` passed), and bounded trust retries. This repairs launcher delivery, not proof of a completed Calamares installation. |
+| Resolved | Opaque desktop defaults — `mi-linux-default-settings 0.1.0-23` | Image GTK3/4 surfaces, panel/taskbar previews and ArcMenu defaults are opaque; dynamic opacity/gradients and default Blur My Shell are disabled. Payload and compiled-policy receipts support the defaults, not visual certification of every app or hardware combination. |
+| Resolved | Boot/shutdown presentation — `mi-linux-branding 0.1.0-9` | Exact original artwork, adaptive cached Plymouth fit and native/proportional GRUB padding are included. Root/live initrd identities and render receipts are recorded; synthetic renders do not certify physical firmware/displays. Legacy ISOLINUX is unchanged. |
+| Resolved | MI Settings inclusion/presentation — `mi-desktop-settings 0.1.0-2` | Image app/core modules match repository code, including improved summaries and Technical details. This establishes inclusion, not exact-image GUI workflow acceptance or new configuration capabilities. See [supported controls](MI-SETTINGS.md). |
+| Resolved | Other earlier system/desktop issues — maintainer report | The maintainer reports resolution. Independent exact-image runtime acceptance is not available for unenumerated fixes; no unnamed runtime corrections are inferred. |
+| Pending validation | Historical November VM desktop transition | No December 12 retest. Preserve the historical observation below without treating it as a latest-release failure or declaring it fixed. |
+| Pending validation | Installation and hardware coverage | Both installer paths, final cleanup/account boundaries, ACL preservation, Secure Boot and broader device/app/game coverage need their own current-image evidence. Missing coverage is not a confirmed new defect. |
+| Known active issue | Latest-image system/desktop | None confirmed by the reviewed evidence. Reports should include the exact image hash and reproducible steps. |
+| Planned improvement | Expanded MI Settings and recovery | Unimplemented editing, recovery/rollback and policy execution remain outside delivered functionality. |
+| Planned improvement | Security baseline, signed updates and source coverage | A fresh security baseline, end-to-end signed APT delivery and whole-image source closure remain separate workstreams and limitations, not fixed by this refresh. |
 
-Passed separately: stock-created UID/GID 1000 account, sudo membership, locked root, no retained live account or enabled GDM autologin. This does not establish a usable desktop.
+## Historical November-image record — not current-release failure labels
 
-## VM installed login / desktop
+The following observations retain their original scope. They are not new tests of the December image and do not override the current status above.
 
-FAILED acceptance in the tested VM configuration: GDM handoff visually froze. Retained logs prove PAM authenticated and GNOME Shell started; this is not a wrong-password diagnosis. Root cause remains unresolved.
+### VM boot, account and desktop transition
 
-## MI Settings / Evolution GUI
+Media-detached VM UEFI boot reached GDM through the installed EFI loader. The separate account audit passed: stock-created UID/GID 1000 account, sudo membership, locked root, no retained live account or enabled GDM autologin.
 
-December 12 physical-reference recording: MI Settings renders and its pages are navigated; Evolution's first-run wizard, Welcome, Files and GNOME Settings are also visibly rendered. These are positive physical-session observations, separate from the failed VM session. Complete settings-change workflows, a configured mail account and application performance were not tested by this recording. See [recording and provenance](SCREENSHOTS.md).
+Desktop acceptance failed in that historical tested VM configuration: GDM handoff visually froze after successful PAM authentication and GNOME Shell startup. This was not a wrong-password diagnosis. The cause was not established; brightness exceptions or Blur timing were not proven causes, and the historical Blur-off diagnostic was not a clean sustained default-desktop pass. The December successor has not been retested for this transition.
 
-## Late installer cleanup audit
+### Installer and filesystem observations
 
-Incomplete: final apt-get clean and apt-cache gencaches boundaries were not retained. Earlier passed source/account/boot checks remain valid but do not fill this gap.
+- Final `apt-get clean` / `apt-cache gencaches` boundaries were not retained; earlier source/account/boot checks do not fill that evidence gap.
+- SquashFS creation warned about unrecognised `system.posix_acl` attributes in TPM state and journal paths. ACL preservation or a permission repair is not established.
+- Offline optional `console-setup`, `console-setup-linux`, `kbd`, `qemu-guest-agent` and `liburing2` requests failed and were not added. Snapshot/Founder DNS failures and an optional `debian-tor` group warning remain historical observations, not claims about a fresh current-image test.
+- The November launcher helper had a confirmed shell syntax error (`sh -n` exit 2 at line 43). The December payload repairs this implementation.
+- The boot-menu Debian-based GTK installer contains MI-modified `base-installer 1.226+mi20261105.4`, `live-installer 58+mi20261105.4` and `apt-setup-udeb 1:0.198+mi20261105.4`. Debian visual branding does not mean an unmodified engine. The separate Calamares `3.4.2-1` / settings `14.0.2-1` path is present; neither path has new complete current-image installation acceptance.
 
-## Secure Boot / hardware coverage
+See the preserved [November image audit](IMAGE-AUDIT-2026-12-11.md) and [historical release notes](RELEASE-NOTES-2026-11-05-v3.md).
 
-Secure Boot unverified. A working physical reference installation and a physical USB boot are not broad firmware, GPU, Wi-Fi, suspend, BIOS-installed boot or hardware compatibility certification.
+## Physical reference and application observations
 
-## Package baseline / security
+The maintainer reports successful bare-metal installation and daily use. An independent December 12 observation found an active GNOME Wayland desktop on NVMe/ext4 with a successful Mutter display-state query. Its exact original ISO and installer path are not established. The recording shows MI Settings, Evolution's first-run wizard, Welcome, Files and GNOME Settings; it does not prove complete settings workflows, a configured mail account or GUI acceptance of downloadable MI Settings 0.1.0-2. See [physical evidence](BARE-METAL-VALIDATION.md) and [recording provenance](SCREENSHOTS.md).
 
-The December 12 offline refresh retains the historical November package baseline. It is not a new security baseline or APT rollout; only scoped first-party changes are included. See [release notes](RELEASE-NOTES-2026-12-12.md).
+## Security, updates and corresponding source limitations
 
-## POSIX ACL preservation
+Secure Boot and broad firmware/GPU/Wi-Fi/suspend/gaming coverage remain unverified. The retained package cohort is not freshly security-updated, and source publication does not establish signed APT delivery. See [security policy](../SECURITY.md) and [updates](UPDATES.md).
 
-SquashFS creation warned about unrecognised system.posix_acl attributes in TPM state and journal paths. ACL preservation is not claimed; no permission repair is claimed.
-
-## Installer presentation
-
-**December 11, 2026 exact-image audit correction:** earlier documentation
-incorrectly implied Calamares was absent or the installer engine wholly stock.
-The boot-menu Debian-based GTK installer includes `base-installer
-1.226+mi20261105.4`, `live-installer 58+mi20261105.4` and `apt-setup-udeb
-1:0.198+mi20261105.4` source-policy derivatives. Debian visual branding can remain,
-but it does not mean an unmodified engine. A separate Calamares `3.4.2-1` /
-settings `14.0.2-1` desktop path is also shipped through **Install MI Linux**;
-that path is present but unverified. The December 12 physical-installation correction does not establish which installer created the reference installation or validate both paths. This is a
-documentation correction, not a historical image change. See [exact-image audit](IMAGE-AUDIT-2026-12-11.md).
-
-The historical November image shipped a confirmed shell syntax error in
-`add-calamares-desktop-icon` (`sh -n` exit 2 at line 43). The December 12
-image repairs launcher delivery and trust retries; installation acceptance is
-not inferred from that repair.
-
-
-## Optional installer requests
-
-Offline optional console-setup, console-setup-linux, kbd, qemu-guest-agent and liburing2 requests failed and were not added. Snapshot/Founder DNS failures and an optional debian-tor group warning remain recorded; they are not claimed fixed.
-
-## Corresponding source
-
-Audited historical recipe and modified-installer source exports are published on the [GitHub prerelease](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105) and website:
+Historical audited recipe and modified-installer exports remain available through the [November prerelease](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261105):
 
 - [Combined audited source](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/mi-linux-2026-11-05-v3-audited-source.tar.gz)
 - [Modified installer sources](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/mi-linux-2026-11-05-v3-installer-source.tar.gz)
-- [SHA256 manifest](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/SOURCE-ASSET-SHA256SUMS) and [manifest signature](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/SOURCE-ASSET-SHA256SUMS.asc)
+- [SHA256 manifest](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/SOURCE-ASSET-SHA256SUMS) and [signature](https://mi-linux.mannindustries.org/downloads/sources/2026-11-05-v3/SOURCE-ASSET-SHA256SUMS.asc)
 
-These provide the audited historical recipe export and the three modified installer derivatives without replacing the current default recipe. **Whole-ISO source closure and standalone reproducibility remain incomplete.** Native source references are supplied, but full native/vendor source retrieval, historical assembly inputs and remaining license-scope checks are not claimed complete. See [exact coverage and remaining gaps](CORRESPONDING-SOURCE-2026-11-05-v3.md). Source publication does not repair the VM-specific failure or fill the remaining unverified checks; the separate physical-installation observation is recorded above.
+**Whole-ISO source closure and standalone reproducibility remain incomplete.** Full native/vendor source retrieval, historical assembly inputs and remaining license-scope checks are not claimed complete. See [historical source coverage](CORRESPONDING-SOURCE-2026-11-05-v3.md) and [current source record](CORRESPONDING-SOURCE-2026-12-12.md).
 
-See [current source coverage](CORRESPONDING-SOURCE-2026-12-12.md), [release notes](RELEASE-NOTES-2026-12-12.md) and [installation and live USB guidance](INSTALL.md).
+For current use, follow the [release notes](RELEASE-NOTES-2026-12-12.md), [installation guide](INSTALL.md) and [validation roadmap](../ROADMAP.md).

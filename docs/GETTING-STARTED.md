@@ -31,7 +31,7 @@ or repeat installation attempts. Follow [troubleshooting](TROUBLESHOOTING.md).
 
 ## Install, or finish and report
 
-If you want to install after evaluation, follow [installation guidance](INSTALL.md). Keep independent backups and review every disk-change confirmation. The retained desktop failure is specific to the tested VM configuration; its root cause is unresolved.
+If you want to install after evaluation, follow [installation guidance](INSTALL.md). Keep independent backups and review every disk-change confirmation. The maintainer reports earlier system/desktop issues resolved; see [current release status](KNOWN-ISSUES.md) for scoped evidence and pending validation.
 
 
 Shut down and remove the USB before restarting your normal OS. Do not rely on

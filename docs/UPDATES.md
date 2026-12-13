@@ -23,14 +23,14 @@ The repository contains an Update Manager and unattended-upgrade configuration.
 Configuration, signed server metadata, package presence and an installed client
 upgrade are separate gates. No end-to-end automatic security delivery is claimed
 here. The November 5 ISO did not become a fresh security build when published on
-December 5. An ISO replacement, package publication and a source merge are separate events.
+December 5; the December 12 offline refresh also retains that historical base. Its desktop corrections do not establish security remediation or signed update delivery. An ISO replacement, package publication and a source merge are separate events.
 
 ## Existing test installations
 
 Back up personal files independently before changes. Review the selected suite,
 trusted key, package transaction and holds. Do not paste arbitrary source lists,
 force dpkg dependencies, use unrestricted full-upgrade, or switch to an unreviewed Debian Testing source
-to work around the unresolved desktop failure in the tested VM configuration.
+as a workaround for a desktop problem. See [current release status](KNOWN-ISSUES.md) rather than treating historical observations as new current-image failures.
 
 The newer Update Manager source uses `--with-new-pkgs --no-remove upgrade` for
 user-requested updates. An older running manager can require a first pass to

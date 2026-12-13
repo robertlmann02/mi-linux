@@ -1,5 +1,7 @@
 # Physical installation and VM test results
 
+**December 13, 2026 current-status cross-reference:** the observations below are preserved as a dated physical-reference and historical November-VM record. The maintainer now reports earlier system/desktop issues resolved; revalidation of the historical VM desktop transition on the December 12 image is pending, with no retest or proven current failure/resolution. See [current release status](KNOWN-ISSUES.md) and [December release notes](RELEASE-NOTES-2026-12-12.md). Historical wording below is not a latest-image defect label.
+
 ## Working physical installation — December 12, 2026
 
 The maintainer reports successfully installing MI Linux on a physical PC and using

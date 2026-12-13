@@ -1,5 +1,7 @@
 # Screenshots and visual provenance
 
+**December 13, 2026 clarification:** this page retains the physical-reference capture provenance, not exact-download GUI acceptance. The December 12 image includes MI Settings 0.1.0-2's improved summaries/details, while the reference recording shows 0.1.0-1. The historical VM result below is not a current failure label; see [release status](KNOWN-ISSUES.md).
+
 ## Installed physical desktop — December 12, 2026
 
 The README and the first desktop image on the website tour now use a **real

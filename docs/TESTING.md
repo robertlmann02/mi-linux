@@ -25,6 +25,8 @@ reported as skips/blockers, not invented passes.
 
 ## Image and installation checks
 
+**December 13, 2026 status:** the maintainer reports earlier system/desktop issues resolved. The historical November VM desktop transition has not been retested on the December 12 image and is Pending validation, not a confirmed current failure or verified resolution. Exact payload inspection and the remaining runtime gates are separated in [release status](KNOWN-ISSUES.md).
+
 Record independently: static image discovery; BIOS and UEFI live boot;
 responsive actual desktop; app interaction; installer completion including late
 finish hooks; installed-user safety; media-detached installed boot; desktop

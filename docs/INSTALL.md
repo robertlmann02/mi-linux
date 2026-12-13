@@ -1,6 +1,6 @@
 # Install or try MI Linux Founder Preview
 
-MI Linux can be evaluated from USB or installed on physical hardware. The maintainer reports successful bare-metal installation and daily use; a working physical reference installation was independently observed on December 12, 2026. See [evidence and limits](BARE-METAL-VALIDATION.md). The unresolved GNOME handoff failure belongs to the tested VM configuration, not a demonstrated general bare-metal failure.
+MI Linux can be evaluated from USB or installed on physical hardware. The maintainer reports successful bare-metal installation and daily use, and reports the earlier system/desktop issues resolved. A working physical reference installation was independently observed on December 12, 2026. See [evidence and limits](BARE-METAL-VALIDATION.md) and [current release status](KNOWN-ISSUES.md); neither substitutes for a new installation test on the exact download.
 
 This guidance applies to Founder Preview 2026-12-12, built and released December 12, 2026 as an offline refresh of the historical November 5 base, not a fresh security rebuild. The maintainer tested this exact USB image and approved publication; a new installation acceptance result is not reported. The reference system's exact original ISO and installer path have not been established.
 
@@ -24,6 +24,6 @@ The audited image contains a boot-menu Debian-based GTK3 graphical installer wit
 3. Review the final disk-change confirmation carefully, complete the installer, then remove installation media when prompted and boot the installed system.
 4. Confirm that login reaches a responsive desktop, check your applications and hardware, and review [update guidance](UPDATES.md) before package changes. Report the actual result and test mode through [community reporting](COMMUNITY.md).
 
-The physical reference observation confirms an installed desktop working; it does not replay either installer, establish the original ISO, audit all account/cleanup boundaries, or certify Secure Boot, all hardware or games. Retained historical November-image VM evidence separately shows media-detached UEFI boot and account checks passing, followed by a frozen desktop handoff after successful PAM authentication. Root cause remains unresolved. Do not repartition another disk or weaken package trust to work around that VM failure.
+The physical reference observation confirms an installed desktop working; it does not replay either installer, establish the original ISO, audit all account/cleanup boundaries, or certify Secure Boot, all hardware or games. Revalidation of the historical November VM desktop transition against the December 12 image is pending: it has not been retested and is not a confirmed current failure or verified resolution. Do not repartition another disk or weaken package trust as a diagnostic workaround.
 
 Read [known issues](KNOWN-ISSUES.md) and [release notes](RELEASE-NOTES-2026-12-12.md). Founder Preview remains a preview, not a universal compatibility or production-security guarantee.

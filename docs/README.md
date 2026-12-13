@@ -1,6 +1,6 @@
 # Documentation
 
-Start with the live-USB and installation guides. A working physical reference installation is documented separately from the unresolved VM-specific failure.
+Start with the live-USB and installation guides. The maintainer reports earlier system/desktop issues resolved; [release status](KNOWN-ISSUES.md) separates demonstrated December 12 payload corrections, pending validation and remaining limitations.
 
 ## Try and understand
 

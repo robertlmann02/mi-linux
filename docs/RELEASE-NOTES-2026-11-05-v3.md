@@ -1,5 +1,7 @@
 # Founder Preview 2026-11-05 v3 — release notes
 
+**December 13, 2026 current-status cross-reference:** these notes preserve November-image observations. The maintainer reports earlier system/desktop issues resolved. The historical VM desktop transition has not been retested on the December 12 image and remains Pending validation, not a confirmed current failure or verified resolution. See [current release status](KNOWN-ISSUES.md) and [December release notes](RELEASE-NOTES-2026-12-12.md).
+
 Built **November 5, 2026**; released **December 5, 2026**. GitHub prerelease: `v0.1.0-founder-preview-20261105`.
 
 **December 12, 2026 correction:** the maintainer reports successful bare-metal installation and daily use. A physical reference installation was independently observed running MI Linux from an NVMe ext4 root, with an active GNOME Wayland desktop and a successful Mutter display-state query. The retained login/desktop failure occurred in the tested VM configuration; its root cause remains unresolved. This is not evidence of a general bare-metal failure. See [physical installation evidence and limits](BARE-METAL-VALIDATION.md).

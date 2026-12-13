@@ -13,6 +13,8 @@ Built and released December 12, 2026. Tag: `v0.1.0-founder-preview-20261212`.
 
 ## Included refresh
 
+**December 13 status correction:** the maintainer reports the earlier system and desktop issues resolved. Exact-image implementation corrections below are independently supported by payload inspection; broader runtime results remain attributed to the maintainer. The [status table](KNOWN-ISSUES.md) separates Resolved, Pending validation, Known active issue and Planned improvement. No confirmed latest-image system/desktop issue is established by the reviewed evidence.
+
 This is an **offline refresh of the historical November 5 base**, not a fresh
 Debian rebuild or new security baseline. Source publication is not APT rollout.
 
@@ -27,6 +29,8 @@ Debian rebuild or new security baseline. Source publication is not APT rollout.
    matching dark-blue padding. GRUB selects a native mode and proportionally
    pads the original artwork. Root and both live initrds carry the updated theme;
    legacy ISOLINUX artwork is unchanged.
+
+The image also includes `mi-desktop-settings 0.1.0-2`: its app/core modules match repository code, including improved user-facing summaries and the Technical details presentation. This establishes delivery, not exact-image GUI acceptance or additional editing features. See [supported controls and limitations](MI-SETTINGS.md).
 
 The final installed map has 1,774 package/version/architecture entries. Relative
 to the immediate offline-refresh predecessor (SHA256
@@ -52,8 +56,7 @@ installation result is reported for this image. Secure Boot, broader hardware,
 apps and gaming require their own testing.
 
 The historical November-image VM desktop handoff froze after successful PAM
-authentication; it remains an unresolved result for that tested configuration,
-not proof of universal bare-metal failure or a new test of this release. The
+authentication. **Pending validation:** no retest of that transition on the December 12 image is recorded; it is neither a confirmed current failure nor a verified resolution. The
 working physical reference installation has separate
 [evidence and provenance limits](BARE-METAL-VALIDATION.md). The boot-menu
 Debian-based graphical installer and separate Calamares path must not be

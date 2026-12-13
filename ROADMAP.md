@@ -4,9 +4,13 @@ This is a direction and acceptance-gate list, not a dated delivery promise.
 The public Founder Preview supports evaluation and installation with appropriate backups and hardware checks; a [physical reference installation](docs/BARE-METAL-VALIDATION.md) is observed working. No new version,
 release or tag is announced here.
 
+## Current status — December 13, 2026
+
+**Resolved:** the December 12 download includes the launcher repair, opaque defaults, adaptive boot artwork and MI Settings presentation documented in the [status table](docs/KNOWN-ISSUES.md); the maintainer reports earlier system/desktop issues resolved. **Pending validation:** the historical November VM desktop transition has not been retested on this build. **Known active issue:** none confirmed for the latest system/desktop in the reviewed evidence. **Planned improvement:** the expanded features and infrastructure below are not implied delivered.
+
 ## First: extend and retain the tested foundation
 
-- Investigate the desktop freeze in the tested VM configuration; retain the working physical-reference result separately, without confusing PAM authentication with desktop acceptance.
+- Revalidate the historical November VM desktop transition on the exact December 12 image; retain pass/fail evidence without assuming the historical failure is active or resolved. Keep physical-reference results and PAM authentication separate from desktop acceptance.
 - Complete installer finish/cleanup evidence, installed-user safety and media-detached boot/desktop tests.
 - Verify live-session responsiveness and actual application launch/interaction on the exact final image.
 - Retain honest source coverage and close remaining whole-image source/licensing gaps.

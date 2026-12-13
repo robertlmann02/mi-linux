@@ -3,6 +3,13 @@
 This file separates documentation/source changes from released image changes.
 It does not assign a new release or retroactively change historical media.
 
+## December 13, 2026 — release-status documentation correction
+
+- Recorded the maintainer's report that earlier system/desktop issues are resolved, separately from exact-image implementation evidence. No confirmed latest-image system/desktop issue is established by the reviewed evidence.
+- Reclassified the historical November VM desktop transition as **Pending validation** on the December 12 download: no retest, current failure or verified resolution is claimed. Historical entries below remain factual snapshots, not current status labels.
+- Added **Resolved / Pending validation / Known active issue / Planned improvement** status definitions and exact component/evidence limits in [release status](docs/KNOWN-ISSUES.md). Launcher delivery, opaque defaults, adaptive Plymouth/GRUB artwork and included MI Settings presentation are demonstrated in the exact payload; broad runtime acceptance is not inferred.
+- Preserved security/base, update-delivery and whole-image source limitations. Documentation only: no ISO, application or package change.
+
 ## Founder Preview 2026-12-12 — December 12, 2026
 
 - Published source and release metadata for the owner-tested offline image refresh; no fresh Debian/security baseline or APT rollout is implied.

@@ -1,6 +1,6 @@
 # How to create a bootable MI Linux USB
 
-> **Founder Preview:** try the live session or follow [installation guidance](INSTALL.md) with verified backups. A working physical installation is documented; the unresolved desktop freeze occurred in the tested VM configuration.
+> **Founder Preview:** try the live session or follow [installation guidance](INSTALL.md) with verified backups. A working physical installation is documented. See [current release status](KNOWN-ISSUES.md) for resolved corrections, pending validation and evidence limits.
 
 ## Before you begin
 

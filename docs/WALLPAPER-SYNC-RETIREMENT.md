@@ -8,8 +8,7 @@ not restart a graphical session or display manager.
 Desktop wallpaper selection in GNOME Settings, wallpaper artwork, existing
 static login/lock images, shell resources, themes, applications and policy locks
 are retained. Automatic copying of desktop wallpaper to login/lock wallpaper is
-no longer provided. This update does not establish the cause of every desktop
-freeze; hardware and other desktop failures remain separate investigations.
+no longer provided. This update does not establish the cause of a desktop freeze. See [current release status](KNOWN-ISSUES.md) for the maintainer's resolution report and separate historical validation record; do not infer an active defect or verified runtime repair from this migration alone.
 
 The retirement upgrade preserves every unrelated existing default-settings
 configuration file, including intentional deletions, before unpack and restores

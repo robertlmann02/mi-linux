@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MI Linux known issues | Founder Preview</title>
-<meta name="description" content="MI Linux known issues: a working physical reference installation, an unresolved VM-specific GNOME handoff failure, installer limits and hardware coverage.">
+<meta name="description" content="MI Linux Founder Preview: included desktop and boot fixes, a historical VM report pending validation, installer limitations and compatibility testing coverage.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mi-linux.mannindustries.org/known-issues.html">
 <meta property="og:site_name" content="MI Linux · Mann Industries">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MI Linux known issues | Founder Preview">
-<meta property="og:description" content="MI Linux known issues: a working physical reference installation, an unresolved VM-specific GNOME handoff failure, installer limits and hardware coverage.">
+<meta property="og:description" content="MI Linux Founder Preview: included desktop and boot fixes, a historical VM report pending validation, installer limitations and compatibility testing coverage.">
 <meta property="og:url" content="https://mi-linux.mannindustries.org/known-issues.html">
 <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MI Linux known issues | Founder Preview">
-<meta name="twitter:description" content="MI Linux known issues: a working physical reference installation, an unresolved VM-specific GNOME handoff failure, installer limits and hardware coverage.">
+<meta name="twitter:description" content="MI Linux Founder Preview: included desktop and boot fixes, a historical VM report pending validation, installer limitations and compatibility testing coverage.">
 <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
@@ -36,15 +36,19 @@
 </header>
 <main id="main" tabindex="-1">
 <section class="page-intro">
-<p class="eyebrow">Release limitations</p>
+<p class="eyebrow">Release status and testing</p>
 <h1>Known issues</h1>
-<p class="lede">Find the current limitations for Founder Preview 2026-12-12, alongside the working physical reference and remaining validation work.</p>
+<p class="lede">Track the fixes included in Founder Preview 2026-12-12, the historical report awaiting a retest, and the checks to make before installing.</p>
 </section>
 <section class="panel">
-<h2>GNOME handoff failure in the tested VM configuration</h2>
-<p>In the historical November image’s tested VM configuration, PAM authentication succeeded and GNOME Shell started, but the handoff visually froze. Root cause remains unresolved. A separate physical reference installation is observed working; the VM failure must not be generalized to all bare-metal installations.</p>
+<h2>Fixes included in the current image</h2>
+<p><strong>Resolved:</strong> the included corrections below. <strong>Pending validation:</strong> the historical VM report and uncompleted compatibility checks. <strong>Known active issue:</strong> none confirmed for the latest system/desktop in the reviewed evidence, not a guarantee of defect-free operation. <strong>Planned improvement:</strong> expanded settings, recovery, update infrastructure and source coverage. See the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/KNOWN-ISSUES.md">detailed status table</a> for evidence and limits.</p>
+<p>The owner reports the previously identified product issues resolved, with the historical VM desktop-transition report still pending validation. Exact-media verification confirms that the December 12 image includes the launcher delivery and trust repair and opaque surfaces with blur disabled in <code>mi-linux-default-settings 0.1.0-23</code>, plus adaptive boot/shutdown artwork and proportional GRUB padding in <code>mi-linux-branding 0.1.0-9</code>. These package checks support the specific fixes, not blanket hardware or installer acceptance. See the <a href="release-notes.html">release record and exact image identity</a>.</p>
+<h2 class="subheading" id="pending-validation">Pending validation: historical VM desktop transition</h2>
+<p>In the historical November image’s tested VM configuration, PAM authentication succeeded and GNOME Shell started, but the handoff visually froze. That observation remains part of the November record. The December 12 image has not been retested for this transition, so the report is neither a confirmed active issue nor a verified fix for the current release. The historical result does not establish reproduction on this image or a failure affecting all physical installations.</p>
+<p>A retest needs the exact current image SHA256, VM configuration and installer path, followed by a check that login reaches a responsive desktop. A separate physical reference installation is observed working, but its original ISO and installer path are unconfirmed; it does not settle this VM-specific check.</p>
 <h2 class="subheading">Installer evidence and installation precautions</h2>
-<p>The boot-menu Debian-based graphical installer includes documented MI component modifications. A separate Calamares desktop path is present but unverified; the physical reference observation does not validate both installer paths. Installer presence does not establish a usable installed desktop. The <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">December 11 exact-image audit</a> records the historical installer payload and desktop-icon helper syntax error. The December 12 refresh repairs desktop launcher delivery; it does not replay either installer or resolve the historical VM result. Follow the <a href="install.html">installation guide</a>, verify independent backups, and review the destination disk before making changes. The maintainer reports daily use; this does not certify all hardware or production-security coverage.</p>
+<p>The boot-menu Debian-based graphical installer includes documented MI component modifications. The separate Calamares desktop path is delivered through the repaired <strong>Install MI Linux</strong> launcher, but a completed installation acceptance test for that path is not reported. The <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">December 11 exact-image audit</a> preserves the historical installer payload and desktop-icon helper error; the launcher repair is included in the December 12 image. Neither the repair nor the working physical reference validates both installer paths, cleanup/account checks or installation on your hardware. Follow the <a href="install.html">installation guide</a>, verify independent backups, and review the destination disk before making changes.</p>
 <h2 class="subheading">Historical baseline</h2>
 <p>The image was built and released December 12, 2026 as an offline refresh of the historical November 5 base, not a fresh security-updated build. Later source changes do not alter its bytes.</p>
 <h2 class="subheading">Compatibility is not a blanket promise</h2>

@@ -2,7 +2,7 @@
 
 ## Is MI Linux ready to replace my current operating system?
 
-Founder Preview can be installed and evaluated with verified backups and careful disk selection. The maintainer reports successful bare-metal installation and daily use, and a working physical reference desktop was independently observed. This is not a universal compatibility or production-security guarantee. The unresolved desktop handoff failure occurred in the tested VM configuration. See [installation guidance](INSTALL.md) and [physical evidence](BARE-METAL-VALIDATION.md).
+Founder Preview can be installed and evaluated with verified backups and careful disk selection. The maintainer reports successful bare-metal installation and daily use, and reports earlier system/desktop issues resolved. A working physical reference desktop was independently observed. This is not a universal compatibility or production-security guarantee. See [current release status](KNOWN-ISSUES.md), [installation guidance](INSTALL.md) and [physical evidence](BARE-METAL-VALIDATION.md).
 
 ## Is this Debian Stable?
 
@@ -11,9 +11,7 @@ Delayed packages are not a security guarantee. See [updates](UPDATES.md).
 
 ## Does the current source match the downloadable image?
 
-Not necessarily. Newer source retires wallpaper synchronization, for example;
-it does not rewrite an existing ISO. Historical source coverage is documented
-[separately](CORRESPONDING-SOURCE-2026-11-05-v3.md) and is not complete whole-image closure.
+Not automatically: source changes do not rewrite an existing ISO. The December 12 download's scoped defaults, branding and MI Settings modules have been inspected; see the [release notes](RELEASE-NOTES-2026-12-12.md). [Current corresponding-source coverage](CORRESPONDING-SOURCE-2026-12-12.md) remains incomplete for the whole image.
 
 ## Which installer does the preview use?
 
