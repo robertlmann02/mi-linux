@@ -1,0 +1,21 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/$1"
+sha256sum -c root.sha256
+mkdir -p tree/live tree/boot/grub
+cp initrd.img vmlinuz tree/live
+cat >tree/boot/grub/grub.cfg <<'EOF'
+serial --unit=0 --speed=115200
+terminal_output console serial
+set timeout=2
+menuentry 'MI Linux 2027.1 private boot probe' {
+ linux /live/vmlinuz boot=live components console=tty0 console=ttyS0,115200n8 hostname=mi-linux username=milinux
+ initrd /live/initrd.img
+}
+EOF
+if ! test -f tree/live/filesystem.squashfs;then
+ sqfstar -no-progress -processors 2 -mem 300M -comp zstd -Xcompression-level 4 fs.partial .dockerenv output inputs etc/resolv.conf etc/hosts etc/hostname <root.tar
+ mv fs.partial tree/live/filesystem.squashfs
+fi
+sudo -n docker run --rm --network none --cpus 1 --memory 768m --user "$(id -u):$(id -g)" --cap-drop ALL -v "$PWD:/w" -w /w mi-alpha-tools:t1 grub-mkrescue -o probe.iso tree
+sha256sum probe.iso >iso.sha256

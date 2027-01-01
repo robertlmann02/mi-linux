@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/$1"
+sha256sum -c iso.sha256
+case "$2" in bios) extra=();; uefi) extra=(-drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,snapshot=on,file=/usr/share/OVMF/OVMF_VARS_4M.fd);; *) exit 1;; esac
+exec sudo -n docker run --rm -i --network none --device /dev/kvm --user "$(id -u):$(id -g)" --group-add "$(stat -c %g /dev/kvm)" --cap-drop ALL --security-opt=no-new-privileges --cpus 1.5 --memory 2700m --mount "type=bind,src=$PWD/probe.iso,dst=/probe.iso,readonly" mi-alpha-tools:t1 timeout -k 4 100 qemu-system-x86_64 -machine q35,accel=kvm -cpu host -m 2048 -smp 2 -display none -monitor none -serial stdio -nic none -no-reboot -boot d -cdrom /probe.iso "${extra[@]}"

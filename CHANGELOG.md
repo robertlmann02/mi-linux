@@ -3,6 +3,10 @@
 This file separates documentation/source changes from released image changes.
 It does not assign a new release or retroactively change historical media.
 
+## January 1, 2027 — MI Linux 2027.1 source
+
+Added [Core, Desktop and Server](next/README.md) package definitions, live boot probes, isolated signed staging and maintenance checks. No change to Founder Preview media or update channels.
+
 ## December 13, 2026 — release-status documentation correction
 
 - **Status: Resolved — GitHub #1 and #2:** reconciled wallpaper synchronization retirement and approved boot/shutdown artwork with the published Founder Preview 2026-12-12. Added the [technical resolution record](docs/RESOLVED-ISSUES.md), exact component versions, causes and scoped validation; superseded stale next-ISO action wording while retaining the historical requests.

@@ -1,0 +1,13 @@
+/lab/
+/records/
+/backup/
+/baseline.sha256
+/generated-units/
+/staging/*
+!/staging/stage.py
+/alpha/*.*???????/
+/alpha/build.lock
+*.iso
+*.log
+*.tar
+__pycache__/

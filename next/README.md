@@ -1,0 +1,50 @@
+# MI Linux 2027.1
+
+Desktop and Server share a Debian 13 (Trixie) AMD64 Core. Desktop adds GNOME, Firefox ESR and Evolution. Server boots to a text login and does not install a graphical shell, SSH server or management console by default. This directory contains build and review tools, not an upgrade path from Founder Preview.
+
+## Check the packages
+
+From `next/` on a disposable AMD64 Debian builder with Python 3 and dpkg:
+
+```sh
+python3 test.py
+mkdir -p lab
+python3 build.py lab/debs
+```
+
+The test builds all four packages twice and compares hashes and dependencies. Use a new output directory for each generation. The metapackages select dependencies; they are not a complete operating system.
+
+## Exercise local staging
+
+With apt, dpkg-dev, GnuPG and gpgv, as an unprivileged user in a private checkout without spaces:
+
+```sh
+chmod 700 staging
+/usr/bin/python3 -I staging/stage.py refresh
+/usr/bin/python3 -I staging/stage.py monitor
+```
+
+Each refresh uses a disposable signing identity and isolated APT state. Both suites must reject expired and modified metadata and retrieve exactly the expected packages before activation. Metadata lasts 72 hours. This is not a production trust root. Keep generated files outside commits.
+
+## Live boot probes
+
+Use a dedicated disposable Docker builder with noninteractive sudo for Docker, squashfs-tools, python3-apt and KVM. Review the scripts first. Run `bash alpha/toolbox.sh` once, then `bash alpha/build server` or `bash alpha/build desktop`. Never run `alpha/root.sh` on the host: it configures the container filesystem. The base image is pinned, but package archives move. The scripts retain build containers and output for inspection.
+
+For a fresh output directory, set `run` to the generated directory basename and run:
+
+```sh
+bash alpha/media "$run"
+/usr/bin/python3 -I alpha/audit.py "alpha/$run"
+bash alpha/boot "$run" bios
+bash alpha/boot "$run" uefi
+```
+
+The QEMU probes have no network or writable target disk. Inspect serial output; a timeout is not a pass. The Desktop recipe includes user-setup for live account creation. Server has no provisioned administrator or installer. Neither probe establishes installation, Secure Boot, recovery or hardware compatibility.
+
+## Maintenance
+
+`python3 units.py` generates and verifies five systemd user timer templates without installing them. They assume a checkout at `~/mi-linux`. Reviews cover Founder advisory correlation every six hours, daily staging and dependency checks, weekly integrity and repeat builds, monthly Git restoration and quarterly [release criteria](RELEASE.md). A quarterly review cannot publish anything.
+
+For an isolated review, first build and refresh staging as above. Create private `records/` and `backup/` directories. Supply a trusted Founder image's dpkg status as `backup/founder.status`, a bare repository at `backup/public.git` and matching `backup/history.bundle` with HEAD on main. Put the verified MI archive public keyring at `lab/mi.gpg`. Provide `lab/apt/apt.conf` with absolute isolated Etc, State, status, Cache and Log paths, empty dpkg status, AMD64 Trixie, updates and security sources with the Debian archive keyring, expiry checks and update error mode `any`. Record approved input hashes in `baseline.sha256` relative to this directory. Never use host APT state. Use a trusted, unprivileged account with python3-apt, curl, git, systemd and GnuPG.
+
+Run `/usr/bin/python3 -I ops.py quarterly test` for a manual review. Replace quarterly with advisory, daily, weekly or monthly as appropriate. Manual runs still refresh local evidence. Advisory matches require human review; they do not prove vulnerability or remediation. Review reports locally; alert delivery, production keys and deployment settings are not included.

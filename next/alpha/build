@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+case $1 in desktop|server);; *)exit 2;;esac
+umask 077
+exec 8>build.lock; flock -n 8
+x=$(mktemp -d "$PWD/$1.XXXXXXXX"); echo "$x"; n=mi-${x##*/}; n=${n,,}
+base=debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+sha256sum root.sh build ../lab/debs/*deb > "$x/inputs"
+cp root.sh "$x/recipe"
+sudo -n docker create --name "$n" --cpus 1.5 --memory 2g --pids-limit 384 --security-opt=no-new-privileges --mount "type=bind,src=$PWD/../lab/debs,dst=/inputs,readonly" --mount "type=bind,src=$x,dst=/output" "$base" bash /output/recipe "$1" > "$x/id"
+sudo -n docker start -a "$n" > "$x/log" 2>&1
+test "$(sudo -n docker inspect -f '{{.State.ExitCode}}' "$n")" = 0
+sudo -n docker export "$n" > "$x/root.tar"
+sha256sum "$x/root.tar" > "$x/root.sha256"

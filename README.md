@@ -18,6 +18,8 @@ MI Linux is an independently developed desktop operating system that brings toge
 
 ## 1. Overview
 
+For the Debian Stable editions, see [MI Linux 2027.1: shared Core, GNOME Desktop and headless Server](next/README.md). The Founder Preview download and its build instructions remain separate.
+
 MI Linux (Mann Industries Linux) is a Debian-based desktop operating system designed to make Linux more approachable, enjoyable, and accessible.
 
 Built on Debian Testing/Forky and the GNOME desktop environment, MI Linux combines established open-source technologies with independently developed applications, desktop enhancements, and a distinctive visual identity.
