@@ -48,12 +48,13 @@ def fetch(url, limit=140000000):
             "--proto",
             "=https",
             "--max-time",
-            "100",
+            "300",
+            "--compressed",
             "--max-filesize",
             str(limit),
             url,
         ],
-        timeout=110,
+        timeout=315,
     )
 
 
@@ -65,7 +66,7 @@ def save(p, data):
 
 checks = {}
 gaps = [
-    "No validated stable installation or endpoint telemetry; Founder snapshot frozen."
+    "Installed endpoint update coverage is not established; Founder snapshot frozen."
 ]
 j = dict(
     mode=mode,
@@ -84,6 +85,8 @@ os.environ["APT_CONFIG"] = str(P("lab/apt/apt.conf").resolve())
 def main():
     run("sha256sum", "-c", "baseline.sha256")
     checks["baseline"] = "hashes matched"
+    import runpy
+    engine = runpy.run_path('advisory.py')
     if mode == "daily":
         if not P("lab/apt/apt.conf").is_file():
             raise RuntimeError("isolated APT configuration required")
@@ -121,6 +124,19 @@ def main():
         ]
         db = json.loads(fetch("https://security-tracker.debian.org/tracker/data/json"))
         assert "linux" in db and "glibc" in db
+        path = P('backup/images.json')
+        images = json.loads(path.read_text()) if path.is_file() else {}
+        report = engine['review'](images, db, ids)
+        save(r / 'images-latest.json', report)
+        checks['unknown_coverage'] = report['unknown']
+        checks['urgent'] = {ed: [row for row in data['findings']
+                                if row[5] or row[4] in ('critical', 'high')]
+                            for ed, data in report['results'].items()}
+        if report['unknown']:
+            gaps.append('Unknown coverage: ' + ', '.join(report['unknown']))
+            j['status'] = 'Unknown'
+        if any(checks['urgent'].values()):
+            j['status'] = 'Action Required'
         hits = []
         pending = []
         for src, versions in inv.items():
@@ -167,8 +183,13 @@ def main():
                 text,
                 re.M,
             )
-            if "\nValid-Until:" not in text:
-                gaps.append(suite + " lacks expiration")
+            state = engine['expiry'](text, now)
+            checks[suite + '_expiry'] = state
+            if state != 'current':
+                gaps.append(suite + ' expiration: ' + state)
+                j['status'] = 'Action Required'
+            if state == 'expired':
+                raise RuntimeError('expired repository')
             checks[suite] = payload.count(b"Package: ")
     if mode == "daily":
         run("apt-get", "update")
