@@ -10,6 +10,16 @@
 
 *A familiar desktop. A modern Linux foundation.*
 
+## MI Linux 2027.1 Alpha 1 · Desktop and Server
+
+**Engineering Preview — For Testing Only**
+
+The new Desktop and Server editions are separate from Founder Preview. Both ISO downloads are on hold while we check the installation media and complete source and redistribution review. Do not use these builds for important files or live services.
+
+We’re testing an optional signed APT channel so testers can receive reviewed MI fixes as we work toward production readiness. So far, only the channel package itself has been upgraded in isolated tests. Enrollment is not open. There’s no guarantee that an alpha installation can become a production system without reinstalling. Keep backups and don’t switch a Founder installation to this channel.
+
+Before release: repeat clean installs and encrypted boots, verify network and firewall behavior, and test updates and recovery. On hardware: confirm firmware, drivers, power management and recovery after reboot. See [preview status](https://mi-linux.mannindustries.org/download.html#engineering-preview).
+
 MI Linux is an independently developed desktop operating system that brings together the freedom of Linux, the familiarity of a traditional desktop, and the flexibility of modern computing.
 
 [Official Website](https://mi-linux.mannindustries.org/) · [Download](https://mi-linux.mannindustries.org/download.html) · [Releases](https://github.com/robertlmann02/mi-linux/releases) · [Getting Started](docs/GETTING-STARTED.md) · [Support Development](https://buymeacoffee.com/robertlmann02)
