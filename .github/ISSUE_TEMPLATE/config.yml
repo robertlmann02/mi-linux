@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/robertlmann02/mi-linux/security/advisories/new
+    about: Use private reporting for suspected security issues. Never post details publicly.
   - name: Known issues and preview limitations
     url: https://github.com/robertlmann02/mi-linux/blob/main/docs/KNOWN-ISSUES.md
     about: Read before testing or reporting the experimental preview.

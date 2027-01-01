@@ -325,3 +325,11 @@ section[id] { scroll-margin-top: 8rem; }
 @media (max-width: 760px) {
   .tour-grid.two, .os-shot-grid { grid-template-columns: 1fr; }
 }
+
+.pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:1.2rem;margin:2rem 0}
+.pair .panel {min-width:0;margin:0;overflow-wrap:anywhere}
+.panel p a,.pair h2 a {text-decoration:underline;text-underline-offset:.18em}
+.hero-card h2,.hero h1,.panel h2 {overflow-wrap:anywhere}
+.hero-card h2 {font-size:clamp(1.6rem,3vw,2.6rem)}
+.hero>* {min-width:0}
+:target {scroll-margin-top:9rem}

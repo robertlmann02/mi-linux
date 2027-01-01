@@ -2,6 +2,9 @@ name: Documentation issue
 description: Report confusing, outdated, inaccessible or incorrect documentation.
 title: "[Docs] "
 body:
+  - type: markdown
+    attributes:
+      value: "Public report. Omit private information. [Report vulnerabilities privately](https://github.com/robertlmann02/mi-linux/security/advisories/new)."
   - type: input
     id: location
     attributes:

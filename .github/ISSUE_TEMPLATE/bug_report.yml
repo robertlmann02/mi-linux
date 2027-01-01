@@ -4,11 +4,11 @@ title: "[Bug] "
 body:
   - type: markdown
     attributes:
-      value: "Experimental live USB only; installation is not recommended. Search known issues first. Do not post secrets or unredacted logs. Vulnerability details belong in SECURITY.md's reporting route."
+      value: "Experimental live USB only; installation is not recommended. Use disposable systems only. Search known issues first. Do not post secrets or unredacted logs. [Report vulnerabilities privately](https://github.com/robertlmann02/mi-linux/security/advisories/new)."
   - type: input
     id: identity
     attributes:
-      label: Image SHA256 or source commit and package version
+      label: Edition, release and image SHA256 or source commit and package version
       placeholder: Exact tested artifact or source revision
     validations:
       required: true

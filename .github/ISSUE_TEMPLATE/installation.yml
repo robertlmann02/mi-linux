@@ -1,0 +1,27 @@
+name: Installation report
+description: Report an installer, first boot or login problem on a disposable system.
+title: "[Installation] "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not repeat destructive steps for this report. Remove personal data, disk identifiers, keys and passphrases. [Report vulnerabilities privately](https://github.com/robertlmann02/mi-linux/security/advisories/new)."
+  - type: input
+    id: identity
+    attributes:
+      label: Edition, release and verified image SHA256 or source revision
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Test environment and installer
+      description: Specify VM or spare hardware, firmware mode, Secure Boot state, installer path, partitioning choice and whether encryption was selected.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Steps, expected result and observed behavior
+      description: Identify the last successful step and any redacted error. Distinguish installation, boot without media, login and a usable session. Mark untested stages explicitly.
+    validations:
+      required: true

@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MI Linux updates | Image, source and package status</title>
-<meta name="description" content="Learn about MI Linux Founder and Tester package channels, the current ISO, and the security and verification checks behind update delivery.">
+<title>MI Linux update policy | 2027.1 and Founder Preview</title>
+<meta name="description" content="MI Linux update policy | 2027.1 and Founder Preview. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mi-linux.mannindustries.org/updates.html">
 <meta property="og:site_name" content="MI Linux · Mann Industries">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MI Linux updates | Image, source and package status">
-<meta property="og:description" content="Learn about MI Linux Founder and Tester package channels, the current ISO, and the security and verification checks behind update delivery.">
+<meta property="og:title" content="MI Linux update policy | 2027.1 and Founder Preview">
+<meta property="og:description" content="MI Linux update policy | 2027.1 and Founder Preview. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
 <meta property="og:url" content="https://mi-linux.mannindustries.org/updates.html">
 <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MI Linux updates | Image, source and package status">
-<meta name="twitter:description" content="Learn about MI Linux Founder and Tester package channels, the current ISO, and the security and verification checks behind update delivery.">
+<meta name="twitter:title" content="MI Linux update policy | 2027.1 and Founder Preview">
+<meta name="twitter:description" content="MI Linux update policy | 2027.1 and Founder Preview. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
 <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
@@ -28,10 +28,11 @@
 </a>
 <nav aria-label="Primary navigation">
 <a href="index.html">Overview</a>
+<a href="desktop.html">Desktop</a>
+<a href="server.html">Server</a>
 <a href="download.html">Download</a>
-<a href="tour.html">Tour</a>
-<a href="install.html">Install / USB</a>
-<a href="known-issues.html">Known issues</a>
+<a href="roadmap.html">Roadmap</a>
+<a href="security.html">Security</a>
 </nav>
 </header>
 <main id="main" tabindex="-1">
@@ -40,6 +41,8 @@
 <h1>Know what an update changes.</h1>
 <p class="lede">The source recipe, the MI Linux package repository, and the downloadable ISO are separate parts of the project.</p>
 </section>
+<section class="panel"><h2>2027.1 · Debian Stable</h2><p>Beginning January 1, 2027, the permanent engineering schedule is January 1, April 1, July 1 and October 1 each year. Urgent security maintenance is handled separately, without waiting for a quarterly release. A review date does not automatically make a build stable. The optional signed channel would let your computer check that update information came from the expected publisher and hasn’t changed. Only the channel package has been upgraded in isolated tests so far. That does not validate whole-system upgrades. Public enrollment remains closed and future releases may require a fresh installation. <a href="security.html">Security and support</a></p></section>
+
 <section class="panel">
 <h2>The current ISO stays unchanged</h2>
 <p>Founder Preview 2026-12-12 was built and released December 12, 2026 as an offline refresh of the historical November 5 base. The desktop launcher, opacity and adaptive-artwork fixes are included; later source-only changes do not update its bytes. This publication does not roll packages out through APT.</p>
@@ -70,7 +73,8 @@
 <a href="https://buymeacoffee.com/robertlmann02">Support development</a>
 <a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
 </div>
-<p class="small">MI Linux is an independent desktop project from Mann Industries.</p>
+<p class="small">MI Linux is an independent Debian-based operating system family from Mann Industries.</p>
+<div class="footer-links"><a href="tour.html">Desktop tour</a> <a href="install.html">Installation</a> <a href="known-issues.html">Known issues</a> <a href="release-notes.html">Release notes</a> <a href="security.html">Security and updates</a> <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/testing-program.md">Public testing guide</a></div>
 </footer>
 </body>
 </html>

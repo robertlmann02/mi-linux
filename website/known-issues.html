@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MI Linux known issues | Founder Preview</title>
-<meta name="description" content="MI Linux Founder Preview: included desktop and boot fixes, a historical VM report pending validation, installer limitations and compatibility testing coverage.">
+<title>MI Linux known issues | Alpha 1 and Founder Preview</title>
+<meta name="description" content="MI Linux known issues | Alpha 1 and Founder Preview. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mi-linux.mannindustries.org/known-issues.html">
 <meta property="og:site_name" content="MI Linux · Mann Industries">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MI Linux known issues | Founder Preview">
-<meta property="og:description" content="MI Linux Founder Preview: included desktop and boot fixes, a historical VM report pending validation, installer limitations and compatibility testing coverage.">
+<meta property="og:title" content="MI Linux known issues | Alpha 1 and Founder Preview">
+<meta property="og:description" content="MI Linux known issues | Alpha 1 and Founder Preview. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
 <meta property="og:url" content="https://mi-linux.mannindustries.org/known-issues.html">
 <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MI Linux known issues | Founder Preview">
-<meta name="twitter:description" content="MI Linux Founder Preview: included desktop and boot fixes, a historical VM report pending validation, installer limitations and compatibility testing coverage.">
+<meta name="twitter:title" content="MI Linux known issues | Alpha 1 and Founder Preview">
+<meta name="twitter:description" content="MI Linux known issues | Alpha 1 and Founder Preview. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
 <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
@@ -28,10 +28,11 @@
 </a>
 <nav aria-label="Primary navigation">
 <a href="index.html">Overview</a>
+<a href="desktop.html">Desktop</a>
+<a href="server.html">Server</a>
 <a href="download.html">Download</a>
-<a href="tour.html">Tour</a>
-<a href="install.html">Install / USB</a>
-<a href="known-issues.html" aria-current="page">Known issues</a>
+<a href="roadmap.html">Roadmap</a>
+<a href="security.html">Security</a>
 </nav>
 </header>
 <main id="main" tabindex="-1">
@@ -40,6 +41,8 @@
 <h1>Known issues</h1>
 <p class="lede">Track the fixes included in Founder Preview 2026-12-12, the historical report awaiting a retest, and the checks to make before installing.</p>
 </section>
+<section class="panel" id="alpha"><h2>Alpha 1 · Desktop and Server</h2><p>Secure Boot, physical hardware compatibility and recovery after interrupted updates are not confirmed for public release. Do not use early builds for production. Test in a virtual machine or on dedicated hardware and back up important files first. Desktop application integration and Server IPv4 connectivity are under review. <a href="security.html">Update limitations</a></p></section>
+
 <section class="panel">
 <h2>Fixes included in the current image</h2>
 <p><strong>Resolved:</strong> the included corrections below. <strong>Pending validation:</strong> the historical VM report and uncompleted compatibility checks. <strong>Known active issue:</strong> none confirmed for the latest system/desktop in the reviewed evidence, not a guarantee of defect-free operation. <strong>Planned improvement:</strong> expanded settings, recovery, update infrastructure and source coverage. See the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/KNOWN-ISSUES.md">detailed status table</a> for evidence and limits.</p>
@@ -81,7 +84,8 @@
 <a href="https://buymeacoffee.com/robertlmann02">Support development</a>
 <a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
 </div>
-<p class="small">MI Linux is an independent desktop project from Mann Industries.</p>
+<p class="small">MI Linux is an independent Debian-based operating system family from Mann Industries.</p>
+<div class="footer-links"><a href="tour.html">Desktop tour</a> <a href="install.html">Installation</a> <a href="known-issues.html">Known issues</a> <a href="release-notes.html">Release notes</a> <a href="security.html">Security and updates</a> <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/testing-program.md">Public testing guide</a></div>
 </footer>
 </body>
 </html>

@@ -8,4 +8,8 @@
   <url><loc>https://mi-linux.mannindustries.org/known-issues.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://mi-linux.mannindustries.org/release-notes.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mi-linux.mannindustries.org/updates.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mi-linux.mannindustries.org/desktop.html</loc></url>
+  <url><loc>https://mi-linux.mannindustries.org/server.html</loc></url>
+  <url><loc>https://mi-linux.mannindustries.org/security.html</loc></url>
+  <url><loc>https://mi-linux.mannindustries.org/roadmap.html</loc></url>
 </urlset>

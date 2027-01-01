@@ -4,11 +4,11 @@ title: "[Hardware] "
 body:
   - type: markdown
     attributes:
-      value: "Do not install the preview on a working system to create this report. A live boot is not installation acceptance. Redact device serials and private data."
+      value: "Do not install the preview on a working system to create this report. A live boot is not installation acceptance. Redact device serials and private data. [Report vulnerabilities privately](https://github.com/robertlmann02/mi-linux/security/advisories/new)."
   - type: input
     id: identity
     attributes:
-      label: Image SHA256 or exact source/package revision
+      label: Edition, release and image SHA256 or exact source/package revision
     validations:
       required: true
   - type: textarea

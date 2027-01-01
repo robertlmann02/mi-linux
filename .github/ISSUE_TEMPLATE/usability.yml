@@ -1,0 +1,24 @@
+name: Usability and accessibility feedback
+description: Describe a confusing or inaccessible task and how it affected you.
+title: "[Usability] "
+body:
+  - type: markdown
+    attributes:
+      value: "This report is public. Omit personal information and redact screenshots. [Report vulnerabilities privately](https://github.com/robertlmann02/mi-linux/security/advisories/new)."
+  - type: input
+    id: context
+    attributes:
+      label: Edition, build or page, and affected screen or tool
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What were you trying to do?
+      description: Describe your steps, what you expected, what happened and whether you could finish. Mention input methods or assistive tools if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What change or workaround would help?

@@ -2,6 +2,15 @@ name: Feature request
 description: Propose an improvement with a concrete user need.
 title: "[Feature] "
 body:
+  - type: markdown
+    attributes:
+      value: "Public request. Omit private information. [Report vulnerabilities privately](https://github.com/robertlmann02/mi-linux/security/advisories/new)."
+  - type: input
+    id: scope
+    attributes:
+      label: Target edition or shared component
+    validations:
+      required: true
   - type: textarea
     id: problem
     attributes:

@@ -17,7 +17,7 @@ class InstallationStatusConsistencyTests(unittest.TestCase):
         return " ".join(match.group().split())
 
     def test_landing_explicitly_acknowledges_physical_daily_use(self):
-        release = self.section(4)
+        release = self.section(11)
         self.assertIn("successfully installed on physical hardware", release)
         self.assertIn("used daily by the project maintainer", release)
         self.assertIn("independent inspection", release)
@@ -29,7 +29,7 @@ class InstallationStatusConsistencyTests(unittest.TestCase):
         self.assertNotRegex(landing, re.compile(r"maintainer\s+(?:has\s+)?(?:not|never)\s+(?:tested|installed)", re.I))
 
     def test_historical_vm_result_is_pending_current_image_validation(self):
-        release = self.section(4)
+        release = self.section(11)
         self.assertIn("historical November-image VM desktop transition", release)
         self.assertIn("December 12 image remains pending", release)
         self.assertIn("not a confirmed current failure or verified resolution", release)
@@ -88,11 +88,23 @@ class InstallationStatusConsistencyTests(unittest.TestCase):
         self.assertIn("does not establish complete corresponding-source coverage", licensing)
 
     def test_channel_delay_is_distinct_from_release_interval(self):
-        updates = self.section(11)
+        updates = self.section(10)
+        self.assertIn('January 1, April 1, July 1 and October 1', updates)
+        self.assertIn('Urgent security fixes are evaluated separately', updates)
         self.assertIn("six months behind routine Debian Testing changes", updates)
         self.assertIn("quarterly update policy", updates)
         self.assertNotIn("six-month feature update cycle", updates)
         self.assertIn("continued development and validation", updates)
+
+    def test_editions_are_not_founder_downloads(self):
+        intro = self.section(1)
+        for marker in ('Debian Stable', 'Trixie', 'Debian Testing/Forky',
+                       'Both ISO downloads are on hold', 'qualify independently',
+                       'Enrollment is not open', 'Engineering Preview'):
+            self.assertIn(marker, intro)
+        self.assertIn('Founder Preview 2026-12-12 only', self.section(8))
+        self.assertIn('not a fresh security rebuild', self.section(11))
+        self.assertIn('erases the selected USB drive', self.section(9))
 
 
 if __name__ == "__main__":

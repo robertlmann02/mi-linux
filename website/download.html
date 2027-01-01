@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download MI Linux | Founder Preview</title>
-<meta name="description" content="Download MI Linux Founder Preview for 64-bit x86 PCs. Find the current ISO, checksums, release notes and installation guidance.">
+<title>Download MI Linux | Desktop, Server and Founder Preview</title>
+<meta name="description" content="Download MI Linux | Desktop, Server and Founder Preview. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mi-linux.mannindustries.org/download.html">
 <meta property="og:site_name" content="MI Linux · Mann Industries">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Download MI Linux | Founder Preview">
-<meta property="og:description" content="Download MI Linux Founder Preview for 64-bit x86 PCs. Find the current ISO, checksums, release notes and installation guidance.">
+<meta property="og:title" content="Download MI Linux | Desktop, Server and Founder Preview">
+<meta property="og:description" content="Download MI Linux | Desktop, Server and Founder Preview. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
 <meta property="og:url" content="https://mi-linux.mannindustries.org/download.html">
 <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Download MI Linux | Founder Preview">
-<meta name="twitter:description" content="Download MI Linux Founder Preview for 64-bit x86 PCs. Find the current ISO, checksums, release notes and installation guidance.">
+<meta name="twitter:title" content="Download MI Linux | Desktop, Server and Founder Preview">
+<meta name="twitter:description" content="Download MI Linux | Desktop, Server and Founder Preview. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
 <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
@@ -28,19 +28,19 @@
 </a>
 <nav aria-label="Primary navigation">
 <a href="index.html">Overview</a>
-<a href="download.html" aria-current="page">Download</a>
-<a href="tour.html">Tour</a>
-<a href="install.html">Install / USB</a>
-<a href="known-issues.html">Known issues</a>
+<a href="desktop.html">Desktop</a>
+<a href="server.html">Server</a>
+<a aria-current="page" href="download.html">Download</a>
+<a href="roadmap.html">Roadmap</a>
+<a href="security.html">Security</a>
 </nav>
 </header>
 <main id="main" tabindex="-1">
-<section class="page-intro">
-<p class="eyebrow">Download MI Linux</p>
-<h1>MI Linux Founder Preview</h1>
-<p class="lede">Try MI Linux from a live USB or prepare an installation. The current release is Founder Preview 2026-12-12, built December 12, 2026 and released December 12, 2026.</p>
-</section>
-<section class="panel">
+<section class="page-intro"><p class="eyebrow">Choose an edition</p><h1>Download MI Linux</h1><p class="lede">Only Founder Preview is available for evaluation. Each Alpha edition will open separately when verified.</p></section>
+<div class="pair" id="engineering-preview"><section class="panel"><h2>MI Linux Desktop 2027.1 Alpha 1</h2><p><strong>In Development</strong> · Public download pending validation.</p><p>A modern GNOME desktop built on Debian Stable, designed for everyday computing, productivity and customization.</p><p><a href="desktop.html#requirements">System Requirements</a> · <a href="install.html#desktop">Installation Guide</a> · <a href="release-notes.html#alpha">Release Notes</a> · <a href="#alpha-verify">Verify Download</a> · <a href="known-issues.html#alpha">Known Issues</a></p></section>
+<section class="panel"><h2>MI Linux Server 2027.1 Alpha 1</h2><p><strong>In Development</strong> · Public download pending validation.</p><p>A streamlined Debian Stable-based server platform designed for home labs, developers, self-hosted services and infrastructure management.</p><p><a href="server.html#requirements">System Requirements</a> · <a href="install.html#server">Server Installation Guide</a> · <a href="release-notes.html#alpha">Release Notes</a> · <a href="#alpha-verify">Verify Download</a> · <a href="known-issues.html#alpha">Known Issues</a></p></section>
+</div><section class="panel" id="alpha-verify"><h2>Alpha verification and updates</h2><p>Wait for a signed checksum manifest and the published signing-key fingerprint for your edition. No Alpha checksum is available for public use yet. The optional signed channel would let your computer check that update information came from the expected publisher and hasn’t changed. Only the channel package has been upgraded in isolated tests so far. That does not validate whole-system upgrades. Public enrollment remains closed and future releases may require a fresh installation.</p></section>
+<section class="panel" id="founder"><p class="eyebrow">Founder Preview</p><h2>MI Linux Founder Preview</h2><p>Available for evaluation. Explore the original MI Linux desktop experience built on Debian Testing. Ongoing security fixes are not assured.</p>
 <dl class="release-facts">
 <div>
 <dt>Image</dt>
@@ -70,7 +70,7 @@
 </p>
 <div class="download-grid">
 <a class="download-card highlight" href="https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso">
-<strong>Download MI Linux ISO</strong>
+<strong>Download Founder Preview</strong>
 <span>amd64 / x86_64 · 3,055,550,464 bytes<br>Founder Preview · 2026-12-12</span>
 </a>
 <a class="download-card" href="https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso.sha256">
@@ -93,7 +93,10 @@
 <p>Filename: <code>mi-linux-forky-founder-amd64.iso</code>
 <br>Exact size: <strong>3,055,550,464 bytes</strong>
 </p>
-<pre class="code">SHA256: be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09
+<h3>Windows · PowerShell</h3><p>Open PowerShell in the folder containing the ISO. These checks only read the file.</p><pre class="code">(Get-FileHash -LiteralPath '.\mi-linux-forky-founder-amd64.iso' -Algorithm SHA256).Hash
+(Get-Item -LiteralPath '.\mi-linux-forky-founder-amd64.iso').Length</pre><a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash">Microsoft Get-FileHash reference</a>
+<h3>macOS · Terminal</h3><pre class="code">shasum -a 256 mi-linux-forky-founder-amd64.iso</pre><h3>Linux · Terminal</h3><p>In the same folder, check the hash and size in bytes.</p><pre class="code">sha256sum mi-linux-forky-founder-amd64.iso
+stat -c %s mi-linux-forky-founder-amd64.iso</pre><p>Ignore differences in letter case. If either value differs, the file may be incomplete or for another release. Do not write the USB.</p><pre class="code">SHA256: be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09
 
 sha256sum mi-linux-forky-founder-amd64.iso
 # Or, with the matching checksum file in the same directory:
@@ -115,7 +118,8 @@ sha256sum -c mi-linux-forky-founder-amd64.iso.sha256</pre>
 <a href="https://buymeacoffee.com/robertlmann02">Support development</a>
 <a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
 </div>
-<p class="small">MI Linux is an independent desktop project from Mann Industries.</p>
+<p class="small">MI Linux is an independent Debian-based operating system family from Mann Industries.</p>
+<div class="footer-links"><a href="tour.html">Desktop tour</a> <a href="install.html">Installation</a> <a href="known-issues.html">Known issues</a> <a href="release-notes.html">Release notes</a> <a href="security.html">Security and updates</a> <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/testing-program.md">Public testing guide</a></div>
 </footer>
 </body>
 </html>
