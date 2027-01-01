@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MI Linux known issues | Alpha 1 and Founder Preview</title>
-<meta name="description" content="MI Linux known issues | Alpha 1 and Founder Preview. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
+<meta name="description" content="MI Linux known issues | Alpha 1 and Founder Preview. Try Desktop and Server Alpha 1 in disposable UEFI VMs, separate from the historical Founder Preview.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mi-linux.mannindustries.org/known-issues.html">
 <meta property="og:site_name" content="MI Linux · Mann Industries">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MI Linux known issues | Alpha 1 and Founder Preview">
-<meta property="og:description" content="MI Linux known issues | Alpha 1 and Founder Preview. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
+<meta property="og:description" content="MI Linux known issues | Alpha 1 and Founder Preview. Try Desktop and Server Alpha 1 in disposable UEFI VMs, separate from the historical Founder Preview.">
 <meta property="og:url" content="https://mi-linux.mannindustries.org/known-issues.html">
 <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MI Linux known issues | Alpha 1 and Founder Preview">
-<meta name="twitter:description" content="MI Linux known issues | Alpha 1 and Founder Preview. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
+<meta name="twitter:description" content="MI Linux known issues | Alpha 1 and Founder Preview. Try Desktop and Server Alpha 1 in disposable UEFI VMs, separate from the historical Founder Preview.">
 <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
@@ -39,9 +39,9 @@
 <section class="page-intro">
 <p class="eyebrow">Release status and testing</p>
 <h1>Known issues</h1>
-<p class="lede">Track the fixes included in Founder Preview 2026-12-12, the historical report awaiting a retest, and the checks to make before installing.</p>
+<p class="lede">Check the limits of Alpha 1 before testing. The historical Founder Preview reports below apply only to that release.</p>
 </section>
-<section class="panel" id="alpha"><h2>Alpha 1 · Desktop and Server</h2><p>Secure Boot, physical hardware compatibility and recovery after interrupted updates are not confirmed for public release. Do not use early builds for production. Test in a virtual machine or on dedicated hardware and back up important files first. Desktop application integration and Server IPv4 connectivity are under review. <a href="security.html">Update limitations</a></p></section>
+<section class="panel" id="alpha"><h2>Alpha 1 · Desktop and Server</h2><p>Use a disposable amd64 UEFI virtual machine only. Turn Secure Boot off in the VM, not on your host. Do not install on physical hardware or use in production. Keep the VM isolated until you install security updates. Check for updates manually. Neither ISO includes non-free firmware. Disk encryption is outside the tested scope. Server testing covers the minimal serial path at 115200 baud only. Read the <a href="download.html">edition notes</a> before testing. <a href="security.html">Update limitations</a></p></section>
 
 <section class="panel">
 <h2>Fixes included in the current image</h2>

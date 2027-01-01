@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MI Linux installation guides | Alpha status and Founder USB</title>
-<meta name="description" content="MI Linux installation guides | Alpha status and Founder USB. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
+<title>MI Linux installation guides | Alpha VMs and Founder USB</title>
+<meta name="description" content="MI Linux installation guides | Alpha VMs and Founder USB. Try Desktop and Server Alpha 1 in disposable UEFI VMs, separate from the historical Founder Preview.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mi-linux.mannindustries.org/install.html">
 <meta property="og:site_name" content="MI Linux · Mann Industries">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MI Linux installation guides | Alpha status and Founder USB">
-<meta property="og:description" content="MI Linux installation guides | Alpha status and Founder USB. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
+<meta property="og:title" content="MI Linux installation guides | Alpha VMs and Founder USB">
+<meta property="og:description" content="MI Linux installation guides | Alpha VMs and Founder USB. Try Desktop and Server Alpha 1 in disposable UEFI VMs, separate from the historical Founder Preview.">
 <meta property="og:url" content="https://mi-linux.mannindustries.org/install.html">
 <meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MI Linux installation guides | Alpha status and Founder USB">
-<meta name="twitter:description" content="MI Linux installation guides | Alpha status and Founder USB. Explore MI Linux Desktop and Server development separately from the historical Founder Preview.">
+<meta name="twitter:title" content="MI Linux installation guides | Alpha VMs and Founder USB">
+<meta name="twitter:description" content="MI Linux installation guides | Alpha VMs and Founder USB. Try Desktop and Server Alpha 1 in disposable UEFI VMs, separate from the historical Founder Preview.">
 <meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
@@ -38,11 +38,12 @@
 <main id="main" tabindex="-1">
 <section class="page-intro">
 <p class="eyebrow">Install / USB guide</p>
-<h1>Try or install MI Linux Founder Preview.</h1>
-<p class="lede">Create a live USB, explore the desktop and check your hardware. When you are ready to install, start with verified backups and a carefully identified destination disk.</p>
+<h1>Try MI Linux in a virtual machine.</h1>
+<p class="lede">Use a disposable amd64 UEFI virtual machine only. Turn Secure Boot off in the VM, not on your host. Do not install on physical hardware or use in production. <a href="download.html#alpha-verify">Verify the ISO</a> before attaching it to a new VM with a blank virtual disk. Keep the VM isolated until you install security updates. Check for updates manually. Neither ISO includes non-free firmware. Disk encryption is outside the tested scope.</p>
 </section>
-<section class="panel" id="desktop"><h2>Desktop installation guide · Alpha 1</h2><p>No public installer yet. The test path uses a live GNOME session and graphical installer. Back up first, select only a disposable target disk, create an administrator and check login after removing the ISO.</p></section>
-<section class="panel" id="server"><h2>Server installation guide · Alpha 1</h2><p>No public installer yet. The test path uses the text installer. Choose minimal installation, review the target disk and local account, then verify console login, networking and updates before enabling remote access. The USB instructions below are for Founder only.</p></section>
+<section class="panel" id="desktop"><h2>Desktop installation guide · Alpha 1</h2><p>Boot the Desktop ISO, open Calamares from the GNOME live session and select only the blank virtual disk. Create a test account. Detach the ISO after installation, restart and check login. <a href="download.html#desktop">Get the Desktop ISO</a>.</p></section>
+<section class="panel" id="server"><h2>Server installation guide · Alpha 1</h2><p>Set the VM serial console to 115200 baud. Boot the Server ISO, choose a minimal installation and confirm only the blank virtual disk. Create a local test account. Detach the ISO after installation, restart and check login. <a href="download.html#server">Get the Server ISO</a>.</p></section>
+<section class="panel"><h2>Founder Preview only · USB guide</h2><p>The instructions below are for the separate Founder Preview. They do not apply to Alpha 1.</p></section>
 
 <section class="panel">
 <p>Use the live session to check your display, network and everyday devices before installing. Review the <a href="known-issues.html">known issues and validation status</a> for the current preview before you begin.</p>

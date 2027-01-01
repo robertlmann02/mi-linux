@@ -10,19 +10,19 @@
 
 *A familiar desktop. A modern Linux foundation.*
 
-Mann Industries develops MI Linux, an independent Debian-based operating system for personal computers and servers. **MI Linux 2027.1 Desktop and Server are not available for download.** The only public ISO is the experimental [Founder Preview](#11-founder-preview).
+Mann Industries develops MI Linux, an independent Debian-based operating system for personal computers and servers. **[MI Linux Desktop and Server 2027.1 Alpha 1](https://mi-linux.mannindustries.org/download.html#engineering-preview) are available for testing in disposable UEFI virtual machines.** [Founder Preview](#11-founder-preview) remains a separate release.
 
 ## 1. Introducing MI Linux 2027.1
 
-**Alpha 1 · Engineering Preview — For Testing Only**
+**Public Alpha 1 · Engineering Preview — For Testing Only**
 
-Both editions target AMD64 and use Debian Stable (Debian 13, Trixie). Stable describes the Debian base, not the readiness of MI Linux. Each edition must qualify independently before download. Founder Preview uses Debian Testing/Forky and is not an upgrade path to 2027.1.
+Both editions target AMD64 and use Debian Stable (Debian 13, Trixie). Stable describes the Debian base, not the readiness of MI Linux. The editions qualify independently. Founder Preview uses Debian Testing/Forky and is not an upgrade path to 2027.1.
 
-The new Desktop and Server editions are separate from Founder Preview. Both ISO downloads are on hold while we check the installation media and complete source and redistribution review. Do not use these builds for important files or live services.
+[Download Desktop](https://mi-linux.mannindustries.org/download.html#desktop) for a GNOME live session and graphical installation, or [download Server](https://mi-linux.mannindustries.org/download.html#server) for a minimal headless system. Use a blank virtual disk and keep the VM isolated. Apply security updates and reboot before use, especially on Server. Do not use these builds for important files or live services.
 
 We’re testing an optional signed APT channel so testers can receive reviewed MI fixes as we work toward production readiness. So far, only the channel package itself has been upgraded in isolated tests. Enrollment is not open. There’s no guarantee that an alpha installation can become a production system without reinstalling. Keep backups and don’t switch a Founder installation to this channel.
 
-Before release: repeat clean installs and encrypted boots, verify network and firewall behavior, and test updates and recovery. On hardware: confirm firmware, drivers, power management and recovery after reboot. See [preview status](https://mi-linux.mannindustries.org/download.html#engineering-preview).
+Both editions passed fresh virtual installation, detached boot, administrator login and isolated network checks. The server test applied security updates; Desktop had no eligible security upgrades. Hardware, encryption and Secure Boot are outside this Alpha’s verified scope. See the [VM installation guide](https://mi-linux.mannindustries.org/install.html).
 
 [Official Website](https://mi-linux.mannindustries.org/) · [Download](https://mi-linux.mannindustries.org/download.html) · [Releases](https://github.com/robertlmann02/mi-linux/releases) · [Getting Started](docs/GETTING-STARTED.md) · [Support Development](https://buymeacoffee.com/robertlmann02)
 
@@ -170,6 +170,8 @@ Compatibility varies by application, graphics hardware, anti-cheat requirements,
 Desktop and Server are at **Alpha 1**. Each edition must pass its own [release checks](next/RELEASE.md) before it advances through **Alpha 2 → Beta 1 → Beta 2 → Release Candidate (RC) → Stable**. A failed check holds that edition back. A quarterly review does not authorize publication.
 
 ## 8. Downloads and Verification
+
+**2027.1 Public Alpha:** [Signed checksums, sources, software inventories and verification steps](https://mi-linux.mannindustries.org/download.html#alpha-verify). Development fingerprint: `529F B742 F3CA 7174 D028 D8F9 7E39 7368 006F 928A`. Use the edition-specific SOURCES.tar in addition to this repository.
 
 **Founder Preview 2026-12-12 only.** This is an offline refresh, not a fresh security rebuild. Read the [Founder warnings](#11-founder-preview) before downloading. If the size or checksum differs, stop and do not boot or write the image.
 

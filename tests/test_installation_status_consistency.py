@@ -51,7 +51,9 @@ class InstallationStatusConsistencyTests(unittest.TestCase):
 
     def test_vm_notice_does_not_dominate_product_homepage(self):
         homepage = (ROOT / "website/index.html").read_text()
-        self.assertNotRegex(homepage, r"(?i)VM|virtual machine|handoff.{0,20}(?:freeze|failure)")
+        self.assertIn('disposable amd64 UEFI virtual machine only', homepage)
+        self.assertIn('Turn Secure Boot off in the VM, not on your', homepage)
+        self.assertNotRegex(homepage, r"(?i)handoff.{0,20}(?:freeze|failure)")
         self.assertIn('href="release-notes.html"', homepage)
         release = (ROOT / "website/release-notes.html").read_text()
         self.assertIn("Pending validation:", release)
@@ -99,7 +101,7 @@ class InstallationStatusConsistencyTests(unittest.TestCase):
     def test_editions_are_not_founder_downloads(self):
         intro = self.section(1)
         for marker in ('Debian Stable', 'Trixie', 'Debian Testing/Forky',
-                       'Both ISO downloads are on hold', 'qualify independently',
+                       'Public Alpha 1', 'download.html#desktop', 'download.html#server', 'qualify independently',
                        'Enrollment is not open', 'Engineering Preview'):
             self.assertIn(marker, intro)
         self.assertIn('Founder Preview 2026-12-12 only', self.section(8))
