@@ -51,8 +51,12 @@ class InstallationStatusConsistencyTests(unittest.TestCase):
 
     def test_vm_notice_does_not_dominate_product_homepage(self):
         homepage = (ROOT / "website/index.html").read_text()
-        self.assertIn('disposable amd64 UEFI virtual machine only', homepage)
-        self.assertIn('Turn Secure Boot off in the VM, not on your', homepage)
+        self.assertIn('compatible physical computers and in virtual machines', homepage)
+        guide = (ROOT / 'website/install.html').read_text()
+        self.assertIn('Leave your computer’s firmware settings unchanged', guide)
+        self.assertIn('Planning a production deployment?', guide)
+        for page in (ROOT / 'website').glob('*.html'):
+            self.assertNotRegex(page.read_text(), r'(?i)disposable|Do not install on physical hardware|VM installation guide')
         self.assertNotRegex(homepage, r"(?i)handoff.{0,20}(?:freeze|failure)")
         self.assertIn('href="release-notes.html"', homepage)
         release = (ROOT / "website/release-notes.html").read_text()
@@ -91,18 +95,21 @@ class InstallationStatusConsistencyTests(unittest.TestCase):
 
     def test_channel_delay_is_distinct_from_release_interval(self):
         updates = self.section(10)
-        self.assertIn('January 1, April 1, July 1 and October 1', updates)
-        self.assertIn('Urgent security fixes are evaluated separately', updates)
+        self.assertIn('roadmap.html', updates)
+        self.assertIn('January 1, April 1, July 1 and October 1', (ROOT / 'website/roadmap.html').read_text())
+        self.assertIn('Urgent security issues are reviewed as they arise', updates)
         self.assertIn("six months behind routine Debian Testing changes", updates)
-        self.assertIn("quarterly update policy", updates)
+        self.assertIn("quarterly reviews", updates)
         self.assertNotIn("six-month feature update cycle", updates)
         self.assertIn("continued development and validation", updates)
 
     def test_editions_are_not_founder_downloads(self):
         intro = self.section(1)
-        for marker in ('Debian Stable', 'Trixie', 'Debian Testing/Forky',
-                       'Public Alpha 1', 'download.html#desktop', 'download.html#server', 'qualify independently',
-                       'Enrollment is not open', 'Engineering Preview'):
+        self.assertIn('Enrollment is closed', self.section(10))
+        self.assertIn('A direct upgrade from Founder Preview to 2027.1 hasn’t been verified', self.section(10))
+        for marker in ('Debian 13 Stable', 'Trixie', '64-bit Intel or AMD',
+                       'Alpha 1', 'download.html#desktop', 'download.html#server',
+                       'compatible physical computers and in virtual machines', '115200 baud'):
             self.assertIn(marker, intro)
         self.assertIn('Founder Preview 2026-12-12 only', self.section(8))
         self.assertIn('not a fresh security rebuild', self.section(11))

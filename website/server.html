@@ -1,63 +1,36 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MI Linux Server 2027.1 | Alpha 1</title>
-<meta name="description" content="A streamlined server operating system designed for home labs, small businesses, developers and IT professionals Review installation testing and limitations.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://mi-linux.mannindustries.org/server.html">
-<meta property="og:site_name" content="MI Linux · Mann Industries">
-<meta property="og:type" content="website">
-<meta property="og:title" content="MI Linux Server 2027.1 | Alpha 1">
-<meta property="og:description" content="A streamlined server operating system designed for home labs, small businesses, developers and IT professionals Review installation testing and limitations.">
-<meta property="og:url" content="https://mi-linux.mannindustries.org/server.html">
-<meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MI Linux Server 2027.1 | Alpha 1">
-<meta name="twitter:description" content="A streamlined server operating system designed for home labs, small businesses, developers and IT professionals Review installation testing and limitations.">
-<meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>MI Linux Server | Mann Industries</title>
+<meta content="Explore MI Linux Server 2027.1 Alpha 1, including serial console setup, installation requirements and security updates." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://mi-linux.mannindustries.org/server.html" rel="canonical"/>
+<meta content="MI Linux · Mann Industries" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="MI Linux Server | Mann Industries" property="og:title"/>
+<meta content="Explore MI Linux Server 2027.1 Alpha 1, including serial console setup, installation requirements and security updates." property="og:description"/>
+<meta content="https://mi-linux.mannindustries.org/server.html" property="og:url"/>
+<meta content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="MI Linux Server | Mann Industries" name="twitter:title"/>
+<meta content="Explore MI Linux Server 2027.1 Alpha 1, including serial console setup, installation requirements and security updates." name="twitter:description"/>
+<meta content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png" name="twitter:image"/>
+<link href="style.css?support270102" rel="stylesheet"/>
+<link href="assets/mannindustries-logo.png" rel="icon" type="image/png"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="index.html" aria-label="MI Linux home">
-<img src="assets/mannindustries-logo.png" alt="Mann Industries" width="1566" height="436">
+<a aria-label="MI Linux home" class="brand" href="index.html">
+<img alt="Mann Industries" height="436" src="assets/mannindustries-logo.png" width="1566"/>
 </a>
-<nav aria-label="Primary navigation">
-<a href="index.html">Overview</a>
-<a href="desktop.html">Desktop</a>
-<a aria-current="page" href="server.html">Server</a>
-<a href="download.html">Download</a>
-<a href="roadmap.html">Roadmap</a>
-<a href="security.html">Security</a>
-</nav>
+<nav aria-label="Primary navigation"><a class="button primary" href="download.html">Download</a><a href="install.html">Install</a><a href="desktop.html">Desktop</a><a aria-current="page" href="server.html">Server</a><a href="roadmap.html">Roadmap</a><a href="projects.html">Projects</a><details><summary>Help</summary><div><a href="known-issues.html">Known issues</a><a href="release-notes.html">Release notes</a><a href="updates.html">Updates</a><a href="security.html">Security</a><a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/testing-program.md">Testing</a><a href="https://github.com/robertlmann02/mi-linux/issues/new/choose">Feedback</a></div></details></nav>
 </header>
-<main id="main" tabindex="-1">
-<section class="page-intro"><p class="eyebrow">MI Linux 2027.1 · Alpha 1</p><h1>MI Linux Server</h1><p class="lede">A streamlined server operating system designed for home labs, small businesses, developers and IT professionals. Its headless foundation provides a starting point for building and managing infrastructure according to your needs.</p></section>
-<section class="panel"><h2>Alpha 1 · Public early access</h2><p>The tested path is a minimal, headless installation with a serial console at 115200 baud.</p></section>
-<section class="panel" id="requirements"><h2>System requirements</h2><p>Use a disposable amd64 UEFI virtual machine for this Debian Stable / Trixie preview. Minimum RAM and storage are still being measured. Founder Preview figures do not apply.</p></section>
-<section class="panel"><h2>Testing limits</h2><p>Use a disposable amd64 UEFI virtual machine only. Turn Secure Boot off in the VM, not on your host. Do not install on physical hardware or use in production. Keep the VM isolated until you install security updates. Check for updates manually. Neither ISO includes non-free firmware. Disk encryption is outside the tested scope.</p></section>
-<section class="panel"><h2>Planned work</h2><p>Validate encrypted storage, automatic security fixes, network configuration and recovery across more systems. <a href="roadmap.html">View Roadmap</a></p></section>
-<section class="panel"><h2>Download availability</h2><p><a href="download.html#server">Download Server Alpha 1 and verification files</a> · <a href="install.html#server">Server installation guide</a> · <a href="known-issues.html#alpha">Known issues</a> · <a href="https://github.com/robertlmann02/mi-linux/tree/main/next">Core and edition documentation</a></p></section>
+<main id="main" tabindex="-1"><section class="page-intro"><p class="eyebrow">2027.1 • Alpha 1</p><h1>MI Linux Server</h1><p class="lede">Set up a server without a graphical desktop. Start with a minimal system for a home lab, development environment or self-hosted application, then add the services you need.</p></section>
+<section class="panel" id="requirements"><h2>Before you download</h2><p>You’ll need a compatible 64-bit Intel or AMD system with UEFI boot. Our documented installation uses a serial console at 115200 baud. Check that you can access the console before you begin. We’re still testing other configurations and measuring memory and storage requirements.</p><h2>Before you make services available</h2><p>The Alpha 1 Server image needs security updates, including updates to the kernel and sudo. Keep services isolated, install the updates and restart the server before allowing incoming connections.</p><div class="hero-actions"><a class="button primary" href="download.html#server">Download Server</a><a class="button secondary" href="install.html#server">Install Server</a><a class="button secondary" href="known-issues.html#alpha">Review known issues</a></div><p><a href="install.html#production">Preparing for production</a> · <a href="updates.html">How to update</a></p></section>
 </main>
-<footer>
-<img src="assets/mannindustries-logo.png" alt="Mann Industries" width="1566" height="436">
-<p>MI Linux · Mann Industries Linux<br>Your computer. Your choice.</p>
-<div class="footer-links">
-<a href="release-notes.html">Release notes</a>
-<a href="updates.html">Update policy</a>
-<a href="https://github.com/robertlmann02/mi-linux">Source &amp; documentation</a>
-<a href="https://github.com/robertlmann02/mi-linux/issues">Report an issue</a>
-<a id="custom-builds" href="projects.html#pc-builds-hardware">Projects &amp; custom PC builds</a>
-<a href="mailto:Robert.Mann@mannindustries.org?subject=MI%20Linux%20Sponsor%20Spot">Sponsorship inquiries</a>
-<a href="https://buymeacoffee.com/robertlmann02">Support development</a>
-<a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
-</div>
-<p class="small">MI Linux is an independent Debian-based operating system family from Mann Industries.</p>
-<div class="footer-links"><a href="tour.html">Desktop tour</a> <a href="install.html">Installation</a> <a href="known-issues.html">Known issues</a> <a href="release-notes.html">Release notes</a> <a href="security.html">Security and updates</a> <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/testing-program.md">Public testing guide</a></div>
-</footer>
+<footer><p>MI Linux · Mann Industries</p><div class="footer-links"><a href="tour.html">Founder Preview tour</a><a href="release-notes.html">Release notes</a><a href="https://github.com/robertlmann02/mi-linux">Source &amp; documentation</a><a href="https://buymeacoffee.com/robertlmann02">Support development</a><a href="mailto:Robert.Mann@mannindustries.org?subject=MI%20Linux%20Sponsor%20Spot">Sponsorship inquiries</a><a href="mailto:Robert.Mann@mannindustries.org">Email Mann Industries</a><a href="projects.html#pc-builds-hardware" id="custom-builds">Custom PC builds</a></div></footer>
 </body>
 </html>

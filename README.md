@@ -10,21 +10,22 @@
 
 *A familiar desktop. A modern Linux foundation.*
 
-Mann Industries develops MI Linux, an independent Debian-based operating system for personal computers and servers. **[MI Linux Desktop and Server 2027.1 Alpha 1](https://mi-linux.mannindustries.org/download.html#engineering-preview) are available for testing in disposable UEFI virtual machines.** [Founder Preview](#11-founder-preview) remains a separate release.
+Mann Industries develops MI Linux, an independent Debian-based operating system for personal computers and servers. [Choose an edition](https://mi-linux.mannindustries.org/download.html#engineering-preview) or explore the earlier [Founder Preview](#11-founder-preview).
 
 ## 1. Introducing MI Linux 2027.1
 
-**Public Alpha 1 · Engineering Preview — For Testing Only**
+MI Linux 2027.1 Alpha 1 supports installation on compatible physical computers and in virtual machines. Both Desktop and Server are available now. We’re continuing to test hardware compatibility, performance and reliability.
 
-Both editions target AMD64 and use Debian Stable (Debian 13, Trixie). Stable describes the Debian base, not the readiness of MI Linux. The editions qualify independently. Founder Preview uses Debian Testing/Forky and is not an upgrade path to 2027.1.
+Both editions use Debian 13 Stable (Trixie) and require a 64-bit Intel or AMD system with UEFI boot. Neither image includes non-free firmware. Check [device compatibility and known issues](https://mi-linux.mannindustries.org/known-issues.html#alpha) before installing.
 
-[Download Desktop](https://mi-linux.mannindustries.org/download.html#desktop) for a GNOME live session and graphical installation, or [download Server](https://mi-linux.mannindustries.org/download.html#server) for a minimal headless system. Use a blank virtual disk and keep the VM isolated. Apply security updates and reboot before use, especially on Server. Do not use these builds for important files or live services.
+- [Download Desktop](https://mi-linux.mannindustries.org/download.html#desktop) to try GNOME and check your devices before [installing with Calamares](https://mi-linux.mannindustries.org/install.html#desktop). The live account has administrator privileges. Save sensitive work for your own installed account.
+- [Download Server](https://mi-linux.mannindustries.org/download.html#server) for a minimal command-line system. The [documented installation](https://mi-linux.mannindustries.org/install.html#server) uses a serial console at 115200 baud. Install security updates, including the kernel and `sudo`, and restart before opening services to the network.
 
-We’re testing an optional signed APT channel so testers can receive reviewed MI fixes as we work toward production readiness. So far, only the channel package itself has been upgraded in isolated tests. Enrollment is not open. There’s no guarantee that an alpha installation can become a production system without reinstalling. Keep backups and don’t switch a Founder installation to this channel.
+Planning a production deployment? Test your applications, security updates and recovery process on a separate system first. Keep a verified backup and a plan to restore your previous setup.
 
-Both editions passed fresh virtual installation, detached boot, administrator login and isolated network checks. The server test applied security updates; Desktop had no eligible security upgrades. Hardware, encryption and Secure Boot are outside this Alpha’s verified scope. See the [VM installation guide](https://mi-linux.mannindustries.org/install.html).
+Our [published installation results](https://mi-linux.mannindustries.org/release-notes.html) cover virtual machines. Both editions passed fresh installation, boot without the ISO, administrator login and isolated network checks. Server restarted with an updated kernel. Desktop offered no eligible security upgrades, so that test did not exercise package replacement. We’re still checking disk encryption and Secure Boot. See the [installation guide](https://mi-linux.mannindustries.org/install.html).
 
-[Official Website](https://mi-linux.mannindustries.org/) · [Download](https://mi-linux.mannindustries.org/download.html) · [Releases](https://github.com/robertlmann02/mi-linux/releases) · [Getting Started](docs/GETTING-STARTED.md) · [Support Development](https://buymeacoffee.com/robertlmann02)
+[Official Website](https://mi-linux.mannindustries.org/) · [Download](https://mi-linux.mannindustries.org/download.html) · [Releases](https://github.com/robertlmann02/mi-linux/releases) · [Testing guide](docs/testing-program.md) · [Support Development](https://buymeacoffee.com/robertlmann02)
 
 ---
 
@@ -171,7 +172,7 @@ Desktop and Server are at **Alpha 1**. Each edition must pass its own [release c
 
 ## 8. Downloads and Verification
 
-**2027.1 Public Alpha:** [Signed checksums, sources, software inventories and verification steps](https://mi-linux.mannindustries.org/download.html#alpha-verify). Development fingerprint: `529F B742 F3CA 7174 D028 D8F9 7E39 7368 006F 928A`. Use the edition-specific SOURCES.tar in addition to this repository.
+**2027.1 Public Alpha:** [Signed checksums, sources, software inventories and verification steps](https://mi-linux.mannindustries.org/download.html#alpha-verify). Development fingerprint: `529F B742 F3CA 7174 D028 D8F9 7E39 7368 006F 928A`. Confirm it independently with Mann Industries. Verify the signature on your edition’s checksum list, then check the exact ISO filename and hash. Stop if either check fails. Use the edition-specific SOURCES.tar in addition to this repository.
 
 **Founder Preview 2026-12-12 only.** This is an offline refresh, not a fresh security rebuild. Read the [Founder warnings](#11-founder-preview) before downloading. If the size or checksum differs, stop and do not boot or write the image.
 
@@ -206,7 +207,9 @@ Checksum verification establishes file integrity; it does not independently esta
 
 ## 9. Installation and System Requirements
 
-MI Linux is currently designed for modern 64-bit Intel and AMD computers.
+For Alpha 1, follow the [installation guide](https://mi-linux.mannindustries.org/install.html). Verify your backup and identify the target disk by model and capacity. Stop if you’re unsure which disk will be erased. We’re still measuring minimum memory and storage requirements.
+
+### Founder Preview requirements and USB instructions
 
 The following recommendations provide a practical starting point for evaluating the Founder Preview. They do not define 2027.1 Desktop or Server requirements.
 
@@ -221,7 +224,7 @@ The following recommendations provide a practical starting point for evaluating 
 
 These specifications are project recommendations rather than certified minimum requirements.
 
-The current downloadable image targets x86-64 systems and does not support ARM or Apple Silicon as a native installation image.
+The Founder image targets x86-64 systems and does not support ARM or Apple Silicon as a native installation image.
 
 Hardware compatibility varies depending on the computer, firmware, graphics hardware, and connected devices.
 
@@ -260,9 +263,11 @@ Graphics drivers, proprietary components, and individual game compatibility depe
 
 ## 10. Updates and Release Channels
 
-Starting in 2027, quarterly review dates are **January 1, April 1, July 1 and October 1**. These are targets, not guaranteed release dates. Urgent security fixes are evaluated separately and do not wait for the next quarter.
+Alpha 1 [updates are manual](https://mi-linux.mannindustries.org/updates.html). Check after installation and regularly afterward. We’re testing an optional signed APT channel. Only the channel package itself has been upgraded in isolated tests. Enrollment is closed. A later release may require a fresh installation.
 
-The Founder and Tester channels below describe the Forky update design, not the Trixie preview. Do not mix their repositories.
+See the [maintenance schedule](https://mi-linux.mannindustries.org/roadmap.html) for quarterly reviews. Urgent security issues are reviewed as they arise.
+
+The Founder and Tester channels below describe the Forky update design, not the Trixie preview. Do not mix their repositories. A direct upgrade from Founder Preview to 2027.1 hasn’t been verified.
 
 MI Linux is designed around a curated update strategy that balances modern software, system reliability, security, and user choice.
 

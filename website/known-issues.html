@@ -1,91 +1,62 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MI Linux known issues | Alpha 1 and Founder Preview</title>
-<meta name="description" content="MI Linux known issues | Alpha 1 and Founder Preview. Try Desktop and Server Alpha 1 in disposable UEFI VMs, separate from the historical Founder Preview.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://mi-linux.mannindustries.org/known-issues.html">
-<meta property="og:site_name" content="MI Linux · Mann Industries">
-<meta property="og:type" content="website">
-<meta property="og:title" content="MI Linux known issues | Alpha 1 and Founder Preview">
-<meta property="og:description" content="MI Linux known issues | Alpha 1 and Founder Preview. Try Desktop and Server Alpha 1 in disposable UEFI VMs, separate from the historical Founder Preview.">
-<meta property="og:url" content="https://mi-linux.mannindustries.org/known-issues.html">
-<meta property="og:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MI Linux known issues | Alpha 1 and Founder Preview">
-<meta name="twitter:description" content="MI Linux known issues | Alpha 1 and Founder Preview. Try Desktop and Server Alpha 1 in disposable UEFI VMs, separate from the historical Founder Preview.">
-<meta name="twitter:image" content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" href="assets/mannindustries-logo.png" type="image/png">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Known issues and compatibility | Mann Industries</title>
+<meta content="Check hardware compatibility, testing progress and resolved issues for your MI Linux release." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://mi-linux.mannindustries.org/known-issues.html" rel="canonical"/>
+<meta content="MI Linux · Mann Industries" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="Known issues and compatibility | Mann Industries" property="og:title"/>
+<meta content="Check hardware compatibility, testing progress and resolved issues for your MI Linux release." property="og:description"/>
+<meta content="https://mi-linux.mannindustries.org/known-issues.html" property="og:url"/>
+<meta content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Known issues and compatibility | Mann Industries" name="twitter:title"/>
+<meta content="Check hardware compatibility, testing progress and resolved issues for your MI Linux release." name="twitter:description"/>
+<meta content="https://mi-linux.mannindustries.org/assets/mannindustries-logo.png" name="twitter:image"/>
+<link href="style.css?support270102" rel="stylesheet"/>
+<link href="assets/mannindustries-logo.png" rel="icon" type="image/png"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="index.html" aria-label="MI Linux home">
-<img src="assets/mannindustries-logo.png" alt="Mann Industries" width="1566" height="436">
+<a aria-label="MI Linux home" class="brand" href="index.html">
+<img alt="Mann Industries" height="436" src="assets/mannindustries-logo.png" width="1566"/>
 </a>
-<nav aria-label="Primary navigation">
-<a href="index.html">Overview</a>
-<a href="desktop.html">Desktop</a>
-<a href="server.html">Server</a>
-<a href="download.html">Download</a>
-<a href="roadmap.html">Roadmap</a>
-<a href="security.html">Security</a>
-</nav>
+<nav aria-label="Primary navigation"><a class="button primary" href="download.html">Download</a><a href="install.html">Install</a><a href="desktop.html">Desktop</a><a href="server.html">Server</a><a href="roadmap.html">Roadmap</a><a href="projects.html">Projects</a><details><summary>Help</summary><div><a aria-current="page" href="known-issues.html">Known issues</a><a href="release-notes.html">Release notes</a><a href="updates.html">Updates</a><a href="security.html">Security</a><a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/testing-program.md">Testing</a><a href="https://github.com/robertlmann02/mi-linux/issues/new/choose">Feedback</a></div></details></nav>
 </header>
-<main id="main" tabindex="-1">
-<section class="page-intro">
-<p class="eyebrow">Release status and testing</p>
-<h1>Known issues</h1>
-<p class="lede">Check the limits of Alpha 1 before testing. The historical Founder Preview reports below apply only to that release.</p>
-</section>
-<section class="panel" id="alpha"><h2>Alpha 1 · Desktop and Server</h2><p>Use a disposable amd64 UEFI virtual machine only. Turn Secure Boot off in the VM, not on your host. Do not install on physical hardware or use in production. Keep the VM isolated until you install security updates. Check for updates manually. Neither ISO includes non-free firmware. Disk encryption is outside the tested scope. Server testing covers the minimal serial path at 115200 baud only. Read the <a href="download.html">edition notes</a> before testing. <a href="security.html">Update limitations</a></p></section>
-
-<section class="panel">
-<h2>Fixes included in the current image</h2>
-<p><strong>Resolved:</strong> the included corrections below. <strong>Pending validation:</strong> the historical VM report and uncompleted compatibility checks. <strong>Known active issue:</strong> none confirmed for the latest system/desktop in the reviewed evidence, not a guarantee of defect-free operation. <strong>Planned improvement:</strong> expanded settings, recovery, update infrastructure and source coverage. See the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/KNOWN-ISSUES.md">detailed status table</a> for evidence and limits.</p>
-<p>The owner reports the previously identified product issues resolved, with the historical VM desktop-transition report still pending validation. Exact-media verification confirms that the December 12 image includes the launcher delivery and trust repair and opaque surfaces with blur disabled in <code>mi-linux-default-settings 0.1.0-23</code>, plus adaptive boot/shutdown artwork and proportional GRUB padding in <code>mi-linux-branding 0.1.0-9</code>. These package checks support the specific fixes, not blanket hardware or installer acceptance. See the <a href="release-notes.html">release record and exact image identity</a>.</p>
+<main id="main" tabindex="-1"><section class="page-intro"><p class="eyebrow">MI Linux</p><h1>Known issues and compatibility</h1><p class="lede">Select your release to see what needs attention, what we’re still testing and which issues have been resolved.</p><div class="hero-actions"><a class="button primary" href="#alpha">Alpha 1</a><a class="button secondary" href="#founder">Founder Preview</a></div></section>
+<section class="panel" id="alpha"><p class="eyebrow">Alpha 1</p><h2>Check before installing</h2><p>Neither Alpha 1 image includes non-free firmware. Some Wi-Fi, graphics or network devices may need additional firmware. Check the devices you rely on before committing to an installation.</p><h2>Still being tested</h2><p>We’re checking hardware compatibility, disk encryption and minimum memory and storage requirements. The published Server results cover a minimal installation using a serial console. Additional server roles are still being evaluated.</p><h2>Updates required</h2><p>Check for updates manually. Server users should install security updates and restart before opening services to the network.</p><p><a href="updates.html">How to update</a> · <a href="install.html">Installation guide</a></p></section>
+<section class="panel" id="founder">
+<h2>Founder Preview • December 12, 2026</h2>
+<h2>Resolved in Founder Preview</h2><p>We removed the recurring wallpaper synchronization process and corrected how the boot and shutdown artwork fits different displays.</p><p><a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/KNOWN-ISSUES.md">Detailed status table</a></p>
+<p>Exact-media verification confirms that the December 12 image includes the launcher delivery and trust repair and opaque surfaces with blur disabled in <code>mi-linux-default-settings 0.1.0-23</code>, plus adaptive boot/shutdown artwork and proportional GRUB padding in <code>mi-linux-branding 0.1.0-9</code>. These package checks support the specific fixes, not blanket hardware or installer acceptance. See the <a href="release-notes.html#founder">release record and exact image identity</a>.</p>
 <h3 id="resolved-issue-1">Wallpaper synchronization retirement — Status: Resolved</h3>
 <p><a href="https://github.com/robertlmann02/mi-linux/issues/1">GitHub issue #1</a> is addressed in <strong>Founder Preview 2026-12-12</strong>, with <code>mi-linux-default-settings 0.1.0-23</code>. The former desktop-to-login copying used recurring user units, helpers and dedicated privileges. Their retirement removes background synchronization while preserving ordinary GNOME wallpaper selection, artwork and static login/lock appearance. Full-image inspection confirms recurring sync payload and activation are absent; 226 activation/privilege files contained zero retired-executable references. The retained one-shot migration helper and static GDM keyfile are intentional, not recurring synchronization. This does not establish the cause of the separate historical VM freeze.</p>
 <h3 id="resolved-issue-2">Approved boot and shutdown artwork — Status: Resolved</h3>
 <p><a href="https://github.com/robertlmann02/mi-linux/issues/2">GitHub issue #2</a> is addressed in <strong>Founder Preview 2026-12-12</strong>, with <code>mi-linux-branding 0.1.0-9</code>. The correction restores the original distinct boot/shutdown images and replaces fixed-mode, pre-letterboxed GRUB presentation and repeated Plymouth scaling with native/proportional presentation and geometry-cached adaptive fitting. Root and both live initrds include the original artwork and refreshed theme. All 12 refreshed boot/shutdown render cases passed across six synthetic output geometries, and the maintainer reports successful USB testing. This is not blanket physical-display certification; legacy ISOLINUX is unchanged.</p>
 <p>These issues have been addressed through improvements to the MI Linux Founder Preview. The correction is documented in the <a href="release-notes.html#resolved-issues">applicable release notes</a> and <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/RESOLVED-ISSUES.md">technical resolution record</a>. They are completed corrections, not current limitations. Historical requests remain available in the issue tracker.</p>
-<h2 class="subheading" id="pending-validation">Pending validation: historical VM desktop transition</h2>
+<h2 id="pending-validation">Awaiting a retest</h2><p>A November Founder build froze during sign-in in one virtual machine. We still need to repeat that test with the December 12 image.</p><h3>Pending validation: historical VM desktop transition</h3>
 <p>In the historical November image’s tested VM configuration, PAM authentication succeeded and GNOME Shell started, but the handoff visually froze. That observation remains part of the November record. The December 12 image has not been retested for this transition, so the report is neither a confirmed active issue nor a verified fix for the current release. The historical result does not establish reproduction on this image or a failure affecting all physical installations.</p>
-<p>A retest needs the exact current image SHA256, VM configuration and installer path, followed by a check that login reaches a responsive desktop. A separate physical reference installation is observed working, but its original ISO and installer path are unconfirmed; it does not settle this VM-specific check.</p>
+<p>A retest needs the exact December 12 image SHA256, VM configuration and installer path, followed by a check that login reaches a responsive desktop. A separate physical reference installation is observed working, but its original ISO and installer path are unconfirmed; it does not settle this VM-specific check.</p>
 <h2 class="subheading">Installer evidence and installation precautions</h2>
-<p>The boot-menu Debian-based graphical installer includes documented MI component modifications. The separate Calamares desktop path is delivered through the repaired <strong>Install MI Linux</strong> launcher, but a completed installation acceptance test for that path is not reported. The <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">December 11 exact-image audit</a> preserves the historical installer payload and desktop-icon helper error; the launcher repair is included in the December 12 image. Neither the repair nor the working physical reference validates both installer paths, cleanup/account checks or installation on your hardware. Follow the <a href="install.html">installation guide</a>, verify independent backups, and review the destination disk before making changes.</p>
+<p>The boot-menu Debian-based graphical installer includes documented MI component modifications. The separate Calamares desktop path is delivered through the repaired <strong>Install MI Linux</strong> launcher, but a completed installation acceptance test for that path is not reported. The <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/IMAGE-AUDIT-2026-12-11.md">December 11 exact-image audit</a> preserves the historical installer payload and desktop-icon helper error; the launcher repair is included in the December 12 image. Neither the repair nor the working physical reference validates both installer paths, cleanup/account checks or installation on your hardware. Follow the <a href="install.html#founder-usb">installation guide</a>, verify independent backups, and review the destination disk before making changes.</p>
 <h2 class="subheading">Historical baseline</h2>
 <p>The image was built and released December 12, 2026 as an offline refresh of the historical November 5 base, not a fresh security-updated build. Later source changes do not alter its bytes.</p>
 <h2 class="subheading">Compatibility is not a blanket promise</h2>
 <p>Hardware, Secure Boot, graphics drivers, application behavior, gaming, and third-party services require separate testing. Neither screenshots nor a checksum establish that these work on your computer.</p>
 <h2 class="subheading">Source coverage and permissions</h2>
-<p>The project owner clarified GPL version 3 permissions for current MI-owned code, configuration, packaging and project-owned public-key material on December 12, 2026; reserved branding and upstream licenses remain intact. The Hyundai photograph is excluded from the December 12 image. The owner tested the new USB image and approved publication; historical-image, native/vendor and whole-ISO source coverage remain independent checks. Public build recipes do not establish complete corresponding-source coverage or byte-for-byte reproducibility for the ISO. Read the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/CORRESPONDING-SOURCE-2026-12-12.md">source-coverage record and remaining gaps</a> before redistributing. Build scripts, documentation and third-party packages have their own licenses; Mann Industries retains rights to its names, logos and artwork under the <a href="https://github.com/robertlmann02/mi-linux/blob/main/BRANDING-RIGHTS.md">branding terms</a>.</p>
+<p>The project owner clarified GPL version 3 permissions for current MI-owned code, configuration, packaging and project-owned public-key material on December 12, 2026; reserved branding and upstream licenses remain intact. The Hyundai photograph is excluded from the December 12 image. Historical-image, native/vendor and whole-ISO source coverage remain independent checks. Public build recipes do not establish complete corresponding-source coverage or byte-for-byte reproducibility for the ISO. Read the <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/CORRESPONDING-SOURCE-2026-12-12.md">source-coverage record and remaining gaps</a> before redistributing. Build scripts, documentation and third-party packages have their own licenses; Mann Industries retains rights to its names, logos and artwork under the <a href="https://github.com/robertlmann02/mi-linux/blob/main/BRANDING-RIGHTS.md">branding terms</a>.</p>
 <h2 class="subheading">Help us record useful evidence</h2>
 <p>When reporting an issue, include the image SHA256, your hardware or VM configuration, the boot option, and what happened. Remove personal data, passwords, and other secrets from logs and screenshots before sharing them.</p>
 <div class="hero-actions">
 <a class="button primary" href="https://github.com/robertlmann02/mi-linux/issues">Open the issue tracker</a>
-<a class="button secondary" href="release-notes.html">Read release notes</a>
+<a class="button secondary" href="release-notes.html#founder">Read release notes</a>
 </div>
-</section>
-</main>
-<footer>
-<img src="assets/mannindustries-logo.png" alt="Mann Industries" width="1566" height="436">
-<p>MI Linux · Mann Industries Linux<br>Your computer. Your choice.</p>
-<div class="footer-links">
-<a href="release-notes.html">Release notes</a>
-<a href="updates.html">Update policy</a>
-<a href="https://github.com/robertlmann02/mi-linux">Source &amp; documentation</a>
-<a href="https://github.com/robertlmann02/mi-linux/issues">Report an issue</a>
-<a id="custom-builds" href="projects.html#pc-builds-hardware">Projects &amp; custom PC builds</a>
-<a href="mailto:Robert.Mann@mannindustries.org?subject=MI%20Linux%20Sponsor%20Spot">Sponsorship inquiries</a>
-<a href="https://buymeacoffee.com/robertlmann02">Support development</a>
-<a href="mailto:Robert.Mann@mannindustries.org">Contact Mann Industries</a>
-</div>
-<p class="small">MI Linux is an independent Debian-based operating system family from Mann Industries.</p>
-<div class="footer-links"><a href="tour.html">Desktop tour</a> <a href="install.html">Installation</a> <a href="known-issues.html">Known issues</a> <a href="release-notes.html">Release notes</a> <a href="security.html">Security and updates</a> <a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/testing-program.md">Public testing guide</a></div>
-</footer>
+</section></main>
+<footer><p>MI Linux · Mann Industries</p><div class="footer-links"><a href="tour.html">Founder Preview tour</a><a href="release-notes.html">Release notes</a><a href="https://github.com/robertlmann02/mi-linux">Source &amp; documentation</a><a href="https://buymeacoffee.com/robertlmann02">Support development</a><a href="mailto:Robert.Mann@mannindustries.org?subject=MI%20Linux%20Sponsor%20Spot">Sponsorship inquiries</a><a href="mailto:Robert.Mann@mannindustries.org">Email Mann Industries</a><a href="projects.html#pc-builds-hardware" id="custom-builds">Custom PC builds</a></div></footer>
 </body>
 </html>

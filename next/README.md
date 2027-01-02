@@ -2,6 +2,8 @@
 
 Desktop and Server share a Debian 13 (Trixie) AMD64 Core. Desktop adds GNOME, Firefox ESR and Evolution. Server boots to a text login and does not install a graphical shell, SSH server or management console by default. This directory contains build and review tools, not an upgrade path from Founder Preview.
 
+Looking for the published images? [Download Alpha 1](https://mi-linux.mannindustries.org/download.html#engineering-preview) and follow the [installation guide](https://mi-linux.mannindustries.org/install.html) for compatible 64-bit Intel or AMD physical computers and virtual machines with UEFI. The [testing guide](../docs/testing-program.md) explains how to share results. The developer checks below use separate builds.
+
 ## Check the packages
 
 From `next/` on a disposable AMD64 Debian builder with Python 3 and dpkg:
@@ -39,7 +41,7 @@ bash alpha/boot "$run" bios
 bash alpha/boot "$run" uefi
 ```
 
-The QEMU probes have no network or writable target disk. Inspect serial output; a timeout is not a pass. The Desktop recipe includes user-setup for live account creation. Server has no provisioned administrator or installer. Neither probe establishes installation, Secure Boot, recovery or hardware compatibility.
+The QEMU probes have no network or writable target disk. Inspect serial output; a timeout is not a pass. The Desktop probe recipe includes user-setup for live account creation. The Server probe has no provisioned administrator or installer. Neither probe establishes installation, Secure Boot, recovery or hardware compatibility. For the published Server ISO, see the [minimal installation using a serial console](https://mi-linux.mannindustries.org/install.html#server).
 
 ## Maintenance
 

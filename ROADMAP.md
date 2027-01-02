@@ -1,14 +1,21 @@
 # MI Linux roadmap
 
-This is a direction and acceptance-gate list, not a dated delivery promise.
-The public Founder Preview supports evaluation and installation with appropriate backups and hardware checks; a [physical reference installation](docs/BARE-METAL-VALIDATION.md) is observed working. No new version,
-release or tag is announced here.
+## MI Linux 2027.1
 
-## Current status — December 13, 2026
+Desktop and Server move through testing separately. Both Alpha 1 editions support installation on compatible physical computers and in virtual machines. Our [published installation results](https://mi-linux.mannindustries.org/release-notes.html) cover virtual machines.
 
-**Resolved:** the December 12 download includes the launcher repair, opaque defaults, adaptive boot artwork and MI Settings presentation documented in the [status table](docs/KNOWN-ISSUES.md); the maintainer reports earlier system/desktop issues resolved. **Pending validation:** the historical November VM desktop transition has not been retested on this build. **Known active issue:** none confirmed for the latest system/desktop in the reviewed evidence. **Planned improvement:** the expanded features and infrastructure below are not implied delivered.
+- **Alpha · Available now.** We’re testing installation, startup, networking and updates. Reports from physical computers and virtual machines help us identify what to fix next.
+- **Beta.** We plan to test more hardware and expand checks for encrypted storage, upgrades and recovery.
+- **Release candidate.** We’ll repeat installation and upgrade tests, review security findings and verify downloads and documentation for each edition.
+- **Stable release.** We’ll publish each edition’s support period and maintenance details when it meets the [release requirements](next/RELEASE.md).
 
-## First: extend and retain the tested foundation
+We review MI Linux quarterly on January 1, April 1, July 1 and October 1. Urgent security issues are reviewed as they arise. Testing determines release dates. A quarterly review doesn’t necessarily produce a new ISO.
+
+[See the testing guide](docs/testing-program.md) · [Share a test result](https://github.com/robertlmann02/mi-linux/issues/new/choose)
+
+## Founder Preview · December 2026
+
+The [physical reference installation](docs/BARE-METAL-VALIDATION.md) and [December 12 corrections](docs/KNOWN-ISSUES.md) belong to the Founder generation. The following checks and plans are separate from 2027.1.
 
 ### Completed in Founder Preview 2026-12-12
 
@@ -19,13 +26,13 @@ See the [technical resolution and validation record](docs/RESOLVED-ISSUES.md). T
 
 ### Remaining validation and improvements
 
-- Revalidate the historical November VM desktop transition on the exact December 12 image; retain pass/fail evidence without assuming the historical failure is active or resolved. Keep physical-reference results and PAM authentication separate from desktop acceptance.
+- Pending validation: repeat the historical November VM desktop transition on the exact December 12 image; retain pass/fail evidence without assuming the historical failure is active or resolved. Keep physical-reference results and PAM authentication separate from desktop acceptance.
 - Complete installer finish/cleanup evidence, installed-user safety and media-detached boot/desktop tests.
 - Verify live-session responsiveness and actual application launch/interaction on the exact final image.
 - Retain honest source coverage and close remaining whole-image source/licensing gaps.
 - Validate signed package metadata, exact dependency transactions and real client updates independently of source merges.
 
-## Next: make evaluation easier
+### Next: make evaluation easier
 
 - Replace older reference images with public-safe screenshots tied to a tested image hash.
 - Improve Welcome, Update Manager and MI Settings clarity while keeping unimplemented actions explicit.
@@ -33,7 +40,7 @@ See the [technical resolution and validation record](docs/RESOLVED-ISSUES.md). T
 - Test accessibility and document practical workarounds without promising certification.
 - Validate recovery and backup guidance in disposable environments.
 
-## Later: expand only after validation
+### Later: expand only after validation
 
 - Test Secure Boot and optional Waydroid/kernel integration before claiming support.
 - Improve optional gaming/app paths with component-specific acceptance evidence.

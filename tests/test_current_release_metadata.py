@@ -28,7 +28,8 @@ class CurrentReleaseMetadataTests(unittest.TestCase):
             text = (ROOT / name).read_text()
             self.assertIn('/releases/tag/' + TAG, text)
             tags = re.findall(r'/releases/tag/([^\s)"<>]+)', text)
-            self.assertEqual(set(tags), {TAG})
+            expected = {TAG, 'v2027.1-alpha1'} if name.startswith('website/') else {TAG}
+            self.assertEqual(set(tags), expected)
 
     def test_historical_record_retains_its_image_identity(self):
         for name in ('docs/RELEASE-NOTES-2026-11-05-v3.md',

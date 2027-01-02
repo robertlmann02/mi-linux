@@ -1,8 +1,14 @@
 # Documentation
 
-Start with the live-USB and installation guides. The maintainer reports earlier system/desktop issues resolved; [release status](KNOWN-ISSUES.md) separates demonstrated December 12 payload corrections, pending validation and remaining limitations.
+## MI Linux 2027.1 Alpha 1
 
-## Try and understand
+Choose [Desktop](https://mi-linux.mannindustries.org/download.html#desktop) or [Server](https://mi-linux.mannindustries.org/download.html#server) for a compatible physical computer or virtual machine. Both require a 64-bit Intel or AMD system with UEFI boot.
+
+[Verify the ISO](https://mi-linux.mannindustries.org/download.html#alpha-verify) · [Installation guide](https://mi-linux.mannindustries.org/install.html) · [Known issues](https://mi-linux.mannindustries.org/known-issues.html#alpha) · [Manual updates](https://mi-linux.mannindustries.org/updates.html) · [Testing guide](testing-program.md) · [Developer checks](../next/README.md)
+
+## Founder Preview · December 12, 2026
+
+The USB instructions and checksums below apply only to Founder Preview. See the [Founder release status](KNOWN-ISSUES.md) for corrections and pending tests.
 
 - [Getting started](GETTING-STARTED.md): first evaluation, without replacing your OS.
 - [Requirements](REQUIREMENTS.md): targets versus verified compatibility.
