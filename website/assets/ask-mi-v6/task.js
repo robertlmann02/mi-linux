@@ -1,4 +1,4 @@
-import { diskRisk, editionGuide } from "./policy.js?quality270102";
+import { diskRisk, editionGuide } from "./policy.js?welcome270102";
 import release from "./release.js?support270102";
 const key = "mi.task.6.support270102",
   ttl = 30 * 60 * 1000;
@@ -117,7 +117,7 @@ export function conversation(h, desk) {
         [],
         ["projects"],
       );
-    if (has(/technical details|advanced mode/)) s.style = "technical";
+    if (has(/technical details|advanced mode|^advanced$/)) s.style = "technical";
     if (has(/walk me through it|plain english|simpler/)) s.style = "plain";
     if (has(/windows|powershell/)) s.platform = "windows";
     else if (has(/on linux|linux terminal|sha256sum/)) s.platform = "linux";
@@ -153,6 +153,9 @@ export function conversation(h, desk) {
       s = {...fresh(), setup:s.setup, goal:'install', style:s.style};
       return guide();
     }
+    if (!s.goal && !s.setup?.active && has(/^(?:hi|hello|im new(?: to (?:mi )?linux)?|(?:im new\. )?where do i start|how do i get started|walk me through it)$/))
+      return msg('You can try MI Linux before you install it. What would you like help with first?',
+        ['Can I try it first?', 'Which one should I download?', 'Can I install on my PC?', 'Other projects'], ['alpha']);
     const founderStep = s.product === 'MI Linux' && s.setup?.edition === 'Founder' && s.goal && /^(done|next|back|resume|explain this step|show technical details|walk me through it|still stuck|that worked|yes|no)$/.test(q);
     const reviewed = !founderStep && editionGuide(q, s);
     if (reviewed) {
@@ -279,7 +282,7 @@ export function conversation(h, desk) {
           : "Leave the drive unchanged. What was the last screen you saw?";
       return msg(
         note +
-          "\nShare only these fields to improve Ask MI? Sharing is optional.\n" +
+          "\nOptional: Share only these fields to improve Ask MI.\n" +
           `${proposal.product} · ${proposal.release} · ${proposal.platform}\nIssue: ${proposal.symptom} · Step: ${proposal.step} · Result: ${proposal.outcome} · Guide: ${proposal.fix}\nNo chat text or photos. Choose Share or Skip.`,
         ["Share", "Skip"],
         [check ? "verify" : "usb"],
@@ -467,7 +470,7 @@ export function conversation(h, desk) {
         (s.tried.final === "done"
           ? "Glad the original problem is resolved."
           : "Which check still fails: startup or the final test?") +
-          "\nOptional: Share only these fields for review?\n" +
+          "\nOptional: Share only these fields for review.\n" +
           `${proposal.product} · ${proposal.release} · ${proposal.platform}\nIssue: ${proposal.symptom} · Step: ${proposal.step} · Result: ${proposal.outcome} · Guide: ${proposal.fix}\nNo chat text or photos. Choose Share or Skip.`,
         ["Share", "Skip"],
         ["projects"],

@@ -77,7 +77,9 @@ export function editionGuide(q, state) {
   };
   const setup = ed || c.where ? `${isOld ? 'Founder Preview' : ed || 'MI Linux'}${c.where ? ' on a '+c.where : ''}: ` : '';
   const pending = c.intent;
-  const more = active && has(/^(?:(?:please |can you |could you )*(?:give me |show me |tell me )?(?:more(?: info(?:rmation)?| details)?|simpler|explain (?:that|it)|walk me through it|show technical details)(?: please)?)$/);
+  const more = active && has(/^(?:(?:please |can you |could you )*(?:give me |show me |tell me )?(?:more(?: info(?:rmation)?| details)?|simpler|plain english|explain (?:that|it)|walk me through it|(?:show )?technical details|advanced(?: mode)?)(?: please)?)$/);
+  const technical = state.style === 'technical';
+  const styleButton = technical ? 'Walk me through it' : 'Show technical details';
   const clarify = selected || alpha || physical || vm || more || has(/^(yes|no|resume)$/);
   if (has(/no serial|without (?:a )?serial|(?:dont have|do not have|lack).*serial/) || pending === 'console' && q === 'no') c.console = 'no';
   else if (has(/(?:have|access to|using) (?:a )?serial/) || pending === 'console' && q === 'yes') c.console = 'yes';
@@ -98,11 +100,13 @@ export function editionGuide(q, state) {
   if (old && alpha && verify) return reply('No. Do not use Founder checksums for Alpha. '+check, ['alphaVerify',download]);
   const nextTask = has(/install|require|secure boot|compatib|issue|update|download|production|which one/);
   if (verify || !usb && !nextTask && pending === 'verify' && (clarify || has(/windows|mac|linux|powershell|file|match/))) {
-    const ask = !c.file && !c.os ? 'Tell me the ISO filename and whether you’re using Windows, macOS or Linux. I’ll point you to the verification steps for that download.' : !c.file ? 'What’s the ISO filename? Leave out the folder.' : !c.os ? 'Are you using Windows, macOS or Linux?' : '';
-    if (!ed) return reply(ask || 'Which edition did you download?', ['download'], c.os ? [] : systems, 'verify');
+    const sources = ed ? [validation,download] : ['download'];
+    const intro = isOld ? 'Founder uses its own SHA256 and file size. ' : '';
+    if (!c.os) return reply(setup+intro+(!c.file ? 'Keep the ISO filename handy. ' : '')+'Are you checking the download on Windows, macOS or Linux?', sources, systems, 'verify');
+    if (!c.file || !ed) return reply(setup+intro+'What’s the ISO filename? Share just the name ending in .iso, not the folder.', sources, [], 'verify');
     const gap = !isOld && c.os && c.os !== 'Linux';
-    const info = isOld ? 'Compare the full SHA256 and exact byte count with Founder Preview only. Stop if either differs.' : gap ? `On ${c.os}, use ${c.os === "Windows" ? "Get-FileHash in PowerShell" : "shasum -a 256 in Terminal"} and compare the full SHA256 with the signed list for your edition. Commands were checked on Linux, not natively on ${c.os}. Stop and get help if any check fails.` : check;
-    return reply(setup+info+' '+ask, [validation,download,...(gap ? ['help'] : [])], c.os ? [] : systems, 'verify');
+    const info = isOld ? 'Compare the full SHA256 and exact byte count with Founder Preview only. Stop if either differs.' : gap ? `Confirm the key fingerprint independently and verify the signed list first. On ${c.os}, use ${c.os === "Windows" ? "Get-FileHash in PowerShell" : "shasum -a 256 in Terminal"} to compare the full SHA256 with your edition’s list. Commands were checked on Linux, not natively on ${c.os}. Stop and get help if any check fails.` : check;
+    return reply(setup+info, gap ? [...sources,'help'] : sources, [], 'verify');
   }
   if (usb || pending === 'usb' && clarify && !nextTask) {
     if (!ed) return reply('Which download do you have — Desktop 2027.1, Server 2027.1 or Founder Preview? The steps depend on the image. Writing a USB erases the selected drive.', ['download'], [...choices,'Founder Preview'], 'usb');
@@ -110,17 +114,37 @@ export function editionGuide(q, state) {
   }
   if (isOld) return reply(founder+' Use its own verification files and USB guide. A direct upgrade to 2027.1 hasn’t been verified.', has(/issues|notes|retest/) ? ['founderIssues','founderRelease'] : links, ['How do I verify this ISO?', 'Founder USB', 'Founder checklist']);
   if (has(/secure boot/) || more && pending === 'boot') return reply(setup+'Our VM tests used Secure Boot turned off inside the virtual machine. Leave your computer’s firmware settings unchanged.', [install,'alphaIssues'], [], 'boot');
-  if (has(/security|updates?|upgrad|channel|\bapt\b/) || more && pending === 'updates') return reply(setup+'Alpha 1 updates are manual. Use an isolated network for outbound updates. Run sudo apt update. Stop on errors, including signature warnings. Otherwise run sudo apt upgrade, review changes before confirming and restart before accepting incoming connections. '+(isServer ? server : 'Public enrollment in the signed update channel hasn’t opened.'), ['updates','security',install], [], 'updates');
+  if (has(/security|updates?|upgrad|channel|\bapt\b/) || more && pending === 'updates') {
+    const commands = technical || has(/\bapt\b|commands?|^more/);
+    const steps = commands ? 'Run sudo apt update. Stop on errors, including signature warnings. Otherwise run sudo apt upgrade, review changes before confirming and restart before accepting incoming connections.'
+      : 'Follow the update guide. Stop on errors or signature warnings. Review changes before confirming and restart before allowing incoming connections.';
+    const note = isServer ? ' Include security fixes for the kernel and sudo.' : ' Public enrollment in the signed update channel hasn’t opened.';
+    return reply(setup+'Alpha 1 updates are manual. Use an isolated network for outbound updates. '+steps+note, ['updates','security',install], [commands ? 'Walk me through it' : 'Show technical details'], 'updates');
+  }
   if (has(/issues|compatib|hardware test|tested|firmware|encrypt|wont boot|problems|minimum|\bram\b/) || more && pending === 'issues') return reply(setup+support+' Published installation tests cover VMs. Neither image includes non-free firmware. Check your devices first. Hardware, encryption and minimum memory and storage requirements are still being tested. '+(isServer ? server : needs), ['alphaIssues',install], [], 'issues');
   if (has(/roadmap|next release|release date/)) return reply('Alpha 1 is available now. Desktop and Server advance separately based on testing. Quarterly reviews don’t guarantee new releases.', ['roadmap',download]);
-  if (has(/which (one|version|edition)|compare|difference/) || headless && graphical) return reply('Choose Desktop if you want a graphical workspace. Choose Server if you plan to manage the system from the command line. Would you like help checking your setup?', ['DesktopISO','ServerISO'], choices, 'compare');
+  if (has(/which (one|version|edition)|compare|difference/) || headless && graphical || more && pending === 'compare') return reply('Desktop gives you a graphical workspace with windows and menus. Server uses the command line. Which sounds right for you?', ['DesktopISO','ServerISO'], choices, 'compare');
+  const trial = has(/try (?:it|this|mi linux|desktop)|live trial|live session|without installing/) || pending === 'trial' && clarify && !nextTask;
+  if (trial && !isServer) {
+    c.edition = 'Desktop';
+    const where = c.where ? ` on a ${c.where}` : '';
+    const first = c.where === 'VM' ? 'Use a new 64-bit UEFI VM with a blank virtual disk. Attach the verified ISO and choose the live session, not Install. Leave your computer’s firmware settings unchanged.'
+      : c.where ? 'Verify the ISO first. Use a spare USB and choose the live session, not Install. '+safety
+      : 'A virtual machine runs inside your current system. Which would you like to use: a physical computer or a virtual machine?';
+    const buttons = c.where ? ['How do I verify this ISO?',styleButton] : ['Physical computer','Virtual machine'];
+    return reply(`Try Desktop${where} without installing it. `+(technical ? 'The live session runs GNOME. Leave the Calamares installer closed. ' : '')+first, ['DesktopInstall','DesktopISO'], buttons, 'trial');
+  }
   if (!ed) {
     const pc = physical || vm || has(/install|put it on/);
     return reply((pc ? 'Yes. ' : '')+support+' '+(pc ? '' : 'Both editions are available now on Debian 13 Stable. Desktop has a live GNOME workspace. Server uses the command line. ')+(has(/try|live session/) ? 'You can try Desktop before installing. ' : '')+'Are you setting up Desktop or Server?', pc ? [install,'alpha','alphaVerify'] : ['alpha',install,'alphaVerify'], choices, 'choose');
   }
   const consoleCheck = isServer && !c.console;
-  const details = isServer ? server+(c.console === 'no' ? ' Without console access, ask for help before starting. Other setups are still being tested.' : '') : 'Try the live GNOME session and check your display, Wi-Fi and sound before opening the graphical Calamares installer.';
-  const environment = c.where === 'VM' ? ' Create a new 64-bit UEFI VM with a blank virtual disk. Attach the verified ISO, install offline, disconnect the ISO and restart. Leave your computer’s firmware settings unchanged. Keep incoming connections blocked until updated.' : c.where ? ' Verify the ISO and back up first. Check storage and network detection. Identify the drive by model and capacity. Stop if unsure.' : '';
+  const serverDetails = technical ? server : 'Setup uses a serial console (a text connection) at 115200 baud. Install security updates manually and restart before allowing incoming connections.';
+  const details = isServer ? serverDetails : 'Try the live GNOME desktop without installing. Check your display, Wi-Fi and sound.'+(technical ? ' Calamares is the graphical installer. Leave it closed during the trial.' : '');
+  if (isServer && c.console === 'no') return reply(setup+'The documented setup uses a serial console at 115200 baud. Without console access, stop and ask for help before starting.', [install,download], ['I have a serial console'], 'console');
+  const environment = c.where === 'VM' ? ' Use a blank virtual disk. Attach the verified ISO, install offline, disconnect the ISO and restart. Leave your computer’s firmware settings unchanged.'+(isServer ? '' : ' Block incoming connections until updated.') : c.where ? ' Verify the ISO and back up first. Check storage and network detection. Identify the drive by model and capacity. Stop if unsure.' : '';
   const statement = has(/support|can i|can it/) ? support+' ' : '';
-  return reply(statement+setup+needs+' '+details+environment+(consoleCheck ? ' Do you have access to a serial console?' : ''), c.console === 'no' && isServer ? [install,'help',download] : links, consoleCheck ? ['Yes','No'] : c.where ? ['How do I verify this ISO?'] : ['Physical computer','Virtual machine'], consoleCheck ? 'console' : 'setup');
+  const question = consoleCheck ? ' Do you have access to a serial console?' : !c.where ? ' Are you using a physical computer or a virtual machine?' : '';
+  const buttons = consoleCheck ? ['Yes','No'] : c.where ? ['How do I verify this ISO?'] : ['Physical computer','Virtual machine'];
+  return reply(statement+setup+needs+' '+details+environment+question, links, [...buttons,styleButton], consoleCheck ? 'console' : 'setup');
 }

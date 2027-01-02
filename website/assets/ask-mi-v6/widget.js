@@ -1,5 +1,5 @@
-import { conversation } from "./task.js?quality270102";
-import { diskRisk } from "./policy.js?quality270102";
+import { conversation } from "./task.js?welcome270102";
+import { diskRisk } from "./policy.js?welcome270102";
 import { makeDesk } from "./desk.js?support270102";
 import { support } from "./install.js?support270102";
 import { brand as b } from "../ask-mi-v3/brand.js?support270102";
@@ -48,7 +48,7 @@ function mount() {
   $("#title").textContent = $("span").textContent = b.name;
   $("small").textContent = b.byline;
   $("p").textContent =
-    "Hi, I\u2019m Ask MI. What are you trying to do, and where are you getting stuck? I can walk you through it or give you the technical details.";
+    "Hi, I’m Ask MI. What would you like to do? Pick a question or ask in your own words. I’ll take it one step at a time.";
   $("img").src = b.logo;
   function add(parent, tag, text) {
     const e = document.createElement(tag);
@@ -62,11 +62,12 @@ function mount() {
       : /install.html$/.test(location.pathname)
         ? ["My USB won’t start"]
         : []),
+    "I’m new. Where do I start?",
     "Which one should I download?",
     "Can I install on my PC?",
+    ...b.questions,
     "Walk me through it",
     "Show technical details",
-    ...b.questions,
     "Build a PC",
     "All GitHub projects",
   ].forEach((q) => (add($("nav"), "button", q).onclick = () => ask(q)));
@@ -103,7 +104,15 @@ function mount() {
   visualViewport?.addEventListener("resize", fit);
   visualViewport?.addEventListener("scroll", fit);
   document.addEventListener("visibilitychange", expire);
-  launch.onclick = () => {
+  let opener = launch;
+  const guide = document.querySelector('[data-open-guide]');
+  if (guide) {
+    guide.hidden = false;
+    guide.setAttribute('aria-haspopup', 'dialog');
+    guide.onclick = () => launch.onclick({ currentTarget: guide });
+  }
+  launch.onclick = (event) => {
+    opener = event?.currentTarget || launch;
     expire();
     fit();
     box.showModal();
@@ -116,7 +125,7 @@ function mount() {
     launch.hidden = false;
     launch.setAttribute("aria-expanded", "false");
     position();
-    launch.focus({ preventScroll: true });
+    opener.focus({ preventScroll: true });
   };
   $("form").onsubmit = (e) => {
     e.preventDefault();

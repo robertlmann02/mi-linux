@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { conversation } from './task.js';
 
 function chat() {
-  const task = conversation({}, {restore() {}, snapshot() {}});
+  const task = conversation({names: []}, {restore() {}, snapshot() {}});
   return async question => {
     const reply = await task.route(question);
     assert.ok(reply, question);
@@ -12,6 +12,22 @@ function chat() {
     return reply;
   };
 }
+
+test('first visit leads to a safe trial and optional details without losing the setup', async () => {
+  const ask = chat();
+  const start = await ask('I’m new. Where do I start?');
+  assert.ok(start.buttons.includes('Can I try it first?'));
+  const trial = await ask('Can I try it first?');
+  assert.match(trial.answer, /Desktop.*without installing/);
+  assert.ok(trial.buttons.includes('Virtual machine'));
+  const vm = await ask('Virtual machine');
+  assert.match(vm.answer, /Desktop on a VM.*blank virtual disk/);
+  assert.ok(vm.buttons.includes('Show technical details'));
+  const details = await ask('Show technical details');
+  assert.match(details.answer, /Desktop on a VM.*Calamares/);
+  assert.doesNotMatch(vm.answer, /Calamares/);
+  assert.match((await ask('Walk me through it')).answer, /Desktop on a VM/);
+});
 
 test('information and file format are not disk operations', async () => {
   const ask = chat();
@@ -22,6 +38,44 @@ test('information and file format are not disk operations', async () => {
   }
   for (const q of ['Should I format my disk?', 'Formatting the drive', 'Can I wipe it?', 'Which disk?', '/dev/sda'])
     assert.match((await ask(q)).answer, /erases/);
+});
+
+test('verification asks for one missing detail at a time, in either order', async () => {
+  const ask = chat();
+  await ask('Desktop on my PC');
+  const first = await ask('How do I verify it?');
+  assert.equal(first.answer.split('?').length, 2);
+  assert.match(first.answer, /ISO filename/);
+  assert.deepEqual(first.buttons, ['Windows', 'macOS', 'Linux']);
+  const second = await ask('Windows');
+  assert.match(second.answer, /ISO filename\?/);
+  assert.doesNotMatch(second.answer, /PowerShell/);
+  const file = 'mi-linux-desktop-2027.1-alpha1-amd64.iso';
+  assert.match((await ask(file)).answer, /PowerShell/);
+  const other = chat();
+  assert.match((await other(file)).answer, /Windows, macOS or Linux\?/);
+  assert.match((await other('Linux')).answer, /fingerprint/);
+});
+
+test('technical Server guidance stays on topic and switches back', async () => {
+  const ask = chat();
+  await ask('Server in a VM');
+  const plain = await ask('Yes');
+  const advanced = await ask('Show technical details');
+  assert.notEqual(advanced.answer, plain.answer);
+  assert.match(advanced.answer, /Server on a VM.*115200/);
+  assert.equal((await ask('Walk me through it')).answer, plain.answer);
+});
+
+test('manual updates offer commands on request and retain the safety checks', async () => {
+  const ask = chat();
+  const r = await ask('Desktop security updates');
+  assert.match(r.answer, /manual/);
+  assert.doesNotMatch(r.answer, /sudo apt/);
+  assert.ok(r.buttons.includes('Show technical details'));
+  const detail = await ask('Show technical details');
+  assert.match(detail.answer, /Desktop.*sudo apt update.*Stop.*signature.*sudo apt upgrade.*restart/);
+  assert.equal((await ask('Walk me through it')).answer, r.answer);
 });
 
 test('fresh disk questions still get a safety warning', async () => {
