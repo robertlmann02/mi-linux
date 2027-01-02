@@ -172,18 +172,37 @@ Desktop and Server are at **Alpha 1**. Each edition must pass its own [release c
 
 ## 8. Downloads and Verification
 
-**2027.1 Public Alpha:** [Signed checksums, sources, software inventories and verification steps](https://mi-linux.mannindustries.org/download.html#alpha-verify). Development fingerprint: `529F B742 F3CA 7174 D028 D8F9 7E39 7368 006F 928A`. Confirm it independently with Mann Industries. Verify the signature on your edition’s checksum list, then check the exact ISO filename and hash. Stop if either check fails. Use the edition-specific SOURCES.tar in addition to this repository.
+Choose a **2027.1 Alpha 1** edition for a 64-bit Intel or AMD computer or virtual machine with UEFI boot. Both editions use Debian 13 Stable (Trixie). Hardware compatibility, performance and reliability testing continues. [Tour both editions](https://mi-linux.mannindustries.org/tour-2027.html).
+
+### 8.1 MI Linux Desktop 2027.1
+
+[Download Desktop Alpha 1 ISO](https://mi-linux.mannindustries.org/downloads/2027.1-alpha1/desktop/mi-linux-desktop-2027.1-alpha1-amd64.iso) · 2,439,137,280 bytes
+
+Try GNOME in a live session before using the graphical installer. The live account has administrator privileges.
+
+### 8.2 MI Linux Server 2027.1
+
+[Download Server Alpha 1 ISO](https://mi-linux.mannindustries.org/downloads/2027.1-alpha1/server/mi-linux-server-2027.1-alpha1-amd64.iso) · 621,084,672 bytes
+
+Choose Server for a minimal command-line installation without a desktop. The documented setup uses a 115200-baud serial console. **Keep services isolated until you install security updates, including the kernel and sudo, and restart the server.**
+
+### 8.3 Download Verification
+
+[Linux, macOS and Windows verification](docs/VERIFY-DOWNLOAD.md) · [Physical installation guides](docs/INSTALL.md)
+
+1. Get the [development key, checksum list and matching signature](https://mi-linux.mannindustries.org/download.html#alpha-verify) for your edition. Keep Desktop and Server files in separate folders.
+2. Compare the key fingerprint with the [2027.1 Alpha 1 GitHub release](https://github.com/robertlmann02/mi-linux/releases/tag/v2027.1-alpha1) and confirm it independently with Mann Industries: `529F B742 F3CA 7174 D028 D8F9 7E39 7368 006F 928A`.
+3. Verify the signature on `SHA256SUMS` or `SHA512SUMS` with the confirmed key. Then check the exact ISO filename and hash against that list. **If any check fails, do not write or boot the image.**
+
+The [download page](https://mi-linux.mannindustries.org/download.html) also provides software inventories and the edition-specific `SOURCES.tar` to use alongside this repository.
+
+### 8.4 Previous Releases
 
 **Founder Preview 2026-12-12 only.** This is an offline refresh, not a fresh security rebuild. Read the [Founder warnings](#11-founder-preview) before downloading. If the size or checksum differs, stop and do not boot or write the image.
 
-### Official Download Locations
-
-- [MI Linux Download Page](https://mi-linux.mannindustries.org/download.html)
 - [Download Founder Preview ISO](https://mi-linux.mannindustries.org/downloads/founder-preview/mi-linux-forky-founder-amd64.iso)
 - [GitHub Founder Preview Release](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261212)
-- [Mann Industries Website](https://mannindustries.org/mi-linux/)
-
-### Image Information
+- [Founder installation](docs/INSTALL.md#founder) · [Founder verification](docs/VERIFY-DOWNLOAD.md#founder)
 
 | Property | Value |
 | --- | --- |
@@ -193,153 +212,35 @@ Desktop and Server are at **Alpha 1**. Each edition must pass its own [release c
 | Approximate Download Size | 3.06 GB |
 | Image Format | ISO |
 
-### SHA-256 Checksum
+**Founder Preview SHA-256 checksum**
 
 ```text
 be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09
 ```
 
-Verifying the checksum helps confirm that the downloaded file matches the published image and has not been corrupted during transfer.
-
-Use the [Download Verification Guide](docs/VERIFY-DOWNLOAD.md) for instructions on Windows, macOS, and Linux, including signature verification where available.
-
 Checksum verification establishes file integrity; it does not independently establish system security or hardware compatibility.
 
 ## 9. Installation and System Requirements
 
-For Alpha 1, follow the [installation guide](https://mi-linux.mannindustries.org/install.html). Verify your backup and identify the target disk by model and capacity. Stop if you’re unsure which disk will be erased. We’re still measuring minimum memory and storage requirements.
+Both Alpha 1 editions require 64-bit Intel or AMD hardware and UEFI boot. Minimum memory and storage requirements are still being measured. See the [Desktop requirements](https://mi-linux.mannindustries.org/desktop.html#requirements) or [Server requirements](https://mi-linux.mannindustries.org/server.html#requirements).
 
-### Founder Preview requirements and USB instructions
-
-The following recommendations provide a practical starting point for evaluating the Founder Preview. They do not define 2027.1 Desktop or Server requirements.
-
-| Component | Suggested Configuration | Preferred Configuration |
-| --- | --- | --- |
-| Processor | 64-bit Intel or AMD | Modern multi-core processor |
-| Memory | 8 GB RAM | 16 GB RAM or more |
-| Internal Storage | 128 GB | 500 GB or more |
-| Installation Media | 16 GB USB drive | 32 GB USB drive or larger |
-| Graphics | Compatible Intel, AMD, or NVIDIA hardware | Modern supported graphics hardware |
-| Network | Internet access recommended | Broadband connection |
-
-These specifications are project recommendations rather than certified minimum requirements.
-
-The Founder image targets x86-64 systems and does not support ARM or Apple Silicon as a native installation image.
-
-Hardware compatibility varies depending on the computer, firmware, graphics hardware, and connected devices.
-
-See [System Requirements](docs/REQUIREMENTS.md) and [Hardware Compatibility](docs/HARDWARE.md) for additional guidance.
-
-You can explore MI Linux using a bootable USB drive before deciding whether to install it.
-
-### Try MI Linux
-
-1. Download the Founder Preview ISO.
-2. Verify the downloaded image.
-3. Create a bootable USB drive using the recommended instructions.
-4. Restart your computer and select the USB drive from its boot menu.
-5. Explore the live desktop environment.
-6. Check that your display, keyboard, network, audio, and other important devices function correctly.
-
-Creating bootable installation media erases the selected USB drive. Confirm the correct device before proceeding.
-
-### Installing MI Linux
-
-If you decide to install the Founder Preview, back up your important files and carefully review the installation instructions before making changes to your computer.
-
-Always confirm the destination drive before starting an installation.
-
-Helpful resources:
-
-- [Beginner's Getting Started Guide](docs/GETTING-STARTED.md)
-- [Create a Bootable USB Drive](docs/CREATE-BOOTABLE-USB.md)
-- [Installation Guide](docs/INSTALL.md)
-
-### Hardware Compatibility
-
-Development and testing focus on modern Intel, AMD, and NVIDIA hardware, along with commonly used peripherals and desktop computing devices.
-
-Graphics drivers, proprietary components, and individual game compatibility depend on the hardware and software configuration.
+1. [Verify the ISO](#83-download-verification) and check that you can restore your backup. Creating installation media erases the selected USB drive. For a virtual machine, attach the ISO as virtual installation media.
+2. Follow the [Desktop installation guide](https://mi-linux.mannindustries.org/install.html#desktop) to test your display, network and audio in the live session, or the [Server installation guide](https://mi-linux.mannindustries.org/install.html#server) to set up console access and networking.
+3. Identify the installation target by model and capacity. Stop if you’re unsure which disk will be erased.
 
 ## 10. Updates and Release Channels
 
-Alpha 1 [updates are manual](https://mi-linux.mannindustries.org/updates.html). Check after installation and regularly afterward. We’re testing an optional signed APT channel. Only the channel package itself has been upgraded in isolated tests. Enrollment is closed. A later release may require a fresh installation.
+Alpha 1 [updates are manual](https://mi-linux.mannindustries.org/updates.html). Check after installation and regularly afterward. The optional signed APT channel is under continued development and validation. Only the channel package itself has been upgraded in isolated tests. Enrollment is closed. A later release may require a fresh installation.
 
 See the [maintenance schedule](https://mi-linux.mannindustries.org/roadmap.html) for quarterly reviews. Urgent security issues are reviewed as they arise.
 
-The Founder and Tester channels below describe the Forky update design, not the Trixie preview. Do not mix their repositories. A direct upgrade from Founder Preview to 2027.1 hasn’t been verified.
+### Historical update policy
 
-MI Linux is designed around a curated update strategy that balances modern software, system reliability, security, and user choice.
-
-Rather than immediately adopting every new package introduced through Debian Testing, MI Linux aims to provide a more considered update experience through structured testing, compatibility evaluation, and controlled release management.
-
-### Founder Channel
-
-The Founder Channel is designed to be the default update channel for MI Linux users who prefer a more consistent and predictable desktop experience.
-
-Its intended benefits include:
-
-- Curated and evaluated software updates.
-- Greater emphasis on system compatibility and reliability.
-- A curated feature baseline roughly six months behind routine Debian Testing changes.
-- Reduced exposure to disruptive upstream changes.
-- A consistent desktop and application experience.
-
-The Founder Channel is intended for everyday computing, productivity, entertainment, and gaming. Candidate planning follows the [quarterly update policy](docs/QUARTERLY-ROLLING-RELEASE.md), with publication determined by testing and release readiness.
-
-### Tester Channel
-
-The Tester Channel is an optional development channel intended for enthusiasts, developers, and users who enjoy exploring newer technologies.
-
-Its intended benefits include:
-
-- Earlier access to emerging features.
-- Newer software and system components.
-- Opportunities to evaluate upcoming desktop improvements.
-- Participation in testing and shaping future releases.
-
-Users choosing the Tester Channel should be comfortable with the possibility of unexpected software behavior as development progresses.
-
-### Security Updates
-
-Security is an important part of the MI Linux update philosophy.
-
-Security fixes and critical vulnerability remediation are intended to receive expedited evaluation independently of the regular feature update cycle.
-
-The goal is to balance system protection with compatibility and reliability without unnecessarily delaying important security fixes.
-
-### MI Update Manager
-
-MI Update Manager is being developed to provide an approachable interface for managing system and application updates.
-
-Development priorities include:
-
-- Clear and informative update notifications.
-- Straightforward software maintenance.
-- Visibility into available updates.
-- Meaningful update descriptions.
-- Greater control over the update experience.
-- Integration with MI Linux release channels.
-
-### Our Update Philosophy
-
-MI Linux believes that users should have meaningful control over when and how their computers evolve.
-
-Our approach prioritizes transparency, informed choices, compatibility, and responsible software maintenance while continuing to benefit from the innovation of the Debian ecosystem.
-
-The curated update infrastructure and release-channel delivery are undergoing continued development and validation. Consult the current update guidance before changing repositories or performing major system upgrades.
-
-For additional information, see:
-
-- [System Update Policy](docs/UPDATES.md)
-- [Security Policy](SECURITY.md)
-- [Development Roadmap](ROADMAP.md)
-
-Modern software. Thoughtful updates. Greater user control.
+The Founder channel proposal targeted a feature baseline roughly six months behind routine Debian Testing changes. That delay does not apply to 2027.1 Desktop or Server. Do not mix Trixie and Forky repositories. A direct upgrade from Founder Preview to 2027.1 hasn’t been verified.
 
 ## 11. Founder Preview
 
-The Founder Preview introduces the MI Linux desktop experience and provides an opportunity for early adopters to explore the operating system and participate in its development.
+This historical record applies only to the [December 2026 image](#84-previous-releases). Its proposed [Founder and Tester channels](docs/QUARTERLY-ROLLING-RELEASE.md) were designed for Forky, not 2027.1.
 
 | Release Information | Details |
 | --- | --- |
@@ -360,9 +261,7 @@ The original installation media and installer path used for the reference system
 
 ### Preview Considerations
 
-The current release remains intended for evaluation and early adoption.
-
-**Current release notice — December 13, 2026:** the maintainer reports the earlier system and desktop issues resolved. Revalidation of the historical November-image VM desktop transition against the December 12 image remains pending, not a confirmed current failure or verified resolution. See the [release status and evidence limits](docs/KNOWN-ISSUES.md).
+**Founder Preview notice — December 13, 2026:** the maintainer reports the earlier system and desktop issues resolved. Revalidation of the historical November-image VM desktop transition against the December 12 image remains pending, not a confirmed current failure or verified resolution. See the [release status and evidence limits](docs/KNOWN-ISSUES.md).
 
 **Status: Resolved** — [wallpaper synchronization retirement (#1)](https://github.com/robertlmann02/mi-linux/issues/1) and [approved boot/shutdown artwork (#2)](https://github.com/robertlmann02/mi-linux/issues/2) are addressed in Founder Preview **2026-12-12**. Read the [technical resolution record](docs/RESOLVED-ISSUES.md) for causes, corrections, component versions and validation results. These are completed corrections, not current limitations; the separate historical VM desktop transition remains pending validation.
 

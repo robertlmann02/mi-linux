@@ -1,8 +1,8 @@
-# Waydroid: optional integration scope
+# Founder Preview — Waydroid optional integration scope
 
 Waydroid runs an Android environment on a compatible Linux system. It is an
-optional project direction, **not a validated capability of the current
-experimental MI Linux image**. Do not install the preview on a working computer
+optional project direction, **not a validated capability of the historical
+Founder Preview image**. Do not install the preview on a working computer
 to evaluate it.
 
 ## What current source implements

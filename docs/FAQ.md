@@ -1,19 +1,24 @@
 # Frequently asked questions
 
-## Is MI Linux ready to replace my current operating system?
-
-Founder Preview can be installed and evaluated with verified backups and careful disk selection. The maintainer reports successful bare-metal installation and daily use, and reports earlier system/desktop issues resolved. A working physical reference desktop was independently observed. This is not a universal compatibility or production-security guarantee. See [current release status](KNOWN-ISSUES.md), [installation guidance](INSTALL.md) and [physical evidence](BARE-METAL-VALIDATION.md).
-
 ## Is this Debian Stable?
 
-No. The project targets Debian Testing/Forky with curated historical inputs.
-Delayed packages are not a security guarantee. See [updates](UPDATES.md).
+**MI Linux 2027.1 Alpha 1 Desktop and Server** use Debian 13 Stable (Trixie). “Stable” describes the Debian base, not the maturity of the MI Linux Alpha. Desktop includes GNOME. Server starts at a text login without a graphical shell or SSH server by default.
+
+The historical **Founder Preview** uses Debian Testing (Forky). Delayed packages are not a security guarantee. A direct upgrade to 2027.1 has not been verified. Keep the [package sources](UPDATES.md) for your edition.
+
+## Can I install Alpha 1 on a physical computer or in a VM?
+
+Yes. Both editions support compatible 64-bit Intel or AMD physical computers and virtual machines with UEFI. Published installation tests cover VMs, not every device. Before replacing an OS, verify your backups and test applications, updates and recovery separately. See [Getting started](GETTING-STARTED.md) and [known issues](KNOWN-ISSUES.md).
+
+## Can I still evaluate Founder Preview?
+
+Founder Preview can be installed and evaluated with verified backups and careful disk selection. The maintainer reports successful bare-metal installation and daily use, and reports earlier system/desktop issues resolved. A working physical reference desktop was independently observed. This is not a universal compatibility or production-security guarantee. See [Founder status](KNOWN-ISSUES.md#founder), [verification](VERIFY-DOWNLOAD.md#founder), [installation guidance](INSTALL.md#founder) and [physical evidence](BARE-METAL-VALIDATION.md).
 
 ## Does the current source match the downloadable image?
 
-Not automatically: source changes do not rewrite an existing ISO. The December 12 download's scoped defaults, branding and MI Settings modules have been inspected; see the [release notes](RELEASE-NOTES-2026-12-12.md). [Current corresponding-source coverage](CORRESPONDING-SOURCE-2026-12-12.md) remains incomplete for the whole image.
+Not automatically: source changes do not rewrite an existing ISO. The December 12 Founder download's scoped defaults, branding and MI Settings modules have been inspected; see the [release notes](RELEASE-NOTES-2026-12-12.md). [Founder corresponding-source coverage](CORRESPONDING-SOURCE-2026-12-12.md) remains incomplete for the whole image.
 
-## Which installer does the preview use?
+## Which installers does Founder Preview include?
 
 Two paths are shipped: the boot-menu Debian-based graphical installer has
 documented MI component modifications; Calamares 3.4.2-1 with settings 14.0.2-1

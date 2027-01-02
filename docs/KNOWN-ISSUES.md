@@ -1,21 +1,35 @@
-# Release status and known issues — Founder Preview 2026-12-12
+# Release status and known issues
 
-**Current status — December 13, 2026:** the maintainer reports the earlier system and desktop issues resolved. Revalidation of the historical VM desktop-transition issue against the December 12 image remains pending. It has not been retested and is neither a confirmed current-image failure nor a verified resolution. No confirmed **Known active issue** in the latest image's system or desktop is established by the reviewed evidence; this is not a claim of defect-free operation.
+## MI Linux 2027.1 Alpha 1
 
-## Exact downloadable build
+Desktop and Server use Debian 13 Stable (Trixie) and support compatible 64-bit Intel or AMD physical computers and VMs with UEFI. Published installation results cover VMs with guest Secure Boot off. They do not certify physical hardware. Do not weaken firmware security settings to reproduce a VM test.
+
+- **Desktop:** the live account has administrator privileges. Avoid sensitive work in that session.
+- **Server:** the documented minimal installation uses a serial console at 115200 baud. There is no SSH server by default. The ISO needs kernel and `sudo` security updates.
+- **Both editions:** verify backups and the target disk, install offline, then restart without the ISO. Apply [manual updates](UPDATES.md) on an isolated network and restart before allowing incoming connections.
+
+See [Alpha 1 known issues](https://mi-linux.mannindustries.org/known-issues.html#alpha) and the [testing guide](testing-program.md). The remaining records concern Founder Preview only.
+
+<a id="founder"></a>
+
+## Historical Founder Preview 2026-12-12 — Debian Testing (Forky)
+
+**Founder status — December 13, 2026:** the maintainer reports the earlier system and desktop issues resolved. Revalidation of the historical VM desktop-transition issue against the December 12 image remains pending. It has not been retested and is neither a confirmed December-image failure nor a verified resolution. No confirmed **Known active issue** in the December image's system or desktop is established by the reviewed evidence; this is not a claim of defect-free operation.
+
+### Exact Founder build
 
 Built and released December 12, 2026. Filename: `mi-linux-forky-founder-amd64.iso`. Exact size: **3,055,550,464 bytes**. SHA256: `be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09`.
 
 The December 13 read-only audit streamed the complete stable public download and independently matched its size and SHA256, then inspected the image payload without booting or installing it. The maintainer tested this exact USB image and approved publication; two complete ISO-length USB read-backs also bind the publication receipts to this hash. These are not new installed-system acceptance tests. This offline refresh retains the historical November 5 base; it is not a fresh Debian/security rebuild.
 
-## Status definitions
+### Founder status definitions
 
 - **Resolved:** a correction is included in the exact build, or a resolution is explicitly attributed to the maintainer. Static implementation evidence does not imply a runtime acceptance pass.
 - **Pending validation:** a historical result or coverage area requires a new, hash-bound test; it is not automatically an active defect.
-- **Known active issue:** a confirmed issue affecting the latest image. None is currently established for system/desktop behavior in the reviewed evidence.
+- **Known active issue:** a confirmed issue affecting the December 12 Founder image. None was established for system/desktop behavior in the reviewed evidence.
 - **Planned improvement:** functionality or infrastructure not yet delivered or fully validated.
 
-## Current status and evidence limits
+### Founder status and evidence limits
 
 The two previously open GitHub action items are **Status: Resolved** in Founder Preview **2026-12-12**: [#1 wallpaper synchronization retirement](https://github.com/robertlmann02/mi-linux/issues/1) and [#2 approved boot/shutdown artwork](https://github.com/robertlmann02/mi-linux/issues/2). Their causes, technical corrections and scoped validation are preserved in the [resolution record](RESOLVED-ISSUES.md). Neither is a current limitation. The separate historical VM desktop transition remains **Pending validation**.
 
@@ -29,21 +43,21 @@ The two previously open GitHub action items are **Status: Resolved** in Founder 
 | Resolved | Other earlier system/desktop issues — maintainer report | The maintainer reports resolution. Independent exact-image runtime acceptance is not available for unenumerated fixes; no unnamed runtime corrections are inferred. |
 | Pending validation | Historical November VM desktop transition | No December 12 retest. Preserve the historical observation below without treating it as a latest-release failure or declaring it fixed. |
 | Pending validation | Installation and hardware coverage | Both installer paths, final cleanup/account boundaries, ACL preservation, Secure Boot and broader device/app/game coverage need their own current-image evidence. Missing coverage is not a confirmed new defect. |
-| Known active issue | Latest-image system/desktop | None confirmed by the reviewed evidence. Reports should include the exact image hash and reproducible steps. |
+| Known active issue | December 12 Founder system/desktop | None confirmed by the reviewed evidence. Reports should include the exact image hash and reproducible steps. |
 | Planned improvement | Expanded MI Settings and recovery | Unimplemented editing, recovery/rollback and policy execution remain outside delivered functionality. |
 | Planned improvement | Security baseline, signed updates and source coverage | A fresh security baseline, end-to-end signed APT delivery and whole-image source closure remain separate workstreams and limitations, not fixed by this refresh. |
 
-## Historical November-image record — not current-release failure labels
+### Historical November-image record for Founder — not December failure labels
 
 The following observations retain their original scope. They are not new tests of the December image and do not override the current status above.
 
-### VM boot, account and desktop transition
+#### VM boot, account and desktop transition
 
 Media-detached VM UEFI boot reached GDM through the installed EFI loader. The separate account audit passed: stock-created UID/GID 1000 account, sudo membership, locked root, no retained live account or enabled GDM autologin.
 
 Desktop acceptance failed in that historical tested VM configuration: GDM handoff visually froze after successful PAM authentication and GNOME Shell startup. This was not a wrong-password diagnosis. The cause was not established; brightness exceptions or Blur timing were not proven causes, and the historical Blur-off diagnostic was not a clean sustained default-desktop pass. The December successor has not been retested for this transition.
 
-### Installer and filesystem observations
+#### Installer and filesystem observations
 
 - Final `apt-get clean` / `apt-cache gencaches` boundaries were not retained; earlier source/account/boot checks do not fill that evidence gap.
 - SquashFS creation warned about unrecognised `system.posix_acl` attributes in TPM state and journal paths. ACL preservation or a permission repair is not established.
@@ -53,11 +67,11 @@ Desktop acceptance failed in that historical tested VM configuration: GDM handof
 
 See the preserved [November image audit](IMAGE-AUDIT-2026-12-11.md) and [historical release notes](RELEASE-NOTES-2026-11-05-v3.md).
 
-## Physical reference and application observations
+### Physical reference and application observations
 
 The maintainer reports successful bare-metal installation and daily use. An independent December 12 observation found an active GNOME Wayland desktop on NVMe/ext4 with a successful Mutter display-state query. Its exact original ISO and installer path are not established. The recording shows MI Settings, Evolution's first-run wizard, Welcome, Files and GNOME Settings; it does not prove complete settings workflows, a configured mail account or GUI acceptance of downloadable MI Settings 0.1.0-2. See [physical evidence](BARE-METAL-VALIDATION.md) and [recording provenance](SCREENSHOTS.md).
 
-## Security, updates and corresponding source limitations
+### Security, updates and corresponding source limitations
 
 Secure Boot and broad firmware/GPU/Wi-Fi/suspend/gaming coverage remain unverified. The retained package cohort is not freshly security-updated, and source publication does not establish signed APT delivery. See [security policy](../SECURITY.md) and [updates](UPDATES.md).
 
@@ -69,4 +83,4 @@ Historical audited recipe and modified-installer exports remain available throug
 
 **Whole-ISO source closure and standalone reproducibility remain incomplete.** Full native/vendor source retrieval, historical assembly inputs and remaining license-scope checks are not claimed complete. See [historical source coverage](CORRESPONDING-SOURCE-2026-11-05-v3.md) and [current source record](CORRESPONDING-SOURCE-2026-12-12.md).
 
-For current use, follow the [release notes](RELEASE-NOTES-2026-12-12.md), [installation guide](INSTALL.md) and [validation roadmap](../ROADMAP.md).
+For Founder Preview, see the [release notes](RELEASE-NOTES-2026-12-12.md), [verification](VERIFY-DOWNLOAD.md#founder), [installation guide](INSTALL.md#founder) and [validation roadmap](../ROADMAP.md).

@@ -1,4 +1,8 @@
-# Screenshots and visual provenance
+# MI Linux screenshots and visual provenance
+
+The [2027.1 Alpha 1 tour](https://mi-linux.mannindustries.org/tour-2027.html) shows the Desktop live session and installer, Server boot menu and a cropped login prompt from an updated Server installation. These are virtual machine captures, not Founder images.
+
+## Founder Preview archive
 
 **December 13, 2026 clarification:** this page retains the physical-reference capture provenance, not exact-download GUI acceptance. The December 12 image includes MI Settings 0.1.0-2's improved summaries/details, while the reference recording shows 0.1.0-1. The historical VM result below is not a current failure label; see [release status](KNOWN-ISSUES.md).
 

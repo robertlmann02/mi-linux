@@ -1,6 +1,6 @@
 # MI Settings: included controls and integration reference
 
-## Current download — December 13, 2026 status
+## Founder Preview — December 13, 2026 status
 
 The December 12 Founder Preview includes **`mi-desktop-settings 0.1.0-2`**, alongside `mi-linux-default-settings 0.1.0-23` and `mi-linux-update-manager 0.1.0-7`. Independent read-only inspection of the exact public download found the app/core modules byte-identical to repository code, including improved summaries, a closed Technical details expander and noneditable raw diagnostics. MI Settings is included, not merely a future source integration.
 

@@ -1,4 +1,4 @@
-# Physical installation and VM test results
+# Founder Preview — physical installation and VM test results
 
 **December 13, 2026 current-status cross-reference:** the observations below are preserved as a dated physical-reference and historical November-VM record. The maintainer now reports earlier system/desktop issues resolved; revalidation of the historical VM desktop transition on the December 12 image is pending, with no retest or proven current failure/resolution. See [current release status](KNOWN-ISSUES.md) and [December release notes](RELEASE-NOTES-2026-12-12.md). Historical wording below is not a latest-image defect label.
 
@@ -65,7 +65,7 @@ which VM device, driver, configuration or other factor caused the failure.
   documentation changes. Its [identity and static audit](IMAGE-AUDIT-2026-12-11.md)
   remain separate from current source and this physical-system observation.
 - Back up important data before installing, verify the download, and check the
-  destination drive carefully. See [installation guidance](INSTALL.md),
+  destination drive carefully. See [Founder installation guidance](INSTALL.md#founder),
   [hardware notes](HARDWARE.md) and [VM-specific known issues](KNOWN-ISSUES.md).
 
 ## Documentation correction

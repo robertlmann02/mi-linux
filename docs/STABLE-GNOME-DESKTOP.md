@@ -1,6 +1,6 @@
-# GNOME desktop policy and validation
+# Founder Preview GNOME desktop policy and validation
 
-The intended MI Linux desktop has a bottom taskbar, application menu, indicators,
+The intended Founder desktop has a bottom taskbar, application menu, indicators,
 selected styling and pinned everyday apps. Packaged defaults and critical locks
 are used to make that layout deliberate. This is a policy design, not proof that
 the historical preview is universally stable. Desktop acceptance failed in the tested VM configuration; a [physical reference installation](BARE-METAL-VALIDATION.md) is independently observed working.

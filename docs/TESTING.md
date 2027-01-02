@@ -1,4 +1,6 @@
-# Testing and what a pass means
+# Founder Preview testing and what a pass means
+
+For 2027.1 Desktop and Server, see the [testing program](testing-program.md) and [developer checks](../next/README.md).
 
 Tests must identify the exact source revision or image SHA256, scope, environment,
 command and result. Use disposable fixtures/VM disks, not another person's desktop.

@@ -1,4 +1,6 @@
-# Curated quarterly update policy
+# Founder Preview curated quarterly update policy
+
+This Forky policy does not apply to 2027.1 Desktop or Server. See [updates](UPDATES.md) for the Trixie editions.
 
 This is the intended cadence and source-tool model, not a report of successful
 scheduled delivery. Accepted releases still require testing and approval.

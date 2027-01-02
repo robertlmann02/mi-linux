@@ -29,7 +29,7 @@ Search [existing issues](https://github.com/robertlmann02/mi-linux/issues) and [
 
 ## Founder Preview · December 12, 2026
 
-This experimental Debian Testing/Forky image is an offline refresh, not a fresh security rebuild. Read the [known issues](KNOWN-ISSUES.md) and [verify the Founder ISO](VERIFY-DOWNLOAD.md). Stop on a mismatch. Start in a disposable VM or on spare hardware with no important data. [Writing a USB](CREATE-BOOTABLE-USB.md) erases it. Check the target and back up first. Use the [Founder installation guide](INSTALL.md) and [validation guidance](TESTING.md) only for that generation.
+This historical Debian Testing/Forky image is an experimental offline refresh, not a fresh security rebuild. Read the [Founder known issues](KNOWN-ISSUES.md#founder) and [verify the Founder ISO](VERIFY-DOWNLOAD.md#founder). Stop on a mismatch. Start in a disposable VM or on spare hardware with no important data. [Writing a USB](CREATE-BOOTABLE-USB.md) erases it. Check the target and back up first. Use the [Founder installation guide](INSTALL.md#founder) and [validation guidance](TESTING.md) only for that generation.
 
 ## Developer checks
 

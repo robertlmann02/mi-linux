@@ -1,4 +1,6 @@
-# MI Linux update-server reference
+# Founder Preview update-server reference
+
+Do not add Founder or Tester sources to 2027.1 Desktop or Server. Follow the [manual update guidance](UPDATES.md) for those editions.
 
 The project repository endpoint is `https://apt.mannindustries.org`.
 A reachable server is not proof of a successful authenticated client update,

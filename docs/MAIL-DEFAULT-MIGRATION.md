@@ -1,4 +1,4 @@
-# Evolution mail default
+# Founder Preview — Evolution mail default
 
 The Evolution-default source change at `mi-linux-default-settings` 0.1.0-18 selected Evolution instead of Geary. Newer 0.1.0-20 retirement packaging accepts either already-installed Evolution or Geary to preserve existing installations; the fresh recipe still selects Evolution. Evolution is a package dependency, the pinned mail launcher is `org.gnome.Evolution.desktop`, and system defaults associate both `mailto:` links and EML (`message/rfc822`) files with Evolution.
 

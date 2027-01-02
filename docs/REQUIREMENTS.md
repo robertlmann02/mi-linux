@@ -1,6 +1,12 @@
 # Requirements and compatibility scope
 
-The public ISO targets **amd64/x86_64 PCs**. It is not an ARM image or an Apple
+## MI Linux 2027.1 Alpha 1
+
+Desktop and Server support compatible physical computers and virtual machines with a 64-bit Intel or AMD processor and UEFI. For the documented minimal Server installation, provide serial console access at 115200 baud. See [Getting started](GETTING-STARTED.md) and [known issues](KNOWN-ISSUES.md). The estimates below are not Alpha 1 minimums.
+
+## Historical Founder Preview
+
+The Founder ISO targets **amd64/x86_64 PCs**. It is not an ARM image or an Apple
 Silicon operating system. A Mac can write a USB for a PC; this does not establish
 Mac hardware support.
 

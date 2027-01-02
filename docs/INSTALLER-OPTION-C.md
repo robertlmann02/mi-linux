@@ -4,7 +4,7 @@
 The [December 11 exact-image audit](IMAGE-AUDIT-2026-12-11.md) confirms a boot-menu
 Debian-based graphical installer with MI-modified components **and** a separate
 Calamares desktop path. The latter remains unverified. A [working physical reference installation](BARE-METAL-VALIDATION.md) is documented separately; its installer path is not established. This proposal does not establish either path's actual acceptance.
-See [current installation guide](INSTALL.md) and [known issues](KNOWN-ISSUES.md).
+See the [Founder installation guide](INSTALL.md#founder) and [Founder known issues](KNOWN-ISSUES.md#founder).
 
 The earlier proposal kept Debian/live-build and polished Calamares rather than
 porting Fedora's Anaconda tooling. Its source changes proposed a 960×680 window,

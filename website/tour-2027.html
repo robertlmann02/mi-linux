@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>MI Linux 2027.1 Alpha 1 tour | Mann Industries</title>
+<meta name="description" content="See the Desktop installer, Welcome window and Server boot menu in screenshots from MI Linux 2027.1 Alpha 1."/>
+<link href="https://mi-linux.mannindustries.org/tour-2027.html" rel="canonical"/>
+<meta content="MI Linux · Mann Industries" property="og:site_name"/>
+<meta content="website" property="og:type"/>
+<meta content="MI Linux 2027.1 Alpha 1 tour" property="og:title"/>
+<meta content="See the Desktop installer, Welcome window and Server boot menu in screenshots from MI Linux 2027.1 Alpha 1." property="og:description"/>
+<meta content="https://mi-linux.mannindustries.org/tour-2027.html" property="og:url"/>
+<meta content="https://mi-linux.mannindustries.org/assets/tour-2027/desktop.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="MI Linux 2027.1 Alpha 1 tour" name="twitter:title"/>
+<meta content="See the Desktop installer, Welcome window and Server boot menu in screenshots from MI Linux 2027.1 Alpha 1." name="twitter:description"/>
+<meta content="https://mi-linux.mannindustries.org/assets/tour-2027/desktop.png" name="twitter:image"/>
+<link href="style.css?support270102" rel="stylesheet"/>
+<link href="assets/mannindustries-logo.png" rel="icon" type="image/png"/>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<a aria-label="MI Linux home" class="brand" href="index.html"><img alt="Mann Industries" height="436" src="assets/mannindustries-logo.png" width="1566"/></a>
+<nav aria-label="Primary navigation"><a class="button primary" href="download.html">Download</a><a href="install.html">Install</a><a href="desktop.html">Desktop</a><a href="server.html">Server</a><a href="roadmap.html">Roadmap</a><a href="projects.html">Projects</a><details><summary>Help</summary><div><a href="known-issues.html">Known issues</a><a href="release-notes.html">Release notes</a><a href="updates.html">Updates</a><a href="security.html">Security</a><a href="https://github.com/robertlmann02/mi-linux/blob/main/docs/testing-program.md">Testing</a><a href="https://github.com/robertlmann02/mi-linux/issues/new/choose">Feedback</a></div></details></nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-intro">
+<p class="eyebrow">2027.1 • Alpha 1</p><h1>MI Linux tour</h1>
+<p class="lede">See how Desktop guides you through installation and where to find the serial console option on Server. We captured these screens in virtual machines. Select an image to see it at full size.</p>
+<div class="hero-actions"><a class="button primary" href="#desktop">Desktop</a><a class="button secondary" href="#server">Server</a></div>
+</section>
+<section class="panel" id="desktop">
+<h2>MI Linux Desktop</h2>
+<div class="tour-grid two">
+<figure class="tour-shot"><a href="assets/tour-2027/installer.png"><img src="assets/tour-2027/installer.png" width="1280" height="800" alt="Desktop installer on the Partitions step with neither Erase disk nor Manual partitioning selected"/></a>
+<figcaption><strong>Choosing a disk.</strong> The installer shows the selected drive at the top. Check the drive and back up your files first. Erase disk deletes everything on that drive.</figcaption></figure>
+<figure class="tour-shot"><a href="assets/tour-2027/desktop.png"><img src="assets/tour-2027/desktop.png" width="1280" height="800" alt="MI Linux Welcome with Quick Actions and Recommended Apps above the taskbar, with an ArcMenu notification at the top"/></a>
+<figcaption><strong>After sign-in.</strong> Open MI Settings or Update Manager from Quick Actions. Clear “Show Welcome at startup” if you’d rather go straight to the desktop next time.</figcaption></figure>
+</div>
+<p><a href="desktop.html">Explore Desktop</a> · <a href="install.html#desktop">Desktop installation guide</a></p>
+</section>
+<section class="panel" id="server">
+<h2>MI Linux Server</h2>
+<div class="pair tour-section">
+<figure class="tour-shot"><a href="assets/tour-2027/server.png"><img src="assets/tour-2027/server.png" width="1280" height="800" alt="MI Linux Server 2027.1 Alpha 1 boot menu with Serial 115200 highlighted as the last entry"/></a>
+<figcaption><strong>Server boot menu.</strong> The highlighted entry starts the installer over a serial console.</figcaption></figure>
+<div><h3>Using a serial console</h3><p>Set your console to 115200 baud. Use the arrow keys to highlight <strong>Serial 115200</strong>, then press Enter. Follow the installation prompts on the serial console.</p>
+<p>Keep the server isolated until you’ve installed security updates and restarted it.</p>
+<p><a href="server.html">Explore Server</a> · <a href="install.html#server">Server installation guide</a> · <a href="updates.html">How to update</a></p></div>
+<figure class="tour-shot"><a href="assets/tour-2027/server-terminal.png" style="display:block;padding:1rem;background:#000"><img src="assets/tour-2027/server-terminal.png" width="448" height="96" style="aspect-ratio:auto;height:auto" loading="lazy" alt="MI Linux Server 2027.1 Alpha 1 showing the login prompt on tty1"/></a><figcaption><strong>Installed Server terminal.</strong> Local console of a 2027.1 Alpha 1 test VM, cropped to the login prompt.</figcaption></figure>
+<div><h3>Signing in locally</h3><p>After installation, Server boots to a text console. The name before <code>login:</code> is the computer’s name. Enter your username, press Enter, then type your password. The password won’t appear as you type.</p></div>
+</div>
+</section>
+</main>
+<footer><p>MI Linux · Mann Industries</p><div class="footer-links"><a href="tour.html">Founder Preview tour</a><a href="release-notes.html">Release notes</a><a href="https://github.com/robertlmann02/mi-linux">Source &amp; documentation</a><a href="https://buymeacoffee.com/robertlmann02">Support development</a><a href="mailto:Robert.Mann@mannindustries.org?subject=MI%20Linux%20Sponsor%20Spot">Sponsorship inquiries</a><a href="mailto:Robert.Mann@mannindustries.org">Email Mann Industries</a><a href="projects.html#pc-builds-hardware" id="custom-builds">Custom PC builds</a></div></footer>
+</body>
+</html>

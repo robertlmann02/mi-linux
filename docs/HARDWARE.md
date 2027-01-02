@@ -1,9 +1,13 @@
 # Hardware reports
 
+MI Linux 2027.1 Alpha 1 Desktop and Server support compatible 64-bit Intel or AMD physical computers and VMs with UEFI. Published installation tests cover VMs. See [requirements](REQUIREMENTS.md) and the [testing guide](testing-program.md).
+
+## Historical Founder Preview evidence
+
 No certified hardware matrix is published. A working [physical reference installation](BARE-METAL-VALIDATION.md) and a reported physical live-USB boot do not establish broad GPU, Wi-Fi, suspend or installation compatibility.
 The target architecture is amd64; Secure Boot is unverified.
 
-## Compatibility evidence matrix
+### Compatibility evidence matrix
 
 This matrix separates historical November-image observations and the later physical-reference observation; neither certifies a hardware family. The maintainer reports earlier system/desktop issues resolved; independent coverage remains scoped below. Missing hardware evidence is not a confirmed current defect. Package selection and source changes are not hardware tests.
 See the [release record](RELEASE-NOTES-2026-12-12.md) for exact image identity.

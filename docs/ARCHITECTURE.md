@@ -1,6 +1,10 @@
 # Architecture and evidence boundaries
 
-MI Linux is a Debian-derived amd64 live-build project with GNOME desktop defaults
+MI Linux 2027.1 Alpha 1 Desktop and Server share a Debian 13 Stable (Trixie) amd64 base. Desktop adds GNOME; Server uses a text login. See the [2027.1 source overview](../next/README.md).
+
+## Historical Founder Preview — Debian Testing (Forky)
+
+Founder Preview is an amd64 live-build project with GNOME desktop defaults
 and separately packaged project applications. This map describes source structure,
 not verified contents of every historical image.
 

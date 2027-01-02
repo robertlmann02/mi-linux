@@ -1,4 +1,6 @@
-# Release checklist
+# Founder Preview release checklist
+
+For 2027.1 Desktop and Server, see the [edition-specific release criteria](../next/RELEASE.md).
 
 Use this checklist for a new candidate; unchecked items are not historical passes.
 No new release is authorized by this page. See [release process](RELEASE-PROCESS.md).

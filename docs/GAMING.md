@@ -1,4 +1,4 @@
-# Gaming: scope and limitations
+# Founder Preview gaming: scope and limitations
 
 Gaming is a project direction, not an accepted capability of the experimental
 image. Source selects Mesa Vulkan components, GameMode, MangoHud and controller

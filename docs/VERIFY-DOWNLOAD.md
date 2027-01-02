@@ -1,78 +1,138 @@
-# How to verify a download
+# Verify an MI Linux download before writing a USB
 
-**Founder Preview supports live evaluation and installation with appropriate backups.** Verify
-before writing a USB. Download only through the
-[project download page](https://mi-linux.mannindustries.org/download.html) or the
-[Founder Preview release](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261212).
+[Desktop](#desktop) · [Server](#server) · [Founder Preview](#founder)
 
-- Expected file: `mi-linux-forky-founder-amd64.iso`
-- Expected bytes: **3,055,550,464**
-- Expected SHA256: `be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09`
+The Alpha byte counts and hashes were checked on Linux using GNU tools, shasum and PowerShell 7. Native Windows and macOS validation is pending. Use the section for your exact release. **Stop before writing or booting if the byte count, checksum or signing key differs, or if signature verification fails.** A hash checks file contents. A signature ties a checksum list to a key. Neither establishes who controls that key without independent confirmation, or whether the image works on your hardware.
 
-## Windows PowerShell
+<a id="desktop"></a>
 
-Open PowerShell in the download folder:
+## Desktop 2027.1 Alpha 1
+
+From [Desktop downloads](https://mi-linux.mannindustries.org/download.html#desktop), save `mi-linux-desktop-2027.1-alpha1-amd64.iso`, `SHA256SUMS`, `SHA256SUMS.asc` and `development.asc` together in a new Desktop download folder. [Authenticate the manifest](#signatures) and compare its Desktop ISO row with the following values and your local result.
+
+- Bytes: `2439137280`
+- SHA256: `b9d2a2db9df0cf51fd99f61fc3fa9e37a8916cab3f4f35293e493620eeeebeb1`
+
+Open a terminal in that folder. Run only the block for your operating system.
+
+**Linux**
+
+```sh
+wc -c < mi-linux-desktop-2027.1-alpha1-amd64.iso
+sha256sum mi-linux-desktop-2027.1-alpha1-amd64.iso
+```
+
+**macOS Terminal**
+
+```sh
+wc -c < mi-linux-desktop-2027.1-alpha1-amd64.iso
+shasum -a 256 mi-linux-desktop-2027.1-alpha1-amd64.iso
+```
+
+**Windows PowerShell**
 
 ```powershell
-Get-FileHash .\mi-linux-forky-founder-amd64.iso -Algorithm SHA256
-(Get-Item .\mi-linux-forky-founder-amd64.iso).Length
+(Get-Item -LiteralPath .\mi-linux-desktop-2027.1-alpha1-amd64.iso).Length
+(Get-FileHash -LiteralPath .\mi-linux-desktop-2027.1-alpha1-amd64.iso -Algorithm SHA256).Hash
 ```
 
-Compare the hash (case does not matter) and byte count above.
+Once the exact size, all hash digits and the signature check agree, [prepare the Desktop USB](CREATE-BOOTABLE-USB.md#desktop).
 
-## macOS Terminal
+<a id="server"></a>
+
+## Server 2027.1 Alpha 1
+
+Use [Server downloads](https://mi-linux.mannindustries.org/download.html#server). Put `mi-linux-server-2027.1-alpha1-amd64.iso` and the Server copies of `SHA256SUMS`, `SHA256SUMS.asc` and `development.asc` in their own folder. The manifest filenames are identical across editions but the contents differ. [Verify the Server signature](#signatures) before trusting the ISO row.
+
+- Bytes: `621084672`
+- SHA256: `a39ce47c5e8d0fe865327fcd97297a902daef309f4567d7f453503e6a4543d73`
+
+From the Server folder, check the downloaded bytes and digest on the machine preparing the USB:
+
+**Linux**
 
 ```sh
-shasum -a 256 mi-linux-forky-founder-amd64.iso
+wc -c < mi-linux-server-2027.1-alpha1-amd64.iso
+sha256sum mi-linux-server-2027.1-alpha1-amd64.iso
+```
+
+**macOS Terminal**
+
+```sh
+wc -c < mi-linux-server-2027.1-alpha1-amd64.iso
+shasum -a 256 mi-linux-server-2027.1-alpha1-amd64.iso
+```
+
+**Windows PowerShell**
+
+```powershell
+(Get-Item -LiteralPath .\mi-linux-server-2027.1-alpha1-amd64.iso).Length
+(Get-FileHash -LiteralPath .\mi-linux-server-2027.1-alpha1-amd64.iso -Algorithm SHA256).Hash
+```
+
+Check the full result against both the signed Server entry and the values above before [creating Server media](CREATE-BOOTABLE-USB.md#server).
+
+<a id="signatures"></a>
+
+## Authenticate the Alpha 1 manifests
+
+These commands use GnuPG (`gpg`) in a Linux or macOS terminal or Windows PowerShell. If it is unavailable, use a trusted GnuPG installation before continuing. In the selected edition’s folder, inspect the key **before importing it**:
+
+```sh
+gpg --show-keys --fingerprint development.asc
+```
+
+The Alpha 1 development key fingerprint is `529FB742F3CA7174D028D8F97E397368006F928A`. Confirm the full fingerprint through a separately trusted channel, such as a previously authenticated communication with the maintainer. This page and a key downloaded alongside the ISO are not independent proof. Stop if you cannot authenticate it or if unexpected keys appear.
+
+```sh
+gpg --import development.asc
+gpg --verify SHA256SUMS.asc SHA256SUMS
+```
+
+Require a successful verification and a good signature from the expected key. A trust warning is not proof of ownership. Open `SHA256SUMS` as text and locate the exact ISO filename, not a source archive, key or notes entry. Compare all 64 hexadecimal digits, ignoring letter case only. The signature covers the list, not the ISO directly. You need not download the other listed assets to compare the ISO manually.
+
+For an additional SHA512 check, download that edition’s `SHA512SUMS` and `SHA512SUMS.asc`. Run `gpg --verify SHA512SUMS.asc SHA512SUMS`. Use the same filename as above with `sha512sum` on Linux, `shasum -a 512` on macOS or `Get-FileHash -Algorithm SHA512` in PowerShell. Compare the entire digest with the authenticated SHA512 row.
+
+<a id="founder"></a>
+
+## Founder Preview — December 12, 2026
+
+Download the [Founder prerelease](https://github.com/robertlmann02/mi-linux/releases/tag/v0.1.0-founder-preview-20261212) into a separate directory. Founder uses different filenames and signing material from Alpha 1.
+
+- File: `mi-linux-forky-founder-amd64.iso`
+- Bytes: `3055550464` (3,055,550,464)
+- SHA256: `be646dcaa2c2e3146ef9f1ed4a4af84eeceb91feca4ad0d75b2fe2909ad52d09`
+
+**Linux terminal**
+
+```sh
 wc -c < mi-linux-forky-founder-amd64.iso
-```
-
-## Linux terminal
-
-```sh
 sha256sum mi-linux-forky-founder-amd64.iso
-wc -c < mi-linux-forky-founder-amd64.iso
 ```
 
-With the matching downloaded checksum file in the same folder:
+**macOS Terminal**
 
 ```sh
-sha256sum -c mi-linux-forky-founder-amd64.iso.sha256
+wc -c < mi-linux-forky-founder-amd64.iso
+shasum -a 256 mi-linux-forky-founder-amd64.iso
 ```
 
-Continue only if the bytes and hash match. These are instructions, not a claim
-that a new download was checked on your machine.
+**Windows PowerShell**
 
-## Signatures and audited availability
+```powershell
+(Get-Item -LiteralPath .\mi-linux-forky-founder-amd64.iso).Length
+(Get-FileHash -LiteralPath .\mi-linux-forky-founder-amd64.iso -Algorithm SHA256).Hash
+```
 
-The [December 11 exact-image audit](IMAGE-AUDIT-2026-12-11.md) verified both the
-published detached ISO signature and SHA256-manifest signature for the unchanged
-public image. The observed key fingerprint was
-`0094056963428AE05D79A4DB027156E99ED09243`; GnuPG reported `TRUST_UNDEFINED`.
-This establishes signature/key consistency, not independently authenticated owner
-trust. Do not treat a fingerprint copied from the same project-controlled source
-as an independent trust anchor.
-
-A checksum detects changed bytes but cannot by itself authenticate the publisher.
-If a detached signature and public key are published, compare the full key
-fingerprint with an independently trusted project source before trusting it.
-Do not trust a key solely because it came from the same download location.
-
-With GnuPG installed and the independently verified key imported:
+Compare the full digest and byte count. The [December 11 audit](IMAGE-AUDIT-2026-12-11.md) recorded fingerprint `0094056963428AE05D79A4DB027156E99ED09243` with undefined owner trust for the earlier image. That audit does not authenticate the December 12 refresh. Independently confirm the key for your release before importing it. With the matching Founder signature files and trusted key, check the ISO directly or verify the checksum signature and compare the signed entry:
 
 ```sh
 gpg --verify mi-linux-forky-founder-amd64.iso.sig mi-linux-forky-founder-amd64.iso
-# Or verify the detached checksum signature, then the file:
 gpg --verify mi-linux-forky-founder-amd64.iso.sha256.asc mi-linux-forky-founder-amd64.iso.sha256
 ```
 
-Do not invent a key fingerprint or treat a missing signature as verified. A good
-signature still does not prove a usable or secure OS. [Release notes](RELEASE-NOTES-2026-12-12.md)
-state the actual runtime limits.
+Do not count missing evidence as a verified signature. See [Founder installation](INSTALL.md#founder) for physical installation and live evaluation.
 
-## Troubleshooting
+## If a check fails
 
-On a mismatch, stop. Check the filename, release and completed byte count, then
-retry through the official page. Do not write a mismatched file or edit the
-checksum to make it pass. Report repeated mismatches without sharing private
-browser/download credentials. Next: [write a USB](CREATE-BOOTABLE-USB.md).
+Check for incomplete downloads, browser-added suffixes, mixed editions or an HTML error page saved as a file. Download a fresh set from the official release into an empty folder and retry. Never edit a manifest to make a check pass. [Report repeated failures](https://github.com/robertlmann02/mi-linux/issues) with the edition, filename, byte count, digest and error, excluding credentials and private URLs.

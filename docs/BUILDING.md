@@ -1,4 +1,6 @@
-# How to approach a source build
+# Founder Preview source builds
+
+For MI Linux 2027.1 Desktop and Server, use the [separate build and review tools](../next/README.md).
 
 This is a contributor guide for isolated candidate work, not a recipe guaranteed
 to reproduce the public historical ISO. Do not run builds on a working desktop

@@ -3,7 +3,7 @@
 **December 13, 2026 current-status cross-reference:** this audit preserves historical November-image facts. The maintainer reports earlier system/desktop issues resolved. The historical VM desktop transition has not been retested on the December 12 image and remains Pending validation, neither a confirmed current failure nor a verified resolution. See [current release status](KNOWN-ISSUES.md) and [December release notes](RELEASE-NOTES-2026-12-12.md) for scoped corrections and limitations; the audit below remains unchanged.
 
 **Static inspection, not runtime acceptance, a vulnerability assessment, or release approval.**
-At the time of this December 11 audit, documentation advised live-USB evaluation only and recommended neither installer path. **That blanket guidance is superseded by the December 12 correction below** and the [current installation guide](INSTALL.md). No new image, version, tag or public artifact was
+At the time of this December 11 audit, documentation advised live-USB evaluation only and recommended neither installer path. **That blanket guidance is superseded by the December 12 correction below** and the [Founder installation guide](INSTALL.md#founder). No new image, version, tag or public artifact was
 created or changed by this audit.
 
 ## Artifact and dated correction
@@ -218,4 +218,4 @@ signing or public artifact modification was performed. See [known issues](KNOWN-
 
 **December 12, 2026 correction:** the maintainer reports successful bare-metal installation and daily use. A physical reference installation was independently observed running MI Linux from an NVMe ext4 root, with an active GNOME Wayland desktop and a successful Mutter display-state query. The retained login/desktop failure occurred in the tested VM configuration; its root cause remains unresolved. This is not evidence of a general bare-metal failure. See [physical installation evidence and limits](BARE-METAL-VALIDATION.md).
 
-This later observation does not replay either installer path, establish the reference system’s exact original ISO, complete late cleanup/account checks, or change this exact-image audit’s bytes, source-coverage findings and technical VM evidence. Earlier blanket installation warnings are superseded by the [current installation guide](INSTALL.md); Secure Boot and broad hardware compatibility remain unverified.
+This later observation does not replay either installer path, establish the reference system’s exact original ISO, complete late cleanup/account checks, or change this exact-image audit’s bytes, source-coverage findings and technical VM evidence. Earlier blanket installation warnings are superseded by the [Founder installation guide](INSTALL.md#founder); Secure Boot and broad hardware compatibility remain unverified.

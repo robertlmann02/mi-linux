@@ -1,4 +1,4 @@
-# Quarterly ISO candidate automation
+# Founder Preview quarterly ISO candidate automation
 
 `scripts/quarterly-iso-rebuild.sh` prepares a candidate. Its presence does not
 prove the timer is installed, the builder is reachable, an image completed or a
